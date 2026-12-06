@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<meta name="theme-color" content="#ff4d7d"/>
+<title>For You, Hanna ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- STARRY NIGHT LAYER & AMBIENT HEARTS -->
+<div id="starrySky" aria-hidden="true"></div>
+<div id="ambientBg" aria-hidden="true"></div>
+<div id="touchLayer" aria-hidden="true"></div>
+
+<!-- ASSETS -->
+<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<audio id="whoosh" src="whoosh.mp3" preload="auto"></audio>
+<audio id="voiceAudio" src="voice.mp3" preload="metadata"></audio>
+
+<!-- TOP FLOATING CONTROLS (LANGUAGE & NIGHT MODE) -->
+<div class="top-controls">
+  <button class="pill-btn" id="langBtn" type="button" aria-label="Switch Language" title="Switch Language">
+    <span id="langFlag">🇬🇧</span> <span id="langLabel">EN</span>
+  </button>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle Night Mode" title="Night Mode">
+    🌙
+  </button>
+</div>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" id="musicBtn" type="button" aria-label="Toggle Music" title="Toggle Music">🔇</button>
+
+<!-- STAGE 1: INTRO & ENVELOPE -->
+<section class="stage active" id="s1">
+  <div class="stage-inner">
+    <div class="top-message breathe">
+      <div class="top-title" data-i18n="heroTitle">HANNA, I LOVE YOU</div>
+      <div class="top-countdown" id="valCountdown">…</div>
+    </div>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+        <div class="env-letter">
+          <span data-i18n="envLetter">For Hanna 💌</span>
+        </div>
+        <div class="env-body"></div>
+        <div class="env-top"></div>
+        <div class="seal">❤️</div>
+      </div>
+    </div>
+
+    <p class="hint-text" data-i18n="tapEnvelope">Tap the envelope to open</p>
+  </div>
+</section>
+
+<!-- STAGE 2: QUESTION -->
+<section class="stage" id="s2">
+  <div class="stage-inner question-card">
+    <div class="mini-heart" aria-hidden="true">💌</div>
+    <h1 class="question-title" data-i18n="questionTitle">Do you love me?</h1>
+    <p class="no-hint" id="noHint" aria-live="polite"></p>
+    <div class="btn-row">
+      <button id="yesBtn" type="button" data-i18n="yesBtn">YES, I DO! ❤️</button>
+      <button class="secondary" id="noBtn" type="button" data-i18n="noBtn">NO</button>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 3: TYPING WAIT -->
+<section class="stage" id="s3">
+  <div class="wait" id="waitCard" role="button" tabindex="0" aria-label="Tap to continue">
+    <div class="heart" aria-hidden="true">❤️</div>
+    <h1 data-i18n="waitTitle">I’ll wait for you.</h1>
+    <div class="typing-lines">
+      <p id="type1"></p>
+      <p id="type2"></p>
+      <p id="type3"></p>
+    </div>
+    <div class="mini" data-i18n="waitHint">Tap anywhere on the card to continue</div>
+  </div>
+</section>
+
+<!-- STAGE 4: FINAL EXPERIENCE -->
+<section class="stage" id="s4">
+  <div class="final-card">
+    <div class="final-header">
+      <h1 class="final-title" id="finalTitle" data-i18n="finalTitle">
+        I love you too. Forever &amp; Always. ❤️
+      </h1>
+
+      <div class="love-counter">
+        <small data-i18n="lovingYouFor">Loving you for</small>
+        <span id="counterText">…</span>
+      </div>
+
+      <p class="love-note" data-i18n="loveNote">
+        The distance between us doesn't diminish my love for you. On the contrary, it grows stronger every day.
+        I believe that one day, when we are together, all these difficult days will be replaced by happiness.
+      </p>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs" role="tablist" aria-label="Love sections">
+      <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" type="button" data-i18n="tabOverview">💌 Love &amp; Distance</button>
+      <button class="tab-btn" data-tab="openwhen" role="tab" aria-selected="false" type="button" data-i18n="tabOpenWhen">✉️ Open When</button>
+      <button class="tab-btn" data-tab="memories" role="tab" aria-selected="false" type="button" data-i18n="tabMemories">📸 Memories</button>
+      <button class="tab-btn" data-tab="timeline" role="tab" aria-selected="false" type="button" data-i18n="tabTimeline">📅 Our Story</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW (REASONS + VOICE + DISTANCE/REUNION) -->
+    <div class="tab-panel active" id="tab-overview" role="tabpanel">
+      <!-- WHY I LOVE YOU -->
+      <div class="reason-box" id="reasonBox" aria-live="polite">
+        <span class="reason-badge" id="reasonBadge" data-i18n="reasonPrompt">Tap below for a reason 💌</span>
+        <p class="reason-text" id="reasonText" data-i18n="reasonDefault">Every little thing about you makes me fall in love all over again.</p>
+      </div>
+
+      <div class="final-actions">
+        <button id="reasonBtn" type="button" class="btn-soft" data-i18n="reasonBtn">Why I Love You? 💌</button>
+        <button id="hugBtn" type="button" class="btn-primary-sm" data-i18n="kissBtn">Send a Kiss 💋</button>
+      </div>
+
+      <!-- VOICE NOTE PLAYER -->
+      <div class="voice-card" id="voiceCard">
+        <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Play voice message">▶</button>
+        <div class="voice-meta">
+          <div class="voice-top">
+            <span class="voice-title" data-i18n="voiceTitle">🎙️ Voice Note from Kerem</span>
+            <span class="voice-time" id="voiceTime">0:00</span>
+          </div>
+          <div class="voice-wave" id="voiceWave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="voice-progress-wrap" id="voiceProgressWrap">
+            <div class="voice-progress-bar" id="voiceProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISTANCE & REUNION TRACKER -->
+      <div class="distance-card">
+        <div class="distance-route">
+          <div class="city">
+            <span class="city-dot"></span>
+            <strong id="cityA">Kerem</strong>
+          </div>
+          <div class="route-line">
+            <span class="route-plane">✈️</span>
+            <span class="route-km" id="distanceKm">…</span>
+          </div>
+          <div class="city">
+            <span class="city-dot"></span>
+            <strong id="cityB">Hanna</strong>
+          </div>
+        </div>
+        <div class="reunion-bar">
+          <small data-i18n="reunionLabel">Next Reunion Countdown</small>
+          <div class="reunion-countdown" id="reunionCountdown">…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: OPEN WHEN ENVELOPES -->
+    <div class="tab-panel" id="tab-openwhen" role="tabpanel">
+      <p class="panel-intro" data-i18n="openWhenIntro">Tap any envelope whenever you need me close to you. 💌</p>
+      <div class="openwhen-grid" id="openWhenGrid"></div>
+    </div>
+
+    <!-- TAB 3: POLAROID MEMORIES -->
+    <div class="tab-panel" id="tab-memories" role="tabpanel">
+      <p class="panel-intro" data-i18n="memoriesIntro">Tap any Polaroid to flip it and read the hidden note behind it. 📸</p>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </div>
+
+    <!-- TAB 4: RELATIONSHIP TIMELINE -->
+    <div class="tab-panel" id="tab-timeline" role="tabpanel">
+      <p class="panel-intro" data-i18n="timelineIntro">Every milestone that brought us closer. ✨</p>
+      <div class="timeline" id="timelineList"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="final-footer">
+      <div class="signature" id="signature" role="button" tabindex="0" title="Tap for a secret">
+        KEREM &amp; HANNA · Since 07 Oct 2025
+      </div>
+      <button id="replayBtn" type="button" class="btn-ghost" data-i18n="replayBtn">↺ Replay</button>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN WHEN LETTER MODAL -->
+<div class="modal-backdrop" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="letter-modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close letter">✕</button>
+    <div class="modal-icon" id="modalIcon">💌</div>
+    <h2 class="modal-title" id="modalTitle">Open when…</h2>
+    <p class="modal-body" id="modalBody"></p>
+    <div class="modal-sign" data-i18n="modalSign">Always yours, Kerem ❤️</div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

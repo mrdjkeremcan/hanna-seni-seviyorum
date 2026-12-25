@@ -947,7 +947,9 @@ function openTab(name) {
 
 tabBar.addEventListener("click", (e) => {
     const btn = e.target.closest(".tab-btn");
-    if (btn) openTab(btn.dataset.tab);
+    if (!btn) return;
+    openTab(btn.dataset.tab);
+    scrollToTabs();
 });
 
 // =========================================================================

@@ -214,9 +214,9 @@ const CONFIG = {
             title: { en: "Open when you can't sleep", tr: "Uyuyamadığında aç", pl: "Otwórz, gdy nie możesz spać" },
             sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
-                en: "Switch to Night Mode (🌙) and look at the stars for a moment.\n\nWe are looking up at the exact same sky. Let your mind rest, breathe slowly, and imagine my arms around you keeping you safe and warm until morning. Sweet dreams, my love.",
-                tr: "Gece Modunu (🌙) aç ve bir anlığına yıldızlara bak.\n\nAynı gökyüzünün altındayız. Zihnini dinlendir, yavaşça nefes al ve sabaha kadar seni güvende ve sıcacık tutan kollarımı hayal et. Tatlı rüyalar sevgilim.",
-                pl: "Włącz tryb nocny (🌙) i popatrz przez chwilę na gwiazdy.\n\nPatrzymy na dokładnie to samo niebo. Daj odpocząć myślom, oddychaj powoli i wyobraź sobie moje ramiona, w których do rana jest Ci bezpiecznie i ciepło. Słodkich snów, kochanie."
+                en: "Open our Stars (⭐) and look at them for a moment.\n\nWe are looking up at the exact same sky. Let your mind rest, breathe slowly, and imagine my arms around you keeping you safe and warm until morning. Sweet dreams, my love.",
+                tr: "Yıldızlar (⭐) bölümünü aç ve bir anlığına yıldızlarımıza bak.\n\nAynı gökyüzünün altındayız. Zihnini dinlendir, yavaşça nefes al ve sabaha kadar seni güvende ve sıcacık tutan kollarımı hayal et. Tatlı rüyalar sevgilim.",
+                pl: "Otwórz nasze Gwiazdy (⭐) i popatrz na nie przez chwilę.\n\nPatrzymy na dokładnie to samo niebo. Daj odpocząć myślom, oddychaj powoli i wyobraź sobie moje ramiona, w których do rana jest Ci bezpiecznie i ciepło. Słodkich snów, kochanie."
             }
         },
         {
@@ -260,8 +260,7 @@ const I18N = {
         pageTitle: "For You, Hanna ❤️",
         locale: "en-GB",
         heroTitle: "HANNA, I LOVE YOU",
-        envLetter: "For Hanna 💌",
-        tapEnvelope: "Tap the envelope to open",
+        tapTree: "Tap the tree to light it up",
         waitTitle: "I’ll wait for you.",
         waitHint: "Tap anywhere on the card to continue",
         finalTitle: "I love you. Forever & Always. ❤️",
@@ -296,17 +295,14 @@ const I18N = {
         tapFirst: "Tap anywhere else first!",
         foreverToast: "Forever yours, Hanna 💗",
         replayToast: "Replaying from the start 💌",
-        nightOn: "Starry Night Mode on 🌙✨",
-        nightOff: "Romantic Day Mode on 🌸☀️",
         voiceFailed: "The voice note couldn't play right now, please try again 🎙️",
         flipHint: "Tap to flip back ↺",
         photoHint: "Add photo in /photos",
         todayLabel: (date, n) => `Today · ${date} (Day ${n})`,
         langToast: "Switched to English 🇬🇧",
         labelLang: "Language",
-        labelTheme: "Night mode",
         labelMusic: "Music",
-        labelEnvelope: "Open the envelope",
+        labelTree: "Light up the tree",
         labelTabs: "Love sections",
         labelVoice: "Play voice message",
         labelSecret: "Tap for a secret",
@@ -368,8 +364,7 @@ const I18N = {
         pageTitle: "Senin İçin, Hanna ❤️",
         locale: "tr-TR",
         heroTitle: "HANNA, SENİ SEVİYORUM",
-        envLetter: "Hanna İçin 💌",
-        tapEnvelope: "Açmak için zarfa dokun",
+        tapTree: "Işıklarını yakmak için ağaca dokun",
         waitTitle: "Seni bekleyeceğim.",
         waitHint: "Devam etmek için karta dokun",
         finalTitle: "Seni seviyorum. Sonsuza dek. ❤️",
@@ -404,17 +399,14 @@ const I18N = {
         tapFirst: "Önce ekranda başka bir yere dokun!",
         foreverToast: "Sonsuza dek senin, Hanna 💗",
         replayToast: "Baştan oynatılıyor 💌",
-        nightOn: "Yıldızlı Gece Modu açıldı 🌙✨",
-        nightOff: "Romantik Gündüz Modu açıldı 🌸☀️",
         voiceFailed: "Sesli mesaj şu an çalınamadı, lütfen tekrar dene 🎙️",
         flipHint: "Geri çevirmek için dokun ↺",
         photoHint: "/photos klasörüne ekle",
         todayLabel: (date, n) => `Bugün · ${date} (${n}. Gün)`,
         langToast: "Türkçe'ye geçildi 🇹🇷",
         labelLang: "Dil",
-        labelTheme: "Gece modu",
         labelMusic: "Müzik",
-        labelEnvelope: "Zarfı aç",
+        labelTree: "Ağacın ışıklarını yak",
         labelTabs: "Sayfa bölümleri",
         labelVoice: "Sesli mesajı oynat",
         labelSecret: "Gizli mesaj için dokun",
@@ -476,8 +468,7 @@ const I18N = {
         pageTitle: "Dla Ciebie, Haniu ❤️",
         locale: "pl-PL",
         heroTitle: "HANIU, KOCHAM CIĘ",
-        envLetter: "Dla Hani 💌",
-        tapEnvelope: "Dotknij koperty, aby ją otworzyć",
+        tapTree: "Dotknij choinki, aby zapalić światełka",
         waitTitle: "Będę na Ciebie czekać.",
         waitHint: "Dotknij karty, aby przejść dalej",
         finalTitle: "Kocham Cię. Na zawsze. ❤️",
@@ -513,16 +504,13 @@ const I18N = {
         tapFirst: "Najpierw dotknij ekranu w innym miejscu!",
         foreverToast: "Na zawsze Twój, Haniu 💗",
         replayToast: "Zaczynamy od początku 💌",
-        nightOn: "Tryb gwiaździstej nocy włączony 🌙✨",
-        nightOff: "Romantyczny tryb dzienny włączony 🌸☀️",
         voiceFailed: "Nie udało się odtworzyć wiadomości, spróbuj ponownie 🎙️",
         flipHint: "Dotknij, aby odwrócić ↺",
         photoHint: "Dodaj zdjęcie do /photos",
         langToast: "Zmieniono język na polski 🇵🇱",
         labelLang: "Język",
-        labelTheme: "Tryb nocny",
         labelMusic: "Muzyka",
-        labelEnvelope: "Otwórz kopertę",
+        labelTree: "Zapal światełka na choince",
         labelTabs: "Sekcje strony",
         labelVoice: "Odtwórz wiadomość głosową",
         labelSecret: "Dotknij, aby odkryć sekret",
@@ -589,7 +577,7 @@ const el = {
     s1: document.getElementById("s1"),
     s3: document.getElementById("s3"),
     s4: document.getElementById("s4"),
-    env: document.getElementById("env"),
+    tree: document.getElementById("tree"),
     waitCard: document.getElementById("waitCard"),
     reasonBtn: document.getElementById("reasonBtn"),
     hugBtn: document.getElementById("hugBtn"),
@@ -600,7 +588,6 @@ const el = {
     signature: document.getElementById("signature"),
     musicBtn: document.getElementById("musicBtn"),
     langBtn: document.getElementById("langBtn"),
-    themeBtn: document.getElementById("themeBtn"),
     song: document.getElementById("song"),
     whoosh: document.getElementById("whoosh"),
     voiceAudio: document.getElementById("voiceAudio"),
@@ -623,7 +610,7 @@ const el = {
     modalBody: document.getElementById("modalBody"),
     toast: document.getElementById("toast"),
     touchLayer: document.getElementById("touchLayer"),
-    ambientBg: document.getElementById("ambientBg"),
+    festive: document.getElementById("festive"),
     starrySky: document.getElementById("starrySky"),
     canvas: document.getElementById("fx"),
     valCountdown: document.getElementById("valCountdown"),
@@ -641,7 +628,6 @@ function initialLang() {
     return preferred.find((code) => I18N[code]) || "en";
 }
 let lang = initialLang();
-let isNight = localStorage.getItem("hanna_night") === "true";
 let musicStarted = false;
 let isPlaying = false;
 let wasMusicPlayingBeforeVoice = false;
@@ -651,7 +637,7 @@ let finalReached = false;
 let typingAborted = false;
 let kissCount = 0;
 let secretIndex = 0;
-let envelopeOpened = false;
+let treeLit = false;
 let currentReasonIdx = null;
 let reasonDeck = [];
 let seenReasons = 0;
@@ -678,7 +664,7 @@ function toast(msg, duration = 2600) {
 }
 
 // =========================================================================
-// NIGHT / STARRY SKY MODE
+// NEW YEAR NIGHT (sky, snow, lights)
 // =========================================================================
 function initStarrySky() {
     const starCount = window.innerWidth < 700 ? 60 : 110;
@@ -705,20 +691,35 @@ function initStarrySky() {
 }
 initStarrySky();
 
-function applyTheme(announce = false) {
-    document.body.classList.toggle("night", isNight);
-    el.themeBtn.textContent = isNight ? "☀️" : "🌙";
-    localStorage.setItem("hanna_night", String(isNight));
-    if (announce) {
-        toast(isNight ? t().nightOn : t().nightOff, 2000);
+// Snow, also used by the Christmas surprise (christmas.js)
+function makeSnow(parent, count) {
+    for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${8 + Math.random() * 14}px`;
+        flake.style.animationDuration = `${7 + Math.random() * 9}s`;
+        flake.style.animationDelay = `${-Math.random() * 16}s`;
+        parent.appendChild(flake);
     }
 }
 
-el.themeBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    isNight = !isNight;
-    applyTheme(true);
-});
+// String of lights along the top of the screen
+function initFestive() {
+    const bulbs = Math.max(9, Math.round(window.innerWidth / 44));
+    for (let i = 0; i < bulbs; i++) {
+        const bulb = document.createElement("i");
+        bulb.className = "bulb";
+        const x = (i + 0.5) / bulbs;
+        bulb.style.left = `${x * 100}%`;
+        // The wire hangs in two arcs, like the .wire border in style.css
+        bulb.style.top = `${26 * Math.sqrt(1 - ((x * 2) % 1 * 2 - 1) ** 2)}px`;
+        el.festive.appendChild(bulb);
+    }
+    makeSnow(el.festive, window.innerWidth < 700 ? 26 : 45);
+}
+initFestive();
 
 // =========================================================================
 // LANGUAGE SWITCHER (TR / EN / PL)
@@ -773,24 +774,8 @@ el.langBtn.addEventListener("click", (e) => {
 });
 
 // =========================================================================
-// AMBIENT HEARTS & TOUCH HEARTS
+// TOUCH HEARTS
 // =========================================================================
-function initAmbientBackground() {
-    const symbols = ["💗", "💖", "💕", "✨", "❤️"];
-    const count = window.innerWidth < 700 ? 12 : 18;
-    for (let i = 0; i < count; i++) {
-        const node = document.createElement("span");
-        node.className = "ambient-heart";
-        node.textContent = symbols[i % symbols.length];
-        node.style.left = `${Math.random() * 100}%`;
-        node.style.fontSize = `${14 + Math.random() * 16}px`;
-        node.style.animationDuration = `${9 + Math.random() * 10}s`;
-        node.style.animationDelay = `${Math.random() * 10}s`;
-        el.ambientBg.appendChild(node);
-    }
-}
-initAmbientBackground();
-
 const TOUCH_EMOJIS = ["❤️", "💖", "💗", "💕", "✨"];
 function spawnTouchHeart(x, y, emoji) {
     const node = document.createElement("span");
@@ -858,27 +843,27 @@ window.addEventListener("pointerdown", firstGesture);
 window.addEventListener("keydown", firstGesture);
 
 // =========================================================================
-// STAGE 1: ENVELOPE (No Password — Direct to Typing)
+// STAGE 1: NEW YEAR TREE (tap lights it up, then the page opens)
 // =========================================================================
-function openEnvelope() {
-    if (envelopeOpened) return;
-    envelopeOpened = true;
+function lightTree() {
+    if (treeLit) return;
+    treeLit = true;
 
-    el.env.classList.add("open");
+    el.tree.classList.add("lit");
     el.whoosh.currentTime = 0;
     el.whoosh.play().catch(() => {});
     startMusic();
 
     setTimeout(() => {
         startTypingStage();
-    }, 1050);
+    }, 1900);
 }
 
-el.env.addEventListener("click", openEnvelope);
-el.env.addEventListener("keydown", (e) => {
+el.tree.addEventListener("click", lightTree);
+el.tree.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openEnvelope();
+        lightTree();
     }
 });
 
@@ -1061,10 +1046,10 @@ el.hugBtn.addEventListener("click", () => {
 });
 
 el.replayBtn.addEventListener("click", () => {
-    envelopeOpened = false;
+    treeLit = false;
     finalReached = false;
     typingAborted = true;
-    el.env.classList.remove("open");
+    el.tree.classList.remove("lit");
     showStage(el.s1);
     toast(t().replayToast, 1800);
 });
@@ -1326,7 +1311,7 @@ function spawnHeartBurst(cx, cy, density = 1) {
             type: isText ? "text" : "heart",
             text: Math.random() < 0.5 ? "K&H" : "07.10",
             size: isText ? 15 + Math.random() * 8 : 8 + Math.random() * 9,
-            color: Math.random() < 0.5 ? "#ff4d7d" : "#e11d48",
+            color: ["#ffd36b", "#ff4d7d", "#e11d48"][Math.floor(Math.random() * 3)],
             behavior: "burst"
         });
     }
@@ -1344,7 +1329,7 @@ function spawnRainHeart() {
         type: isText ? "text" : "heart",
         text: Math.random() < 0.5 ? "K&H" : "07.10",
         size: isText ? 14 + Math.random() * 6 : 8 + Math.random() * 10,
-        color: Math.random() < 0.5 ? "#ff4d7d" : "#e11d48",
+        color: ["#ffd36b", "#ff4d7d", "#e11d48"][Math.floor(Math.random() * 3)],
         behavior: "rain",
         wobble: Math.random() * Math.PI * 2
     });
@@ -1437,6 +1422,5 @@ function updateValCountdown() {
 // =========================================================================
 // INITIALIZE
 // =========================================================================
-applyTheme(false);
 applyLanguage();
 setInterval(updateValCountdown, 1000);

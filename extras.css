@@ -1,39 +1,64 @@
 /* extras.js için stiller */
-.tabs { border-radius: 22px; }
-
 .x-card {
     width: 100%;
     padding: 14px 16px;
-    border-radius: 20px;
-    background: var(--glass-card);
-    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: var(--letter);
+    border: 1px solid var(--letter-line);
+    box-shadow: var(--letter-shadow);
 }
 
-.x-heading { color: var(--dark-red); font-size: 15px; }
+.x-heading { color: var(--dark-red); font: italic 600 17px var(--serif); }
 
 /* --- İki kez yeni yıl --- */
 .x-newyear { display: flex; flex-direction: column; gap: 10px; }
 .x-ny-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+/* Mektuplar açılıştaki zarfın küçüğü: üçgen kapak ve mühür */
 button.x-ny-letter {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    padding: 12px 8px;
-    border-radius: 16px;
+    padding: 18px 8px 12px;
+    overflow: hidden;
+    border: 1px solid var(--letter-line);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--dark-red);
+    box-shadow: var(--letter-shadow);
+}
+
+button.x-ny-letter::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 38px;
+    background: var(--flap);
+    clip-path: var(--flap-shape);
 }
 
 button.x-ny-letter:disabled {
-    background: var(--accent-soft);
-    color: var(--dark-red);
-    box-shadow: none;
     cursor: default;
     transform: none;
 }
 
-.x-ny-icon { font-size: 24px; }
-.x-ny-title { font-size: 13px; }
+.x-ny-icon {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 4px;
+    display: grid;
+    place-items: center;
+    border: var(--seal-ring);
+    border-radius: 50%;
+    background: var(--seal);
+    box-shadow: var(--seal-shadow);
+    font-size: 18px;
+    line-height: 1;
+}
+.x-ny-title { font: italic 600 14px var(--serif); }
 .x-ny-sub { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* --- İki şehrin saati --- */
@@ -44,14 +69,15 @@ button.x-ny-letter:disabled {
     flex-direction: column;
     gap: 4px;
     padding: 14px 8px;
-    border-radius: 20px;
+    border-radius: 14px;
     color: #5c0b22;
-    background: linear-gradient(180deg, #bfe3ff, #fff3d6);
-    border: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, #ffe3a3, #fffaf0);
+    border: 1px solid var(--letter-line);
+    box-shadow: var(--letter-shadow);
 }
 
-.x-clock[data-phase="dusk"] { color: #fff; background: linear-gradient(180deg, #4a2a6b, #b4466a); }
-.x-clock[data-phase="night"] { color: #fcebf2; background: linear-gradient(180deg, #0f0a26, #35205c); }
+.x-clock[data-phase="dusk"] { color: #fff; background: linear-gradient(180deg, #5a1236, #c4482f); }
+.x-clock[data-phase="night"] { color: #fcebf2; background: linear-gradient(180deg, #0f0a24, #4a1436); }
 .x-clock small { font-size: 11px; font-weight: 800; }
 .x-clock strong { font-size: clamp(20px, 5vw, 28px); font-variant-numeric: tabular-nums; }
 .x-clock span { font-size: 12px; font-weight: 700; }
@@ -63,21 +89,22 @@ button.x-ny-letter:disabled {
     width: 100%;
     max-width: 640px;
     aspect-ratio: 360 / 200;
-    border-radius: 20px;
+    border-radius: 14px;
+    box-shadow: var(--letter-shadow);
     background:
         radial-gradient(1.5px 1.5px at 12% 14%, #fff, transparent),
         radial-gradient(1px 1px at 38% 88%, #fff, transparent),
         radial-gradient(1.5px 1.5px at 62% 12%, #fff, transparent),
         radial-gradient(1px 1px at 84% 92%, #fff, transparent),
         radial-gradient(1px 1px at 96% 30%, #fff, transparent),
-        radial-gradient(ellipse at top, #2a1850, #0b0619 75%);
+        var(--night-sky);
 }
 
 .x-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .x-sky polyline {
     fill: none;
-    stroke: #ff9ec0;
+    stroke: #ffd36b;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -131,10 +158,11 @@ button.x-star.lit {
 .x-scratch {
     position: relative;
     height: 140px;
-    border-radius: 18px;
+    border-radius: 14px;
     overflow: hidden;
-    background: var(--glass-card);
-    border: 1px solid var(--glass-border);
+    background: var(--letter);
+    border: 1px solid var(--letter-line);
+    box-shadow: var(--letter-shadow);
 }
 
 .x-scratch-content {
@@ -147,7 +175,7 @@ button.x-star.lit {
 }
 
 .x-scratch-content span { font-size: 30px; }
-.x-scratch-content p { margin: 6px 0 0; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--dark-red); }
+.x-scratch-content p { margin: 6px 0 0; font: italic 600 15px/1.35 var(--serif); color: var(--dark-red); }
 
 /* style.css tüm canvas'ları gizliyor; kazıma katmanı görünür kalmalı. */
 canvas.x-cover {

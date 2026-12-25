@@ -6,12 +6,13 @@
     align-items: center;
     gap: 6px;
     padding: 14px 16px;
-    border-radius: 20px;
-    background: var(--glass-card);
-    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: var(--letter);
+    border: 1px solid var(--letter-line);
+    box-shadow: var(--letter-shadow);
 }
 .d-heading { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--red); }
-.d-word { font: 700 28px "Playfair Display", Georgia, serif; color: var(--dark-red); }
+.d-word { font: 700 28px var(--serif); color: var(--dark-red); }
 .d-say { font-size: 13px; font-weight: 600; color: var(--text-muted); }
 .d-say:empty, .d-mean:empty { display: none; }
 .d-mean { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
@@ -30,4 +31,4 @@
     transition: transform 0.9s ease, opacity 0.9s ease;
 }
 .d-petal.open { transform: scale(1); opacity: 1; }
-.d-heart { fill: #ffd36b; stroke: #e8a62f; stroke-width: 3; }
+.d-heart { fill: #ffd36b; stroke: #d99c25; stroke-width: 3; }

@@ -6,50 +6,68 @@
     display: flex;
     overflow-y: auto;
     padding: 18px;
-    background: radial-gradient(ellipse at top, #1f3a5f, #0b1026 70%);
+    background: var(--festive-bg);
     transition: opacity 0.6s ease, visibility 0.6s;
 }
 .noel.gone { opacity: 0; visibility: hidden; }
 
 .noel-snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-.noel-snow span {
-    position: absolute;
-    top: -30px;
-    color: rgba(255, 255, 255, 0.75);
-    animation: noelFall linear infinite;
-}
-@keyframes noelFall { to { transform: translate(30px, 110vh) rotate(300deg); } }
 
 .noel-card {
     position: relative;
     margin: auto;
     width: min(480px, 100%);
-    padding: 52px 22px 26px;
-    border-radius: 28px;
+    padding: 112px 22px 26px;
+    border-radius: 22px;
     text-align: center;
-    background: #fffaf5;
-    color: #3d1020;
-    border: 3px solid #b3122f;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    background: var(--paper);
+    color: var(--text);
+    border: 1px solid var(--letter-line);
+    box-shadow: var(--paper-shadow);
 }
-.noel-card h2 { margin: 0 0 14px; font: 700 28px "Playfair Display", Georgia, serif; color: #9f0d32; }
-.noel-card h3 { margin: 0 0 10px; font-size: 17px; color: #9f0d32; }
+/* Açılıştaki zarfın kapağı ve mührü */
+.noel-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 72px;
+    border-radius: 22px 22px 0 0;
+    background: var(--flap);
+    clip-path: var(--flap-shape);
+}
+.noel-card::after {
+    content: "🎄";
+    position: absolute;
+    top: 45px;
+    left: calc(50% - 27px);
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border: var(--seal-ring);
+    border-radius: 50%;
+    background: var(--seal);
+    box-shadow: var(--seal-shadow);
+    font-size: 24px;
+}
+.noel-card h2 { margin: 0 0 14px; font: 700 28px var(--serif); color: var(--dark-red); }
+.noel-card h3 { margin: 0 0 10px; font: italic 600 19px var(--serif); color: var(--dark-red); }
 .noel-card p { margin: 0 0 14px; line-height: 1.6; white-space: pre-line; }
-.noel-hint { font-weight: 700; color: #1f5c3a; }
-.noel-sign { font: 700 26px "Caveat", cursive; color: #b3122f; }
+.noel-hint { font-weight: 700; color: var(--red); }
+.noel-sign { font: 700 26px "Caveat", cursive; color: var(--red); }
 .noel-table { font-size: 34px; margin-bottom: 14px; }
 
-.noel-lang { position: absolute; top: 10px; right: 10px; color: #9f0d32; box-shadow: none; }
+.noel-lang { position: fixed; top: 16px; right: 16px; z-index: 1; }
 
 .noel-sky {
     position: relative;
     height: 150px;
-    border-radius: 18px;
+    border-radius: 14px;
     background:
         radial-gradient(1.5px 1.5px at 15% 30%, #fff8, transparent),
         radial-gradient(1px 1px at 40% 70%, #fff8, transparent),
         radial-gradient(1px 1px at 85% 65%, #fff8, transparent),
-        #0b1026;
+        var(--night-sky);
 }
 button.noel-star {
     position: absolute;
@@ -98,13 +116,17 @@ button.noel-wafer:hover { box-shadow: none; }
     clip-path: polygon(2% 0, 100% 0, 100% 100%, 0 100%, 12% 70%, 0 45%, 14% 22%);
 }
 
-button.noel-reopen {
-    position: fixed;
-    left: 18px;
-    bottom: 18px;
-    z-index: 120;
-    width: 50px;
-    height: 50px;
-    padding: 0;
-    font-size: 24px;
+button.noel-open { width: 100%; max-width: 340px; }
+
+/* Noel sürprizi henüz açılmadıysa sekmede küçük bir işaret */
+.tab-btn.has-new::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: #ff5a6e;
+    box-shadow: 0 0 0 2px #fff6dc;
+    vertical-align: middle;
 }

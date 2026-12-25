@@ -500,7 +500,9 @@ button.btn-ghost {
     overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    padding: 128px max(20px, calc(50% - 360px)) 150px;
+    /* How high the capybara's head reaches; its sizes are in capybara.css */
+    --capy-top: 116px;
+    padding: 128px max(20px, calc(50% - 360px)) calc(var(--capy-top) + 48px);
     display: flex;
     flex-direction: column;
     gap: 36px;
@@ -508,7 +510,7 @@ button.btn-ghost {
     scrollbar-width: thin;
     scrollbar-color: rgba(214, 176, 106, 0.35) transparent;
     /* The page fades out under the buttons at the top, and above the capybara's path at the bottom */
-    --fade: linear-gradient(180deg, transparent 78px, #000 124px, #000 calc(100% - 136px), transparent calc(100% - 92px));
+    --fade: linear-gradient(180deg, transparent 78px, #000 124px, #000 calc(100% - var(--capy-top) - 34px), transparent calc(100% - var(--capy-top)));
     -webkit-mask-image: var(--fade);
     mask-image: var(--fade);
 }
@@ -1282,6 +1284,17 @@ button.btn-ghost {
     }
     .openwhen-grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 760px) {
+    .final-card {
+        --capy-top: 132px;
+    }
+}
+@media (max-height: 640px) {
+    .final-card {
+        --capy-top: 102px;
     }
 }
 

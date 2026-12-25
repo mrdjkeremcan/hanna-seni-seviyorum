@@ -1,6 +1,6 @@
 # For You, Hanna ❤️ (Kerem & Hanna)
 
-A romantic interactive web page made for Hanna — bilingual (EN / TR), with Day & Starry Night mode, 3D Polaroid memories, Open When letters, voice message player, Antalya ↔ Glasgow distance tracker, and dynamic relationship timeline.
+A romantic interactive web page made for Hanna — in three languages (TR / EN / PL), with Day & Starry Night mode, 3D Polaroid memories, Open When letters, voice message player, Antalya ↔ Glasgow distance tracker, and dynamic relationship timeline.
 
 ## GitHub Pages Deployment
 1. Upload all files in this folder to your GitHub repository root.

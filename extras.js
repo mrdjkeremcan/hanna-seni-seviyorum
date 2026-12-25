@@ -13,7 +13,7 @@ const EXTRAS = {
             title: { en: "Midnight in Antalya", tr: "Antalya'da gece yarısı", pl: "Północ w Antalyi" },
             body: {
                 en: "It's already 2027 where I am, and my first thought of the new year is you.\n\nYou're still in last year for three more hours, so wait for me there. I have one more thing to tell you at your midnight.",
-                tr: "Benim olduğum yerde 2027 başladı ve yeni yılın ilk düşüncesi sensin.\n\nSen üç saat daha eski yıldasın, orada beni bekle. Senin gece yarında sana söyleyeceğim bir şey daha var.", pl: "U mnie jest już 2027 rok i moja pierwsza myśl w nowym roku to ty.\n\nTy jesteś jeszcze trzy godziny w starym roku, więc poczekaj tam na mnie. O twojej północy powiem ci jeszcze jedną rzecz."
+                tr: "Benim olduğum yerde 2027 başladı ve yeni yılın ilk düşüncesi sensin.\n\nSen üç saat daha eski yıldasın, orada beni bekle. Senin gece yarında sana söyleyeceğim bir şey daha var.", pl: "U mnie jest już 2027 rok i moja pierwsza myśl w nowym roku to Ty.\n\nTy jesteś jeszcze trzy godziny w starym roku, więc poczekaj tam na mnie. O Twojej północy powiem Ci jeszcze jedną rzecz."
             }
         },
         {
@@ -23,13 +23,13 @@ const EXTRAS = {
             title: { en: "Midnight in Glasgow", tr: "Glasgow'da gece yarısı", pl: "Północ w Glasgow" },
             body: {
                 en: "Happy New Year, Hanna. Now we're in the same year again.\n\nThis is the year I get to hold you. Until then, this is my midnight kiss. 💋",
-                tr: "Mutlu yıllar Hanna. Artık yine aynı yıldayız.\n\nBu yıl sana sarılacağım yıl. O güne kadar bu da gece yarısı öpücüğüm. 💋", pl: "Szczęśliwego Nowego Roku, Haniu. Znowu jesteśmy w tym samym roku.\n\nW tym roku cię przytulę. A do tego czasu to jest mój pocałunek o północy. 💋"
+                tr: "Mutlu yıllar Hanna. Artık yine aynı yıldayız.\n\nBu yıl sana sarılacağım yıl. O güne kadar bu da gece yarısı öpücüğüm. 💋", pl: "Szczęśliwego Nowego Roku, Haniu. Znowu jesteśmy w tym samym roku.\n\nW tym roku Cię przytulę. A do tego czasu to jest mój pocałunek o północy. 💋"
             }
         }
     ],
     plans: [
         { icon: "🫂", en: "The longest hug at the airport. No rushing.", tr: "Havalimanında en uzun sarılma. Acele yok.", pl: "Najdłuższy uścisk na lotnisku. Bez pośpiechu." },
-        { icon: "🍳", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puanlıyorsun.", pl: "Robię ci śniadanie, a ty oceniasz je szczerze." },
+        { icon: "🍳", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puanlıyorsun.", pl: "Robię Ci śniadanie, a Ty oceniasz je szczerze." },
         { icon: "🌅", en: "We watch a sunset together, on the same side of the sky.", tr: "Gün batımını birlikte izliyoruz, gökyüzünün aynı tarafında.", pl: "Oglądamy razem zachód słońca, po tej samej stronie nieba." },
         { icon: "🎬", en: "Movie night. You pick, I pretend I don't fall asleep.", tr: "Film gecesi. Filmi sen seçiyorsun, ben uyumuyormuş gibi yapıyorum.", pl: "Wieczór filmowy. Ty wybierasz, ja udaję, że nie zasypiam." },
         { icon: "📸", en: "A new photo for this page.", tr: "Bu sayfaya koyacağımız yeni bir fotoğraf.", pl: "Nowe zdjęcie na tę stronę." },

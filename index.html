@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="christmas.css">
-<link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="christmas.css?v=3">
+<link rel="stylesheet" href="extras.css?v=3">
 </head>
 
 <body>
@@ -26,16 +26,18 @@
 
 <!-- TOP FLOATING CONTROLS (LANGUAGE & NIGHT MODE) -->
 <div class="top-controls">
-  <button class="pill-btn" id="langBtn" type="button" aria-label="Switch Language" title="Switch Language">
-    <span id="langFlag">🇬🇧</span> <span id="langLabel">EN</span>
-  </button>
-  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle Night Mode" title="Night Mode">
+  <div class="lang-switch" id="langBtn" role="group" aria-label="Language" data-i18n-label="labelLang">
+    <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+    <button type="button" data-lang="pl" lang="pl" aria-label="Polski" aria-pressed="false">PL</button>
+  </div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Night mode" title="Night mode" data-i18n-label="labelTheme">
     🌙
   </button>
 </div>
 
 <!-- MUSIC BUTTON -->
-<button class="music-btn" id="musicBtn" type="button" aria-label="Toggle Music" title="Toggle Music">🔇</button>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Music" title="Music" data-i18n-label="labelMusic">🔇</button>
 
 <!-- STAGE 1: INTRO & ENVELOPE -->
 <section class="stage active" id="s1">
@@ -46,7 +48,7 @@
     </div>
 
     <div class="envelope-wrap">
-      <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope" data-i18n-label="labelEnvelope">
         <div class="env-letter">
           <span data-i18n="envLetter">For Hanna 💌</span>
         </div>
@@ -62,7 +64,7 @@
 
 <!-- STAGE 3: TYPING WAIT -->
 <section class="stage" id="s3">
-  <div class="wait" id="waitCard" role="button" tabindex="0" aria-label="Tap to continue">
+  <div class="wait" id="waitCard" role="button" tabindex="0">
     <div class="heart" aria-hidden="true">❤️</div>
     <h1 data-i18n="waitTitle">I’ll wait for you.</h1>
     <div class="typing-lines">
@@ -94,7 +96,7 @@
     </div>
 
     <!-- NAVIGATION TABS -->
-    <nav class="tabs" role="tablist" aria-label="Love sections">
+    <nav class="tabs" role="tablist" aria-label="Love sections" data-i18n-label="labelTabs">
       <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" type="button" data-i18n="tabOverview">💌 Love &amp; Distance</button>
       <button class="tab-btn" data-tab="openwhen" role="tab" aria-selected="false" type="button" data-i18n="tabOpenWhen">✉️ Open When</button>
       <button class="tab-btn" data-tab="memories" role="tab" aria-selected="false" type="button" data-i18n="tabMemories">📸 Memories</button>
@@ -116,7 +118,7 @@
 
       <!-- VOICE NOTE PLAYER -->
       <div class="voice-card" id="voiceCard" hidden>
-        <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Play voice message">▶</button>
+        <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Play voice message" data-i18n-label="labelVoice">▶</button>
         <div class="voice-meta">
           <div class="voice-top">
             <span class="voice-title" data-i18n="voiceTitle">🎙️ Voice Note from Kerem</span>
@@ -176,7 +178,7 @@
 
     <!-- FOOTER -->
     <div class="final-footer">
-      <div class="signature" id="signature" role="button" tabindex="0" title="Tap for a secret">
+      <div class="signature" id="signature" role="button" tabindex="0" title="Tap for a secret" data-i18n-label="labelSecret">
         KEREM &amp; HANNA · Since 07 Oct 2025
       </div>
       <button id="replayBtn" type="button" class="btn-ghost" data-i18n="replayBtn">↺ Replay</button>
@@ -187,7 +189,7 @@
 <!-- OPEN WHEN LETTER MODAL -->
 <div class="modal-backdrop" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="letter-modal">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Close letter">✕</button>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close letter" data-i18n-label="labelClose">✕</button>
     <div class="modal-icon" id="modalIcon">💌</div>
     <h2 class="modal-title" id="modalTitle">Open when…</h2>
     <p class="modal-body" id="modalBody"></p>
@@ -198,8 +200,8 @@
 <canvas id="fx"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=2"></script>
-<script src="christmas.js"></script>
-<script src="extras.js"></script>
+<script src="script.js?v=3"></script>
+<script src="christmas.js?v=3"></script>
+<script src="extras.js?v=3"></script>
 </body>
 </html>

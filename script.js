@@ -4,121 +4,131 @@
 const CONFIG = {
     loveStart: new Date(2025, 9, 7, 0, 0, 0),      // 7 Ekim 2025 (Ay 0'dan başlar: 9 = Ekim)
     reunionDate: new Date(2027, 1, 14, 0, 0, 0),   // Bir sonraki buluşma tarihi (İstersen null yapabilirsin)
-    cityA: { en: "🇹🇷 Antalya, Turkey", tr: "🇹🇷 Antalya, Türkiye" },
-    cityB: { en: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow, Scotland", tr: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow, İskoçya" },
+    cityA: { en: "🇹🇷 Antalya, Turkey", tr: "🇹🇷 Antalya, Türkiye", pl: "🇹🇷 Antalya, Turcja" },
+    cityB: { en: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow, Scotland", tr: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow, İskoçya", pl: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow, Szkocja" },
     distanceKm: 3353,                              // Antalya ↔ Glasgow gerçek mesafe (km)
     voiceFile: "voice.mp3",                        // Klasöre voice.mp3 koyduğunda sesli mesaj kartı görünür
 
-    // Polaroid Fotoğrafları (10 Anı — Her biri EN & TR başlık ve arka yüz notu ile)
+    // Polaroid Fotoğrafları (10 Anı — Her biri EN, TR & PL başlık ve arka yüz notu ile)
     memories: [
         {
             photo: "photos/memory1.jpg",
             emoji: "🖤",
             gradient: "linear-gradient(135deg, #2d1b3d, #e11d48)",
-            date: { en: "Memory #1", tr: "Anı #1" },
-            caption: { en: "Night Out With You", tr: "Seninle Gece Gezmesi" },
+            date: { en: "Memory #1", tr: "Anı #1", pl: "Wspomnienie nr 1" },
+            caption: { en: "Night Out With You", tr: "Seninle Gece Gezmesi", pl: "Nocne wyjście z Tobą" },
             note: {
                 en: "Matching in black, shining brighter than the whole night. Every evening with you feels like magic.",
-                tr: "Siyahlar içinde, bütün geceden daha çok parlıyoruz. Seninle her akşam bir büyü gibi."
+                tr: "Siyahlar içinde, bütün geceden daha çok parlıyoruz. Seninle her akşam bir büyü gibi.",
+                pl: "Oboje na czarno, jaśniejsi niż cała ta noc. Każdy wieczór z Tobą jest jak magia."
             }
         },
         {
             photo: "photos/memory2.jpg",
             emoji: "☁️",
             gradient: "linear-gradient(135deg, #60a5fa, #f472b6)",
-            date: { en: "Memory #2", tr: "Anı #2" },
-            caption: { en: "Blue Skies & Silly Smiles", tr: "Mavi Gökyüzü & Tatlılık" },
+            date: { en: "Memory #2", tr: "Anı #2", pl: "Wspomnienie nr 2" },
+            caption: { en: "Blue Skies & Silly Smiles", tr: "Mavi Gökyüzü & Tatlılık", pl: "Błękitne niebo i głupie minki" },
             note: {
                 en: "Even under the bluest sky, my favorite view is still your playful face right next to mine.",
-                tr: "En mavi gökyüzünün altında bile en sevdiğim manzara hâlâ yanımdaki o tatlı yüzün."
+                tr: "En mavi gökyüzünün altında bile en sevdiğim manzara hâlâ yanımdaki o tatlı yüzün.",
+                pl: "Nawet pod najbardziej błękitnym niebem moim ulubionym widokiem jest Twoja rozbawiona buzia tuż obok mojej."
             }
         },
         {
             photo: "photos/memory3.jpg",
             emoji: "🌅",
             gradient: "linear-gradient(135deg, #fb923c, #f43f5e)",
-            date: { en: "Memory #3", tr: "Anı #3" },
-            caption: { en: "Golden Hour Hugs", tr: "Gün Batımı Sarılması" },
+            date: { en: "Memory #3", tr: "Anı #3", pl: "Wspomnienie nr 3" },
+            caption: { en: "Golden Hour Hugs", tr: "Gün Batımı Sarılması", pl: "Uściski o zachodzie słońca" },
             note: {
                 en: "Wrapped in your arms under the warm sun — this is what home feels like to me.",
-                tr: "Sıcak güneşin altında kollarının arasında olmak — benim için ev tam olarak bu."
+                tr: "Sıcak güneşin altında kollarının arasında olmak — benim için ev tam olarak bu.",
+                pl: "Być w Twoich ramionach, w ciepłym słońcu — właśnie tym jest dla mnie dom."
             }
         },
         {
             photo: "photos/memory4.jpg",
             emoji: "🥂",
             gradient: "linear-gradient(135deg, #f59e0b, #be123c)",
-            date: { en: "Memory #4", tr: "Anı #4" },
-            caption: { en: "Our Favorite Date Night", tr: "En Güzel Akşamımız" },
+            date: { en: "Memory #4", tr: "Anı #4", pl: "Wspomnienie nr 4" },
+            caption: { en: "Our Favorite Date Night", tr: "En Güzel Akşamımız", pl: "Nasza ulubiona randka" },
             note: {
                 en: "Warm lights, good drinks, and the prettiest girl in the room leaning right into me.",
-                tr: "Sıcak ışıklar, güzel içecekler ve ortamdaki en güzel kız tam yanı başımda."
+                tr: "Sıcak ışıklar, güzel içecekler ve ortamdaki en güzel kız tam yanı başımda.",
+                pl: "Ciepłe światła, dobre drinki i najpiękniejsza dziewczyna na sali, wtulona prosto we mnie."
             }
         },
         {
             photo: "photos/memory5.jpg",
             emoji: "💋",
             gradient: "linear-gradient(135deg, #fb7185, #f43f5e)",
-            date: { en: "Memory #5", tr: "Anı #5" },
-            caption: { en: "My Cutest Kiss", tr: "En Tatlı Öpücüğüm" },
+            date: { en: "Memory #5", tr: "Anı #5", pl: "Wspomnienie nr 5" },
+            caption: { en: "My Cutest Kiss", tr: "En Tatlı Öpücüğüm", pl: "Mój najsłodszy buziak" },
             note: {
                 en: "Even a quick Burger King stop turns into my favorite memory when it's with you, my queen.",
-                tr: "Seninle olunca sıradan bir Burger King molası bile en sevdiğim anıya dönüşüyor kraliçem."
+                tr: "Seninle olunca sıradan bir Burger King molası bile en sevdiğim anıya dönüşüyor kraliçem.",
+                pl: "Nawet szybki postój w Burger Kingu staje się moim ulubionym wspomnieniem, kiedy jestem z Tobą, moja królowo."
             }
         },
         {
             photo: "photos/memory6.jpg",
             emoji: "☀️",
             gradient: "linear-gradient(135deg, #38bdf8, #fb7185)",
-            date: { en: "Memory #6", tr: "Anı #6" },
-            caption: { en: "Sunny & Playful", tr: "Güneşli & Şımarık" },
+            date: { en: "Memory #6", tr: "Anı #6", pl: "Wspomnienie nr 6" },
+            caption: { en: "Sunny & Playful", tr: "Güneşli & Şımarık", pl: "Słonecznie i wesoło" },
             note: {
                 en: "I love how we can just be goofy, happy, and completely ourselves together.",
-                tr: "Birlikte bu kadar eğlenceli, mutlu ve tamamen kendimiz olabilmemizi çok seviyorum."
+                tr: "Birlikte bu kadar eğlenceli, mutlu ve tamamen kendimiz olabilmemizi çok seviyorum.",
+                pl: "Uwielbiam to, że razem możemy się wygłupiać, być szczęśliwi i całkowicie sobą."
             }
         },
         {
             photo: "photos/memory7.jpg",
             emoji: "😘",
             gradient: "linear-gradient(135deg, #4c1d95, #ec4899)",
-            date: { en: "Memory #7", tr: "Anı #7" },
-            caption: { en: "A Kiss on Your Cheek", tr: "Yanağına Bir Öpücük" },
+            date: { en: "Memory #7", tr: "Anı #7", pl: "Wspomnienie nr 7" },
+            caption: { en: "A Kiss on Your Cheek", tr: "Yanağına Bir Öpücük", pl: "Buziak w policzek" },
             note: {
                 en: "If I could freeze one moment forever, it would be kissing your cheek and never letting go.",
-                tr: "Tek bir anı sonsuza kadar dondurabilseydim, yanağından öptüğüm o anı seçerdim."
+                tr: "Tek bir anı sonsuza kadar dondurabilseydim, yanağından öptüğüm o anı seçerdim.",
+                pl: "Gdyby dało się zatrzymać na zawsze jedną chwilę, byłaby to ta, w której całuję Cię w policzek i już nigdy nie puszczam."
             }
         },
         {
             photo: "photos/memory8.jpg",
             emoji: "✨",
             gradient: "linear-gradient(135deg, #f472b6, #f59e0b)",
-            date: { en: "Memory #8", tr: "Anı #8" },
-            caption: { en: "Sun-Kissed Us", tr: "Güneşin Altında Biz" },
+            date: { en: "Memory #8", tr: "Anı #8", pl: "Wspomnienie nr 8" },
+            caption: { en: "Sun-Kissed Us", tr: "Güneşin Altında Biz", pl: "My, skąpani w słońcu" },
             note: {
                 en: "Sunlight on your face, your head resting next to mine — pure perfection.",
-                tr: "Yüzüne vuran güneş, başının omzuma yaslanışı — saf mükemmellik."
+                tr: "Yüzüne vuran güneş, başının omzuma yaslanışı — saf mükemmellik.",
+                pl: "Słońce na Twojej twarzy, Twoja głowa oparta tuż przy mojej — czysta doskonałość."
             }
         },
         {
             photo: "photos/memory9.jpg",
             emoji: "🙈",
             gradient: "linear-gradient(135deg, #3b82f6, #ec4899)",
-            date: { en: "Memory #9", tr: "Anı #9" },
-            caption: { en: "Shy & Silly", tr: "Utangaç & Eğlenceli" },
+            date: { en: "Memory #9", tr: "Anı #9", pl: "Wspomnienie nr 9" },
+            caption: { en: "Shy & Silly", tr: "Utangaç & Eğlenceli", pl: "Nieśmiało i wesoło" },
             note: {
                 en: "Even when you hide your face, you're still the cutest person in the whole world to me.",
-                tr: "Yüzünü sakladığında bile benim için dünyanın en tatlı insanısın."
+                tr: "Yüzünü sakladığında bile benim için dünyanın en tatlı insanısın.",
+                pl: "Nawet kiedy chowasz twarz, jesteś dla mnie najsłodszą osobą na całym świecie."
             }
         },
         {
             photo: "photos/memory10.jpg",
             emoji: "💛",
             gradient: "linear-gradient(135deg, #facc15, #f43f5e)",
-            date: { en: "Memory #10", tr: "Anı #10" },
-            caption: { en: "Cozy & Close", tr: "Sıcacık & Yan Yana" },
+            date: { en: "Memory #10", tr: "Anı #10", pl: "Wspomnienie nr 10" },
+            caption: { en: "Cozy & Close", tr: "Sıcacık & Yan Yana", pl: "Przytulnie i blisko" },
             note: {
                 en: "Right next to you is my favorite place on earth. I love you more every single day, Hanna.",
-                tr: "Senin hemen yanın dünyadaki en sevdiğim yer. Seni her geçen gün daha çok seviyorum Hanna."
+                tr: "Senin hemen yanın dünyadaki en sevdiğim yer. Seni her geçen gün daha çok seviyorum Hanna.",
+                pl: "Tuż obok Ciebie jest moje ulubione miejsce na ziemi. Z każdym dniem kocham Cię coraz bardziej, Haniu."
             }
         }
     ],
@@ -127,47 +137,52 @@ const CONFIG = {
     timeline: [
         {
             icon: "💬",
-            date: { en: "The First Spark", tr: "İlk Kıvılcım" },
-            title: { en: "When Antalya met Glasgow", tr: "Antalya ile Glasgow'un kesişimi" },
+            date: { en: "The First Spark", tr: "İlk Kıvılcım", pl: "Pierwsza iskra" },
+            title: { en: "When Antalya met Glasgow", tr: "Antalya ile Glasgow'un kesişimi", pl: "Gdy Antalya spotkała Glasgow" },
             desc: {
                 en: "From the very first message across 3,353 km, something felt different — warm, effortless, and real.",
-                tr: "3.353 km öteden gelen daha ilk mesajda bile farklı bir şey vardı — sıcak, doğal ve gerçek."
+                tr: "3.353 km öteden gelen daha ilk mesajda bile farklı bir şey vardı — sıcak, doğal ve gerçek.",
+                pl: "Już od pierwszej wiadomości, mimo 3353 km, czuć było coś innego — ciepłego, naturalnego i prawdziwego."
             }
         },
         {
             icon: "❤️",
-            date: { en: "07 October 2025", tr: "07 Ekim 2025" },
-            title: { en: "Our Day — Kerem & Hanna", tr: "Bizim Günümüz — Kerem & Hanna" },
+            date: { en: "07 October 2025", tr: "07 Ekim 2025", pl: "7 października 2025" },
+            title: { en: "Our Day — Kerem & Hanna", tr: "Bizim Günümüz — Kerem & Hanna", pl: "Nasz dzień — Kerem i Hanna" },
             desc: {
                 en: "The official start of loving you every single second, from Antalya to Glasgow.",
-                tr: "Antalya'dan Glasgow'a seni her saniye sevmenin resmi başlangıcı."
+                tr: "Antalya'dan Glasgow'a seni her saniye sevmenin resmi başlangıcı.",
+                pl: "Oficjalny początek kochania Cię w każdej sekundzie, z Antalyi aż do Glasgow."
             }
         },
         {
             icon: "🌹",
-            date: { en: "14 February 2026", tr: "14 Şubat 2026" },
-            title: { en: "Our First Valentine's Day", tr: "İlk Sevgililer Günümüz" },
+            date: { en: "14 February 2026", tr: "14 Şubat 2026", pl: "14 lutego 2026" },
+            title: { en: "Our First Valentine's Day", tr: "İlk Sevgililer Günümüz", pl: "Nasze pierwsze walentynki" },
             desc: {
                 en: "I built this little corner of the internet just to remind you that you are always in my heart.",
-                tr: "Kalbimde her zaman yerin olduğunu hatırlatmak için internetin bu küçük köşesini senin için yaptım."
+                tr: "Kalbimde her zaman yerin olduğunu hatırlatmak için internetin bu küçük köşesini senin için yaptım.",
+                pl: "Ten mały zakątek internetu powstał tylko po to, by Ci przypominać, że zawsze jesteś w moim sercu."
             }
         },
         {
             icon: "🎉",
-            date: { en: "07 October 2026", tr: "07 Ekim 2026" },
-            title: { en: "Our 1st Anniversary", tr: "1. Yıldönümümüz" },
+            date: { en: "07 October 2026", tr: "07 Ekim 2026", pl: "7 października 2026" },
+            title: { en: "Our 1st Anniversary", tr: "1. Yıldönümümüz", pl: "Nasza pierwsza rocznica" },
             desc: {
                 en: "A whole year of love, late-night calls, laughter, and proving that 3,353 km is nothing against us.",
-                tr: "Sevgi, gece sohbetleri, kahkahalar ve 3.353 km'nin bize hiçbir şey olmadığını kanıtlayan koca bir yıl."
+                tr: "Sevgi, gece sohbetleri, kahkahalar ve 3.353 km'nin bize hiçbir şey olmadığını kanıtlayan koca bir yıl.",
+                pl: "Cały rok miłości, nocnych rozmów, śmiechu i dowodów na to, że 3353 km to dla nas nic."
             }
         },
         {
             icon: "💍",
             isToday: true,
-            title: { en: "Today & Forever Ahead", tr: "Bugün ve Sonsuza Dek" },
+            title: { en: "Today & Forever Ahead", tr: "Bugün ve Sonsuza Dek", pl: "Dziś i na zawsze" },
             desc: {
                 en: "Still falling deeper in love with you every day — counting down until Antalya and Glasgow become 0 km.",
-                tr: "Sana her geçen gün daha da derinden âşık oluyorum — Antalya ile Glasgow arası 0 km olana kadar gün sayıyoruz."
+                tr: "Sana her geçen gün daha da derinden âşık oluyorum — Antalya ile Glasgow arası 0 km olana kadar gün sayıyoruz.",
+                pl: "Z każdym dniem zakochuję się w Tobie coraz mocniej — i odliczam dni, aż między Antalyą a Glasgow będzie 0 km."
             }
         }
     ],
@@ -176,66 +191,74 @@ const CONFIG = {
     openWhen: [
         {
             icon: "🥺",
-            title: { en: "Open when you miss me", tr: "Beni özlediğinde aç" },
-            sub: { en: "Tap to read", tr: "Okumak için dokun" },
+            title: { en: "Open when you miss me", tr: "Beni özlediğinde aç", pl: "Otwórz, gdy za mną tęsknisz" },
+            sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
                 en: "Close your eyes for five seconds and take a deep breath.\n\nRight now, wherever I am, I am missing you just as much. The miles between us are temporary, but what I feel for you is forever. Send me a text or call me — I'm always just one heartbeat away.",
-                tr: "Beş saniyeliğine gözlerini kapat ve derin bir nefes al.\n\nŞu an nerede olursam olayım seni en az senin kadar özlüyorum. Aramızdaki kilometreler geçici ama sana hissettiklerim sonsuz. Bana yaz ya da ara — her zaman bir kalp atışı uzağındayım."
+                tr: "Beş saniyeliğine gözlerini kapat ve derin bir nefes al.\n\nŞu an nerede olursam olayım seni en az senin kadar özlüyorum. Aramızdaki kilometreler geçici ama sana hissettiklerim sonsuz. Bana yaz ya da ara — her zaman bir kalp atışı uzağındayım.",
+                pl: "Zamknij oczy na pięć sekund i weź głęboki oddech.\n\nTeraz, gdziekolwiek jestem, tęsknię za Tobą tak samo mocno. Kilometry między nami są tymczasowe, ale to, co do Ciebie czuję, jest na zawsze. Napisz do mnie albo zadzwoń — zawsze jestem tylko o jedno uderzenie serca od Ciebie."
             }
         },
         {
             icon: "🌧️",
-            title: { en: "Open when you're sad", tr: "Üzgün olduğunda aç" },
-            sub: { en: "Tap to read", tr: "Okumak için dokun" },
+            title: { en: "Open when you're sad", tr: "Üzgün olduğunda aç", pl: "Otwórz, gdy Ci smutno" },
+            sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
                 en: "I hate that I can't wipe your tears in person right now, so let these words wrap around you like a hug.\n\nYou are stronger than whatever is hurting you today, and you never have to carry it alone. Tell me everything — I'm listening, and I'm always on your side.",
-                tr: "Şu an yanında olup gözyaşlarını silememekten nefret ediyorum, bu yüzden bırak bu kelimeler sana sımsıkı sarılsın.\n\nBugün seni üzen her neyse ondan daha güçlüsün ve bunu asla tek başına taşımak zorunda değilsin. Bana her şeyi anlat — seni dinliyorum ve her zaman senin yanındayım."
+                tr: "Şu an yanında olup gözyaşlarını silememekten nefret ediyorum, bu yüzden bırak bu kelimeler sana sımsıkı sarılsın.\n\nBugün seni üzen her neyse ondan daha güçlüsün ve bunu asla tek başına taşımak zorunda değilsin. Bana her şeyi anlat — seni dinliyorum ve her zaman senin yanındayım.",
+                pl: "Nie znoszę tego, że nie mogę teraz być obok i otrzeć Twoich łez, więc niech te słowa otulą Cię jak uścisk.\n\nJesteś silniejsza niż to, co Cię dziś boli, i nigdy nie musisz dźwigać tego sama. Opowiedz mi o wszystkim — słucham Cię i zawsze jestem po Twojej stronie."
             }
         },
         {
             icon: "🌙",
-            title: { en: "Open when you can't sleep", tr: "Uyuyamadığında aç" },
-            sub: { en: "Tap to read", tr: "Okumak için dokun" },
+            title: { en: "Open when you can't sleep", tr: "Uyuyamadığında aç", pl: "Otwórz, gdy nie możesz spać" },
+            sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
                 en: "Switch to Night Mode (🌙) and look at the stars for a moment.\n\nWe are looking up at the exact same sky. Let your mind rest, breathe slowly, and imagine my arms around you keeping you safe and warm until morning. Sweet dreams, my love.",
-                tr: "Gece Modunu (🌙) aç ve bir anlığına yıldızlara bak.\n\nAynı gökyüzünün altındayız. Zihnini dinlendir, yavaşça nefes al ve sabaha kadar seni güvende ve sıcacık tutan kollarımı hayal et. Tatlı rüyalar sevgilim."
+                tr: "Gece Modunu (🌙) aç ve bir anlığına yıldızlara bak.\n\nAynı gökyüzünün altındayız. Zihnini dinlendir, yavaşça nefes al ve sabaha kadar seni güvende ve sıcacık tutan kollarımı hayal et. Tatlı rüyalar sevgilim.",
+                pl: "Włącz tryb nocny (🌙) i popatrz przez chwilę na gwiazdy.\n\nPatrzymy na dokładnie to samo niebo. Daj odpocząć myślom, oddychaj powoli i wyobraź sobie moje ramiona, w których do rana jest Ci bezpiecznie i ciepło. Słodkich snów, kochanie."
             }
         },
         {
             icon: "😊",
-            title: { en: "Open when you need a smile", tr: "Gülümsemeye ihtiyacın olduğunda aç" },
-            sub: { en: "Tap to read", tr: "Okumak için dokun" },
+            title: { en: "Open when you need a smile", tr: "Gülümsemeye ihtiyacın olduğunda aç", pl: "Otwórz, gdy potrzebujesz uśmiechu" },
+            sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
                 en: "Reminder: You have the prettiest smile in the entire universe, and yes, I'm still completely obsessed with you (and your cute 🍑).\n\nNow go tap 'Send a Kiss' 10 times — doctor's orders!",
-                tr: "Hatırlatma: Evrendeki en güzel gülümsemeye sahipsin ve evet, sana hâlâ deli gibi âşığım (ve o tatlı 🍑'na da).\n\nŞimdi gidip 10 kez 'Öpücük Gönder' butonuna bas — doktor tavsiyesi!"
+                tr: "Hatırlatma: Evrendeki en güzel gülümsemeye sahipsin ve evet, sana hâlâ deli gibi âşığım (ve o tatlı 🍑'na da).\n\nŞimdi gidip 10 kez 'Öpücük Gönder' butonuna bas — doktor tavsiyesi!",
+                pl: "Przypomnienie: masz najpiękniejszy uśmiech w całym wszechświecie i tak, wciąż mam na Twoim punkcie absolutną obsesję (i na punkcie Twojej słodkiej 🍑 też).\n\nA teraz kliknij „Wyślij buziaka” 10 razy — zalecenie lekarza!"
             }
         },
         {
             icon: "✈️",
-            title: { en: "Open when distance feels hard", tr: "Mesafe zor geldiğinde aç" },
-            sub: { en: "Tap to read", tr: "Okumak için dokun" },
+            title: { en: "Open when distance feels hard", tr: "Mesafe zor geldiğinde aç", pl: "Otwórz, gdy odległość daje się we znaki" },
+            sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
                 en: "Long distance isn't easy, and it's okay to feel tired of waiting.\n\nEvery single day that passes is one day closer to never having to say goodbye at an airport again. You are worth every mile, every timezone, and every second of waiting.",
-                tr: "Uzak mesafe kolay değil ve beklemekten yorulmuş hissetmen çok normal.\n\nGeçen her gün, bir daha hiç vedalaşmak zorunda kalmayacağımız güne bir adım daha yaklaştırıyor. Her kilometreye, her saat farkına ve beklediğim her saniyeye değersin."
+                tr: "Uzak mesafe kolay değil ve beklemekten yorulmuş hissetmen çok normal.\n\nGeçen her gün, bir daha hiç vedalaşmak zorunda kalmayacağımız güne bir adım daha yaklaştırıyor. Her kilometreye, her saat farkına ve beklediğim her saniyeye değersin.",
+                pl: "Związek na odległość nie jest łatwy i masz prawo czuć się zmęczona czekaniem.\n\nKażdy mijający dzień przybliża nas do chwili, gdy już nigdy nie będziemy musieli żegnać się na lotnisku. Jesteś warta każdego kilometra, każdej strefy czasowej i każdej sekundy czekania."
             }
         },
         {
             icon: "💘",
-            title: { en: "Open to know how much I love you", tr: "Seni ne kadar sevdiğimi bilmek için aç" },
-            sub: { en: "Tap to read", tr: "Okumak için dokun" },
+            title: { en: "Open to know how much I love you", tr: "Seni ne kadar sevdiğimi bilmek için aç", pl: "Otwórz, by wiedzieć, jak bardzo Cię kocham" },
+            sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
                 en: "More than all the stars in the sky, more than words could ever fit on this screen.\n\nI love who you are, how you make me feel, and the future I see when I look at you. Thank you for being mine, Hanna.",
-                tr: "Gökyüzündeki tüm yıldızlardan daha fazla, bu ekrana sığabilecek tüm kelimelerden daha fazla.\n\nOlduğun kişiyi, bana hissettirdiklerini ve sana baktığımda gördüğüm geleceğimizi çok seviyorum. Benim olduğun için teşekkür ederim Hanna."
+                tr: "Gökyüzündeki tüm yıldızlardan daha fazla, bu ekrana sığabilecek tüm kelimelerden daha fazla.\n\nOlduğun kişiyi, bana hissettirdiklerini ve sana baktığımda gördüğüm geleceğimizi çok seviyorum. Benim olduğun için teşekkür ederim Hanna.",
+                pl: "Bardziej niż wszystkie gwiazdy na niebie, bardziej, niż zdołają opisać słowa na tym ekranie.\n\nKocham to, kim jesteś, to, jak się przy Tobie czuję, i przyszłość, którą widzę, gdy na Ciebie patrzę. Dziękuję, że jesteś moja, Haniu."
             }
         }
     ]
 };
 
 // =========================================================================
-// BILINGUAL DICTIONARY (EN / TR)
+// DICTIONARY (EN / TR / PL)
 // =========================================================================
 const I18N = {
     en: {
+        pageTitle: "For You, Hanna ❤️",
+        locale: "en-GB",
         heroTitle: "HANNA, I LOVE YOU",
         envLetter: "For Hanna 💌",
         tapEnvelope: "Tap the envelope to open",
@@ -278,6 +301,16 @@ const I18N = {
         voiceFailed: "The voice note couldn't play right now, please try again 🎙️",
         flipHint: "Tap to flip back ↺",
         photoHint: "Add photo in /photos",
+        todayLabel: (date, n) => `Today · ${date} (Day ${n})`,
+        langToast: "Switched to English 🇬🇧",
+        labelLang: "Language",
+        labelTheme: "Night mode",
+        labelMusic: "Music",
+        labelEnvelope: "Open the envelope",
+        labelTabs: "Love sections",
+        labelVoice: "Play voice message",
+        labelSecret: "Tap for a secret",
+        labelClose: "Close letter",
         typing: [
             "No matter the distance…",
             "No matter the time…",
@@ -332,6 +365,8 @@ const I18N = {
         ]
     },
     tr: {
+        pageTitle: "Senin İçin, Hanna ❤️",
+        locale: "tr-TR",
         heroTitle: "HANNA, SENİ SEVİYORUM",
         envLetter: "Hanna İçin 💌",
         tapEnvelope: "Açmak için zarfa dokun",
@@ -374,6 +409,16 @@ const I18N = {
         voiceFailed: "Sesli mesaj şu an çalınamadı, lütfen tekrar dene 🎙️",
         flipHint: "Geri çevirmek için dokun ↺",
         photoHint: "/photos klasörüne ekle",
+        todayLabel: (date, n) => `Bugün · ${date} (${n}. Gün)`,
+        langToast: "Türkçe'ye geçildi 🇹🇷",
+        labelLang: "Dil",
+        labelTheme: "Gece modu",
+        labelMusic: "Müzik",
+        labelEnvelope: "Zarfı aç",
+        labelTabs: "Sayfa bölümleri",
+        labelVoice: "Sesli mesajı oynat",
+        labelSecret: "Gizli mesaj için dokun",
+        labelClose: "Mektubu kapat",
         typing: [
             "Mesafe ne olursa olsun…",
             "Zaman ne kadar geçerse geçsin…",
@@ -426,6 +471,114 @@ const I18N = {
             "Çünkü senin mutluluğun benim mutluluğum.",
             "Çünkü seni sevmek hayatımda yaptığım en kolay şey."
         ]
+    },
+    pl: {
+        pageTitle: "Dla Ciebie, Haniu ❤️",
+        locale: "pl-PL",
+        heroTitle: "HANIU, KOCHAM CIĘ",
+        envLetter: "Dla Hani 💌",
+        tapEnvelope: "Dotknij koperty, aby ją otworzyć",
+        waitTitle: "Będę na Ciebie czekać.",
+        waitHint: "Dotknij karty, aby przejść dalej",
+        finalTitle: "Kocham Cię. Na zawsze. ❤️",
+        lovingYouFor: "Kocham Cię już od",
+        loveNote: "Odległość między nami nie osłabia mojej miłości do Ciebie. Wręcz przeciwnie, z każdym dniem ta miłość rośnie. Wierzę, że pewnego dnia, gdy będziemy razem, wszystkie te trudne dni ustąpią miejsca szczęściu.",
+        tabOverview: "💌 Miłość i odległość",
+        tabOpenWhen: "✉️ Otwórz, gdy…",
+        tabMemories: "📸 Wspomnienia",
+        tabTimeline: "📅 Nasza historia",
+        reasonPrompt: "Dotknij poniżej, aby poznać powód 💌",
+        reasonDefault: "Każdy najmniejszy szczegół w Tobie sprawia, że zakochuję się na nowo.",
+        reasonBtn: "Dlaczego Cię kocham? 💌",
+        kissBtn: "Wyślij buziaka 💋",
+        voiceTitle: "🎙️ Wiadomość głosowa od Kerema",
+        reunionLabel: "Do naszego spotkania zostało",
+        reunionSoon: "Odliczamy do 0 km między nami ✈️❤️",
+        reunionToday: "Dziś jesteśmy razem! 🎉❤️",
+        openWhenIntro: "Otwórz dowolną kopertę, kiedy tylko potrzebujesz mojej bliskości. 💌",
+        memoriesIntro: "Dotknij dowolnego zdjęcia, aby je odwrócić i przeczytać ukrytą notatkę. 📸",
+        timelineIntro: "Każda chwila, która nas do siebie zbliżyła. ✨",
+        replayBtn: "↺ Od początku",
+        modalSign: "Zawsze Twój, Kerem ❤️",
+        signature: "KEREM & HANNA · Od 7 października 2025",
+        valToday: "Szczęśliwych walentynek! To dziś. To my. ❤️",
+        valCountdown: (d, h, m, s) => `Do walentynek: ${d} ${d === 1 ? "dzień" : "dni"} · ${h} h · ${m} min · ${s} s`,
+        counterFmt: (d, h, m, s) => `${d} ${d === 1 ? "dnia" : "dni"} · ${h} h · ${m} min · ${s} s`,
+        reunionFmt: (d, h, m, s) => `${d} ${d === 1 ? "dzień" : "dni"} · ${h} h · ${m} min · ${s} s`,
+        todayLabel: (date, n) => `Dziś · ${date} (dzień ${n})`,
+        reasonBadge: (n, total) => `Powód ${n} z ${total} 💌`,
+        kissToast: (n) => `Buziak nr ${n} leci do Hani! 💋❤️`,
+        musicOn: "Muzyka gra 🎵",
+        musicOff: "Muzyka wstrzymana ⏸️",
+        tapFirst: "Najpierw dotknij ekranu w innym miejscu!",
+        foreverToast: "Na zawsze Twój, Haniu 💗",
+        replayToast: "Zaczynamy od początku 💌",
+        nightOn: "Tryb gwiaździstej nocy włączony 🌙✨",
+        nightOff: "Romantyczny tryb dzienny włączony 🌸☀️",
+        voiceFailed: "Nie udało się odtworzyć wiadomości, spróbuj ponownie 🎙️",
+        flipHint: "Dotknij, aby odwrócić ↺",
+        photoHint: "Dodaj zdjęcie do /photos",
+        langToast: "Zmieniono język na polski 🇵🇱",
+        labelLang: "Język",
+        labelTheme: "Tryb nocny",
+        labelMusic: "Muzyka",
+        labelEnvelope: "Otwórz kopertę",
+        labelTabs: "Sekcje strony",
+        labelVoice: "Odtwórz wiadomość głosową",
+        labelSecret: "Dotknij, aby odkryć sekret",
+        labelClose: "Zamknij list",
+        typing: [
+            "Bez względu na odległość…",
+            "Bez względu na czas…",
+            "Wciąż tu jestem. Wciąż Twój."
+        ],
+        secrets: [
+            "Sekret odkryty: Kerem kocha Hanię ponad wszystko 💍",
+            "Ciekawostka: myślę o Tobie 24/7 💭❤️",
+            "Nie mogę się doczekać, aż będzie nas dzielić 0 km ✈️💖"
+        ],
+        reasons: [
+            "Bo Twój uśmiech rozświetla mój świat.",
+            "Bo masz piękne oczy.",
+            "Bo Twój głos to moja ulubiona melodia.",
+            "Bo masz cudowne piersi (🙈).",
+            "Bo masz słodką 🍑.",
+            "Bo jesteś moją najlepszą przyjaciółką.",
+            "Bo przy Tobie mogę być sobą.",
+            "Bo wspierasz moje marzenia.",
+            "Bo z Tobą nawet cisza jest przyjemna.",
+            "Bo masz najlepsze serce na świecie.",
+            "Bo patrzysz na mnie tak, jak nikt inny.",
+            "Bo rozśmieszasz mnie jak nikt inny.",
+            "Bo jesteś niesamowicie mądra.",
+            "Bo jest w Tobie tyle ciepła.",
+            "Bo tęsknię za Tobą w każdej sekundzie, gdy nie jesteśmy razem.",
+            "Bo to Ty jesteś moim domem.",
+            "Bo mamy żarty, które rozumiemy tylko my.",
+            "Bo inspirujesz mnie, by stawać się lepszym człowiekiem.",
+            "Bo Twoje uściski mnie leczą.",
+            "Bo jesteś piękna w środku i na zewnątrz.",
+            "Bo masz w sobie tyle pasji.",
+            "Bo tak głęboko się troszczysz.",
+            "Bo tworzymy zgrany duet.",
+            "Bo uwielbiam, jak wymawiasz moje imię.",
+            "Bo zwykłe dni zamieniasz w wyjątkowe.",
+            "Bo jesteś urocza, nawet gdy się złościsz.",
+            "Bo uwielbiam nasze długie nocne rozmowy.",
+            "Bo ufam Ci bezgranicznie.",
+            "Bo jesteś moją bezpieczną przystanią.",
+            "Bo uwielbiam Twój styl.",
+            "Bo rozumiesz mnie bez słów.",
+            "Bo każda piosenka o miłości przypomina mi Ciebie.",
+            "Bo gdy na Ciebie patrzę, czuję spokój.",
+            "Bo jesteś taka czuła i delikatna.",
+            "Bo jesteś silna.",
+            "Bo nie wyobrażam sobie przyszłości bez Ciebie.",
+            "Bo akceptujesz mnie takim, jaki jestem.",
+            "Bo uwielbiam, jak trzymasz mnie za rękę.",
+            "Bo Twoje szczęście jest moim szczęściem.",
+            "Bo kochanie Ciebie to najłatwiejsza rzecz, jaką robię w życiu."
+        ]
     }
 };
 
@@ -447,8 +600,6 @@ const el = {
     signature: document.getElementById("signature"),
     musicBtn: document.getElementById("musicBtn"),
     langBtn: document.getElementById("langBtn"),
-    langFlag: document.getElementById("langFlag"),
-    langLabel: document.getElementById("langLabel"),
     themeBtn: document.getElementById("themeBtn"),
     song: document.getElementById("song"),
     whoosh: document.getElementById("whoosh"),
@@ -482,7 +633,14 @@ const el = {
 // =========================================================================
 // STATE
 // =========================================================================
-let lang = localStorage.getItem("hanna_lang") || "en";
+// Saved choice first, then the phone's own language, then English.
+function initialLang() {
+    const saved = localStorage.getItem("hanna_lang");
+    if (I18N[saved]) return saved;
+    const preferred = (navigator.languages || [navigator.language]).map((code) => String(code).slice(0, 2).toLowerCase());
+    return preferred.find((code) => I18N[code]) || "en";
+}
+let lang = initialLang();
 let isNight = localStorage.getItem("hanna_night") === "true";
 let musicStarted = false;
 let isPlaying = false;
@@ -563,14 +721,15 @@ el.themeBtn.addEventListener("click", (e) => {
 });
 
 // =========================================================================
-// LANGUAGE SWITCHER (EN / TR)
+// LANGUAGE SWITCHER (TR / EN / PL)
 // =========================================================================
 function applyLanguage() {
     const dict = t();
     document.documentElement.lang = lang;
-    document.title = lang === "en" ? "For You, Hanna ❤️" : "Senin İçin, Hanna ❤️";
-    el.langFlag.textContent = lang === "en" ? "🇬🇧" : "🇹🇷";
-    el.langLabel.textContent = lang.toUpperCase();
+    document.title = dict.pageTitle;
+    el.langBtn.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+    });
 
     document.querySelectorAll("[data-i18n]").forEach((node) => {
         const key = node.getAttribute("data-i18n");
@@ -579,10 +738,16 @@ function applyLanguage() {
         }
     });
 
+    document.querySelectorAll("[data-i18n-label]").forEach((node) => {
+        const label = dict[node.getAttribute("data-i18n-label")];
+        node.setAttribute("aria-label", label);
+        if (node.title) node.title = label;
+    });
+
     el.signature.textContent = dict.signature;
     el.cityA.textContent = CONFIG.cityA[lang];
     el.cityB.textContent = CONFIG.cityB[lang];
-    el.distanceKm.textContent = `${CONFIG.distanceKm.toLocaleString()} km ❤️`;
+    el.distanceKm.textContent = `${CONFIG.distanceKm.toLocaleString(dict.locale)} km ❤️`;
 
     if (currentReasonIdx !== null) {
         el.reasonBadge.textContent = dict.reasonBadge(seenReasons, dict.reasons.length);
@@ -599,10 +764,12 @@ function applyLanguage() {
 
 el.langBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    lang = lang === "en" ? "tr" : "en";
+    const btn = e.target.closest("[data-lang]");
+    if (!btn || btn.dataset.lang === lang) return;
+    lang = btn.dataset.lang;
     localStorage.setItem("hanna_lang", lang);
     applyLanguage();
-    toast(lang === "tr" ? "Türkçe'ye geçildi 🇹🇷" : "Switched to English 🇬🇧", 1800);
+    toast(t().langToast, 1800);
 });
 
 // =========================================================================
@@ -1102,7 +1269,7 @@ function renderTimeline() {
     el.timelineList.innerHTML = "";
     const now = new Date();
     const totalDays = Math.max(1, Math.floor((now - CONFIG.loveStart) / 86400000));
-    const todayFormatted = now.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", {
+    const todayFormatted = now.toLocaleDateString(t().locale, {
         day: "2-digit",
         month: "long",
         year: "numeric"
@@ -1110,7 +1277,7 @@ function renderTimeline() {
 
     CONFIG.timeline.forEach((item) => {
         const dateLabel = item.isToday
-            ? (lang === "tr" ? `Bugün · ${todayFormatted} (${totalDays}. Gün)` : `Today · ${todayFormatted} (Day ${totalDays})`)
+            ? t().todayLabel(todayFormatted, totalDays)
             : item.date[lang];
 
         const row = document.createElement("div");

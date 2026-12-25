@@ -10,30 +10,30 @@ const EXTRAS = {
             // 1 Ocak 2027 00:00 Antalya (UTC+3)
             unlockAt: Date.parse("2027-01-01T00:00:00+03:00"),
             icon: "🎆",
-            title: { en: "Midnight in Antalya", tr: "Antalya'da gece yarısı" },
+            title: { en: "Midnight in Antalya", tr: "Antalya'da gece yarısı", pl: "Północ w Antalyi" },
             body: {
                 en: "It's already 2027 where I am, and my first thought of the new year is you.\n\nYou're still in last year for three more hours, so wait for me there. I have one more thing to tell you at your midnight.",
-                tr: "Benim olduğum yerde 2027 başladı ve yeni yılın ilk düşüncesi sensin.\n\nSen üç saat daha eski yıldasın, orada beni bekle. Senin gece yarında sana söyleyeceğim bir şey daha var."
+                tr: "Benim olduğum yerde 2027 başladı ve yeni yılın ilk düşüncesi sensin.\n\nSen üç saat daha eski yıldasın, orada beni bekle. Senin gece yarında sana söyleyeceğim bir şey daha var.", pl: "U mnie jest już 2027 rok i moja pierwsza myśl w nowym roku to ty.\n\nTy jesteś jeszcze trzy godziny w starym roku, więc poczekaj tam na mnie. O twojej północy powiem ci jeszcze jedną rzecz."
             }
         },
         {
             // 1 Ocak 2027 00:00 Glasgow (UTC+0)
             unlockAt: Date.parse("2027-01-01T00:00:00+00:00"),
             icon: "🥂",
-            title: { en: "Midnight in Glasgow", tr: "Glasgow'da gece yarısı" },
+            title: { en: "Midnight in Glasgow", tr: "Glasgow'da gece yarısı", pl: "Północ w Glasgow" },
             body: {
                 en: "Happy New Year, Hanna. Now we're in the same year again.\n\nThis is the year I get to hold you. Until then, this is my midnight kiss. 💋",
-                tr: "Mutlu yıllar Hanna. Artık yine aynı yıldayız.\n\nBu yıl sana sarılacağım yıl. O güne kadar bu da gece yarısı öpücüğüm. 💋"
+                tr: "Mutlu yıllar Hanna. Artık yine aynı yıldayız.\n\nBu yıl sana sarılacağım yıl. O güne kadar bu da gece yarısı öpücüğüm. 💋", pl: "Szczęśliwego Nowego Roku, Haniu. Znowu jesteśmy w tym samym roku.\n\nW tym roku cię przytulę. A do tego czasu to jest mój pocałunek o północy. 💋"
             }
         }
     ],
     plans: [
-        { icon: "🫂", en: "The longest hug at the airport. No rushing.", tr: "Havalimanında en uzun sarılma. Acele yok." },
-        { icon: "🍳", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puanlıyorsun." },
-        { icon: "🌅", en: "We watch a sunset together, on the same side of the sky.", tr: "Gün batımını birlikte izliyoruz, gökyüzünün aynı tarafında." },
-        { icon: "🎬", en: "Movie night. You pick, I pretend I don't fall asleep.", tr: "Film gecesi. Filmi sen seçiyorsun, ben uyumuyormuş gibi yapıyorum." },
-        { icon: "📸", en: "A new photo for this page.", tr: "Bu sayfaya koyacağımız yeni bir fotoğraf." },
-        { icon: "💃", en: "A slow dance in the room, to our song.", tr: "Odanın ortasında şarkımızla yavaş bir dans." }
+        { icon: "🫂", en: "The longest hug at the airport. No rushing.", tr: "Havalimanında en uzun sarılma. Acele yok.", pl: "Najdłuższy uścisk na lotnisku. Bez pośpiechu." },
+        { icon: "🍳", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puanlıyorsun.", pl: "Robię ci śniadanie, a ty oceniasz je szczerze." },
+        { icon: "🌅", en: "We watch a sunset together, on the same side of the sky.", tr: "Gün batımını birlikte izliyoruz, gökyüzünün aynı tarafında.", pl: "Oglądamy razem zachód słońca, po tej samej stronie nieba." },
+        { icon: "🎬", en: "Movie night. You pick, I pretend I don't fall asleep.", tr: "Film gecesi. Filmi sen seçiyorsun, ben uyumuyormuş gibi yapıyorum.", pl: "Wieczór filmowy. Ty wybierasz, ja udaję, że nie zasypiam." },
+        { icon: "📸", en: "A new photo for this page.", tr: "Bu sayfaya koyacağımız yeni bir fotoğraf.", pl: "Nowe zdjęcie na tę stronę." },
+        { icon: "💃", en: "A slow dance in the room, to our song.", tr: "Odanın ortasında şarkımızla yavaş bir dans.", pl: "Wolny taniec w pokoju, do naszej piosenki." }
     ]
 };
 
@@ -54,9 +54,19 @@ const EXTRAS = {
             starsDone: "H ♥ K. Kendi gökyüzümüze yazıldı.", starsReset: "↺ Yıldızları söndür",
             tabPlans: "🎟️ Planlar", plansIntro: "Kavuşunca ne yapacağımızı görmek için kartları kazı. 💕",
             scratch: "Beni kazı ✨"
+        },
+        pl: {
+            nyTitle: "Dwa razy Nowy Rok 🎆", nyOpen: "Dotknij, aby otworzyć", nyLocked: "Otworzy się za",
+            you: "Twój czas", me: "Mój czas", day: "Dzień", night: "Noc", dusk: "Zmierzch",
+            tabStars: "⭐ Gwiazdy", starsIntro: "Dotykaj gwiazd, żeby je zapalić. Coś się tam ukrywa. ✨",
+            starsDone: "H ♥ K. Zapisane na naszym niebie.", starsReset: "↺ Zgaś gwiazdy",
+            tabPlans: "🎟️ Plany", plansIntro: "Zdrap każdą kartę i zobacz, co zrobimy, gdy się spotkamy. 💕",
+            scratch: "Zdrap mnie ✨"
         }
     };
-    const tx = () => TEXT[lang];
+    const tx = () => TEXT[lang] || TEXT.en;
+    // CONFIG metinlerinde henüz Lehçe yoksa İngilizcesi gösterilir.
+    const pick = (texts) => texts[lang] || texts.en;
 
     function make(tag, className, parent, text) {
         const node = document.createElement(tag);
@@ -150,7 +160,7 @@ const EXTRAS = {
             const height = sunElevation(now, place.lat, place.lon);
             const phase = height > -0.83 ? "day" : height > -6 ? "dusk" : "night";
             box.dataset.phase = phase;
-            label.textContent = `${tx()[place.who]} · ${place.city[lang]}`;
+            label.textContent = `${tx()[place.who]} · ${pick(place.city)}`;
             time.textContent = new Intl.DateTimeFormat("en-GB", {
                 timeZone: place.zone, hour: "2-digit", minute: "2-digit", second: "2-digit"
             }).format(now);
@@ -262,8 +272,8 @@ const EXTRAS = {
         starPhoto.hidden = !memory;
         if (memory) {
             starPhoto.src = memory.photo;
-            starPhoto.alt = memory.caption[lang];
-            starNote.textContent = memory.note[lang];
+            starPhoto.alt = pick(memory.caption);
+            starNote.textContent = pick(memory.note);
         } else {
             starNote.textContent = t().reasons[(n - CONFIG.memories.length) % t().reasons.length];
         }

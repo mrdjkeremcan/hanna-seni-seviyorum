@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
-<meta name="theme-color" content="#35091f"/>
+<meta name="theme-color" content="#14060d"/>
 <title>For You, Hanna ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="christmas.css?v=4">
-<link rel="stylesheet" href="extras.css?v=4">
-<link rel="stylesheet" href="daily.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="christmas.css?v=5">
+<link rel="stylesheet" href="extras.css?v=5">
+<link rel="stylesheet" href="daily.css?v=5">
 </head>
 
 <body>
@@ -21,7 +21,7 @@
 <div id="touchLayer" aria-hidden="true"></div>
 
 <!-- ASSETS -->
-<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<audio id="song" src="music.mp3" loop preload="metadata"></audio>
 <audio id="whoosh" src="whoosh.mp3" preload="auto"></audio>
 <audio id="voiceAudio" preload="metadata"></audio>
 
@@ -35,7 +35,7 @@
 </div>
 
 <!-- MUSIC BUTTON -->
-<button class="music-btn" id="musicBtn" type="button" aria-label="Music" title="Music" data-i18n-label="labelMusic">🔇</button>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Music" title="Music" data-i18n-label="labelMusic"><span data-icon="volume-x"></span></button>
 
 <!-- STAGE 1: INTRO & NEW YEAR TREE -->
 <section class="stage active" id="s1">
@@ -46,65 +46,17 @@
     </div>
 
     <div class="tree" id="tree" role="button" tabindex="0" aria-label="Light up the tree" data-i18n-label="labelTree">
-        <svg viewBox="0 0 300 384" aria-hidden="true">
-          <defs>
-            <linearGradient id="pine" x1="0" x2="1"><stop offset="0" stop-color="#3a9163"/><stop offset="0.55" stop-color="#1f6b45"/><stop offset="1" stop-color="#12472f"/></linearGradient>
-            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#e0a22b"/></linearGradient>
-            <radialGradient id="ball-red" cx="0.35" cy="0.3"><stop offset="0" stop-color="#ff9aa6"/><stop offset="0.45" stop-color="#d3233f"/><stop offset="1" stop-color="#7a0c22"/></radialGradient>
-            <radialGradient id="ball-gold" cx="0.35" cy="0.3"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.45" stop-color="#f0bd4a"/><stop offset="1" stop-color="#a86c10"/></radialGradient>
-            <radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
-          </defs>
-          <ellipse class="tree-glow" cx="150" cy="200" rx="150" ry="184" fill="url(#glow)"/>
-          <ellipse cx="150" cy="373" rx="122" ry="9" fill="#000" opacity="0.3"/>
-          <rect x="137" y="318" width="26" height="50" rx="4" fill="#6b3d1f"/>
-          <path fill="url(#pine)" d="M150 150 C130 220 80 280 30 312 Q60 332 90 316 Q120 336 150 320 Q180 336 210 316 Q240 332 270 312 C220 280 170 220 150 150Z"/>
-          <path class="tree-snow" d="M30 312 Q60 332 90 316 Q120 336 150 320 Q180 336 210 316 Q240 332 270 312"/>
-          <path class="tree-wire" d="M62 288 Q150 322 232 270"/>
-          <circle class="tree-light" cx="73" cy="295" r="4"/>
-          <circle class="tree-light" cx="95" cy="301" r="4"/>
-          <circle class="tree-light" cx="116" cy="304" r="4"/>
-          <circle class="tree-light" cx="138" cy="304" r="4"/>
-          <circle class="tree-light" cx="159" cy="302" r="4"/>
-          <circle class="tree-light" cx="180" cy="297" r="4"/>
-          <circle class="tree-light" cx="201" cy="289" r="4"/>
-          <circle class="tree-light" cx="222" cy="279" r="4"/>
-          <path class="tree-shade" d="M150 95 C135 150 100 205 58 232 Q88 252 112 236 Q132 253 150 240 Q168 253 188 236 Q212 252 242 232 C200 205 165 150 150 95Z" transform="translate(0 7)"/>
-          <path fill="url(#pine)" d="M150 95 C135 150 100 205 58 232 Q88 252 112 236 Q132 253 150 240 Q168 253 188 236 Q212 252 242 232 C200 205 165 150 150 95Z"/>
-          <path class="tree-snow" d="M58 232 Q88 252 112 236 Q132 253 150 240 Q168 253 188 236 Q212 252 242 232"/>
-          <path class="tree-wire" d="M86 208 Q150 240 208 192"/>
-          <circle class="tree-light" cx="97" cy="216" r="4"/>
-          <circle class="tree-light" cx="118" cy="222" r="4"/>
-          <circle class="tree-light" cx="138" cy="224" r="4"/>
-          <circle class="tree-light" cx="159" cy="221" r="4"/>
-          <circle class="tree-light" cx="179" cy="214" r="4"/>
-          <circle class="tree-light" cx="198" cy="202" r="4"/>
-          <path class="tree-shade" d="M150 42 C140 85 115 135 88 156 Q110 174 130 160 Q150 175 170 160 Q190 174 212 156 C185 135 160 85 150 42Z" transform="translate(0 7)"/>
-          <path fill="url(#pine)" d="M150 42 C140 85 115 135 88 156 Q110 174 130 160 Q150 175 170 160 Q190 174 212 156 C185 135 160 85 150 42Z"/>
-          <path class="tree-snow" d="M88 156 Q110 174 130 160 Q150 175 170 160 Q190 174 212 156"/>
-          <path class="tree-wire" d="M112 133 Q150 154 182 118"/>
-          <circle class="tree-light" cx="121" cy="140" r="4"/>
-          <circle class="tree-light" cx="140" cy="144" r="4"/>
-          <circle class="tree-light" cx="157" cy="140" r="4"/>
-          <circle class="tree-light" cx="174" cy="129" r="4"/>
-          <circle cx="78" cy="304" r="9" fill="url(#ball-red)"/>
-          <circle cx="128" cy="290" r="10" fill="url(#ball-gold)"/>
-          <circle cx="186" cy="300" r="10" fill="url(#ball-red)"/>
-          <circle cx="226" cy="302" r="8" fill="url(#ball-gold)"/>
-          <circle cx="150" cy="262" r="9" fill="url(#ball-red)"/>
-          <circle cx="104" cy="224" r="9" fill="url(#ball-gold)"/>
-          <circle cx="172" cy="214" r="9" fill="url(#ball-red)"/>
-          <circle cx="208" cy="222" r="8" fill="url(#ball-red)"/>
-          <circle cx="138" cy="196" r="8" fill="url(#ball-gold)"/>
-          <circle cx="150" cy="124" r="8" fill="url(#ball-red)"/>
-          <circle cx="118" cy="152" r="7" fill="url(#ball-gold)"/>
-          <circle cx="184" cy="150" r="7" fill="url(#ball-gold)"/>
-          <circle class="tree-halo" cx="150" cy="36" r="46" fill="url(#glow)"/>
-          <polygon class="tree-star" points="150.0,11.0 156.2,27.5 173.8,28.3 160.0,39.2 164.7,56.2 150.0,46.5 135.3,56.2 140.0,39.2 126.2,28.3 143.8,27.5" fill="url(#gold)"/>
-          <!-- Gifts -->
-          <rect x="66" y="338" width="50" height="35" rx="4" fill="#b3122f"/><rect x="87" y="338" width="8" height="35" fill="url(#gold)"/><path class="tree-bow" d="M91 338 q-16 -14 -13 -2 q3 5 13 2 q16 -14 13 -2 q-3 5 -13 2"/>
-          <rect x="190" y="332" width="44" height="41" rx="4" fill="#fff4df"/><rect x="208" y="332" width="8" height="41" fill="#b3122f"/><path class="tree-bow red" d="M212 332 q-16 -14 -13 -2 q3 5 13 2 q16 -14 13 -2 q-3 5 -13 2"/>
-          <rect x="122" y="347" width="58" height="27" rx="4" fill="url(#gold)"/><text x="151" y="366" text-anchor="middle">H ♥ K</text>
-        </svg>
+      <canvas id="treeCanvas" aria-hidden="true"></canvas>
+      <svg class="gifts" viewBox="0 0 300 384" aria-hidden="true">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6bd"/><stop offset="0.5" stop-color="#d3a95c"/><stop offset="1" stop-color="#96692a"/></linearGradient>
+          <linearGradient id="wine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c1f3b"/><stop offset="1" stop-color="#420a1b"/></linearGradient>
+          <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#cdb78f"/></linearGradient>
+        </defs>
+        <g><rect x="62" y="334" width="50" height="40" rx="2" fill="url(#wine)"/><rect x="83" y="334" width="7" height="40" fill="url(#gold)"/><path class="bow" d="M86.500 334c-6-13-21-13-18-5 2 5 12 5 18 5 6-13 21-13 18-5-2 5-12 5-18 5"/></g>
+        <g><rect x="192" y="328" width="44" height="46" rx="2" fill="url(#ivory)"/><rect x="211" y="328" width="6" height="46" fill="url(#wine)"/><path class="bow wine" d="M214 328c-6-13-21-13-18-5 2 5 12 5 18 5 6-13 21-13 18-5-2 5-12 5-18 5"/></g>
+        <g><rect x="120" y="345" width="62" height="29" rx="2" fill="url(#gold)"/><text x="151" y="365" text-anchor="middle">H ♥ K</text></g>
+      </svg>
     </div>
 
     <p class="hint-text" data-i18n="tapTree">Tap the tree to light it up</p>
@@ -114,7 +66,7 @@
 <!-- STAGE 3: TYPING WAIT -->
 <section class="stage" id="s3">
   <div class="wait" id="waitCard" role="button" tabindex="0">
-    <div class="heart" aria-hidden="true">❤️</div>
+    <div class="heart" aria-hidden="true" data-icon="heart"></div>
     <h1 data-i18n="waitTitle">I’ll wait for you.</h1>
     <div class="typing-lines">
       <p id="type1"></p>
@@ -130,7 +82,7 @@
   <div class="final-card">
     <div class="final-header">
       <h1 class="final-title" id="finalTitle" data-i18n="finalTitle">
-        I love you. Forever &amp; Always. ❤️
+        I love you. Forever &amp; Always.
       </h1>
 
       <div class="love-counter">
@@ -146,31 +98,31 @@
 
     <!-- NAVIGATION TABS -->
     <nav class="tabs" role="tablist" aria-label="Love sections" data-i18n-label="labelTabs">
-      <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" type="button" data-i18n="tabOverview">💌 Love &amp; Distance</button>
-      <button class="tab-btn" data-tab="openwhen" role="tab" aria-selected="false" type="button" data-i18n="tabOpenWhen">✉️ Open When</button>
-      <button class="tab-btn" data-tab="memories" role="tab" aria-selected="false" type="button" data-i18n="tabMemories">📸 Memories</button>
-      <button class="tab-btn" data-tab="timeline" role="tab" aria-selected="false" type="button" data-i18n="tabTimeline">📅 Our Story</button>
+      <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" type="button"><span data-icon="heart"></span><span data-i18n="tabOverview">Love &amp; Distance</span></button>
+      <button class="tab-btn" data-tab="openwhen" role="tab" aria-selected="false" type="button"><span data-icon="mail"></span><span data-i18n="tabOpenWhen">Open When</span></button>
+      <button class="tab-btn" data-tab="memories" role="tab" aria-selected="false" type="button"><span data-icon="image"></span><span data-i18n="tabMemories">Memories</span></button>
+      <button class="tab-btn" data-tab="timeline" role="tab" aria-selected="false" type="button"><span data-icon="calendar-heart"></span><span data-i18n="tabTimeline">Our Story</span></button>
     </nav>
 
     <!-- TAB 1: OVERVIEW (REASONS + VOICE + DISTANCE/REUNION) -->
     <div class="tab-panel active" id="tab-overview" role="tabpanel">
       <!-- WHY I LOVE YOU -->
       <div class="reason-box" id="reasonBox" aria-live="polite">
-        <span class="reason-badge" id="reasonBadge" data-i18n="reasonPrompt">Tap below for a reason 💌</span>
+        <span class="reason-badge" id="reasonBadge" data-i18n="reasonPrompt">Tap below for a reason</span>
         <p class="reason-text" id="reasonText" data-i18n="reasonDefault">Every little thing about you makes me fall in love all over again.</p>
       </div>
 
       <div class="final-actions">
-        <button id="reasonBtn" type="button" class="btn-soft" data-i18n="reasonBtn">Why I Love You? 💌</button>
-        <button id="hugBtn" type="button" class="btn-primary-sm" data-i18n="kissBtn">Send a Kiss 💋</button>
+        <button id="reasonBtn" type="button" class="btn-soft" data-i18n="reasonBtn">Why I Love You?</button>
+        <button id="hugBtn" type="button" class="btn-primary-sm" data-i18n="kissBtn">Send a Kiss</button>
       </div>
 
       <!-- VOICE NOTE PLAYER -->
       <div class="voice-card" id="voiceCard" hidden>
-        <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Play voice message" data-i18n-label="labelVoice">▶</button>
+        <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Play voice message" data-i18n-label="labelVoice"><span data-icon="play"></span></button>
         <div class="voice-meta">
           <div class="voice-top">
-            <span class="voice-title" data-i18n="voiceTitle">🎙️ Voice Note from Kerem</span>
+            <span class="voice-title" data-i18n="voiceTitle">Voice Note from Kerem</span>
             <span class="voice-time" id="voiceTime">0:00</span>
           </div>
           <div class="voice-wave" id="voiceWave" aria-hidden="true">
@@ -192,7 +144,7 @@
             <strong id="cityA">Kerem</strong>
           </div>
           <div class="route-line">
-            <span class="route-plane">✈️</span>
+            <span class="route-plane" data-icon="plane"></span>
             <span class="route-km" id="distanceKm">…</span>
           </div>
           <div class="city">
@@ -209,19 +161,19 @@
 
     <!-- TAB 2: OPEN WHEN ENVELOPES -->
     <div class="tab-panel" id="tab-openwhen" role="tabpanel">
-      <p class="panel-intro" data-i18n="openWhenIntro">Tap any envelope whenever you need me close to you. 💌</p>
+      <p class="panel-intro" data-i18n="openWhenIntro">Tap any envelope whenever you need me close to you.</p>
       <div class="openwhen-grid" id="openWhenGrid"></div>
     </div>
 
     <!-- TAB 3: POLAROID MEMORIES -->
     <div class="tab-panel" id="tab-memories" role="tabpanel">
-      <p class="panel-intro" data-i18n="memoriesIntro">Tap any Polaroid to flip it and read the hidden note behind it. 📸</p>
+      <p class="panel-intro" data-i18n="memoriesIntro">Tap any Polaroid to flip it and read the hidden note behind it.</p>
       <div class="polaroid-grid" id="polaroidGrid"></div>
     </div>
 
     <!-- TAB 4: RELATIONSHIP TIMELINE -->
     <div class="tab-panel" id="tab-timeline" role="tabpanel">
-      <p class="panel-intro" data-i18n="timelineIntro">Every milestone that brought us closer. ✨</p>
+      <p class="panel-intro" data-i18n="timelineIntro">Every milestone that brought us closer.</p>
       <div class="timeline" id="timelineList"></div>
     </div>
 
@@ -230,7 +182,7 @@
       <div class="signature" id="signature" role="button" tabindex="0" title="Tap for a secret" data-i18n-label="labelSecret">
         KEREM &amp; HANNA · Since 07 Oct 2025
       </div>
-      <button id="replayBtn" type="button" class="btn-ghost" data-i18n="replayBtn">↺ Replay</button>
+      <button id="replayBtn" type="button" class="btn-ghost" data-i18n="replayBtn">Replay</button>
     </div>
   </div>
 </section>
@@ -238,20 +190,22 @@
 <!-- OPEN WHEN LETTER MODAL -->
 <div class="modal-backdrop" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="letter-modal">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Close letter" data-i18n-label="labelClose">✕</button>
-    <div class="modal-icon" id="modalIcon">💌</div>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close letter" data-i18n-label="labelClose"><span data-icon="x"></span></button>
+    <div class="modal-icon" id="modalIcon"></div>
     <h2 class="modal-title" id="modalTitle">Open when…</h2>
     <p class="modal-body" id="modalBody"></p>
-    <div class="modal-sign" data-i18n="modalSign">Always yours, Kerem ❤️</div>
+    <div class="modal-sign" data-i18n="modalSign">Always yours, Kerem</div>
   </div>
 </div>
 
 <canvas id="fx"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=4"></script>
-<script src="extras.js?v=4"></script>
-<script src="daily.js?v=4"></script>
-<script src="christmas.js?v=4"></script>
+<script src="icons.js?v=5"></script>
+<script src="script.js?v=5"></script>
+<script src="tree.js?v=5"></script>
+<script src="extras.js?v=5"></script>
+<script src="daily.js?v=5"></script>
+<script src="christmas.js?v=5"></script>
 </body>
 </html>

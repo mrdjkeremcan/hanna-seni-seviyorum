@@ -38,27 +38,27 @@
 
     const TEXT = {
         en: {
-            wordTitle: "Word of the day", tr: "Turkish", pl: "Polish", listen: "🔊 Listen",
+            wordTitle: "Word of the day", tr: "Turkish", pl: "Polish", listen: "Listen",
             noVoice: "This phone has no voice for that language. Try the spelling below the word.",
             flowerTitle: "Our flower",
             petals: (n) => `${n} of ${PETALS} petals. A new one opens each day you visit.`,
-            bloomed: "In full bloom 🌸 Come back tomorrow to start the next one.",
+            bloomed: "In full bloom. Come back tomorrow to start the next one.",
             garden: (n) => `Flowers we have grown: ${n}`
         },
         tr: {
-            wordTitle: "Günün kelimesi", tr: "Türkçe", pl: "Lehçe", listen: "🔊 Dinle",
+            wordTitle: "Günün kelimesi", tr: "Türkçe", pl: "Lehçe", listen: "Dinle",
             noVoice: "Bu telefonda o dilin sesi yok. Kelimenin altındaki okunuşa bakabilirsin.",
             flowerTitle: "Bizim çiçeğimiz",
             petals: (n) => `${PETALS} yaprağın ${n} tanesi açtı. Geldiğin her gün bir yenisi açar.`,
-            bloomed: "Çiçek tam açtı 🌸 Yarın gel, yenisine başlayalım.",
+            bloomed: "Çiçek tam açtı. Yarın gel, yenisine başlayalım.",
             garden: (n) => `Birlikte büyüttüğümüz çiçek: ${n}`
         },
         pl: {
-            wordTitle: "Słowo dnia", tr: "po turecku", pl: "po polsku", listen: "🔊 Posłuchaj",
+            wordTitle: "Słowo dnia", tr: "po turecku", pl: "po polsku", listen: "Posłuchaj",
             noVoice: "Ten telefon nie ma głosu w tym języku. Zobacz wymowę pod słowem.",
             flowerTitle: "Nasz kwiat",
             petals: (n) => `Płatki: ${n} z ${PETALS}. Każdego dnia, gdy tu zajrzysz, otwiera się nowy.`,
-            bloomed: "Kwiat w pełni rozkwitł 🌸 Wróć jutro, zaczniemy następny.",
+            bloomed: "Kwiat w pełni rozkwitł. Wróć jutro, zaczniemy następny.",
             garden: (n) => `Kwiaty, które razem wyhodowaliśmy: ${n}`
         }
     };
@@ -106,6 +106,8 @@
     const wordMean = make("p", "d-mean", wordCard);
     const listen = make("button", "btn-soft", wordCard);
     listen.type = "button";
+    make("span", "", listen).innerHTML = icon("volume-2");
+    const listenLabel = make("span", "", listen);
 
     function todaysWord() {
         const day = dayNumber();
@@ -123,25 +125,50 @@
         wordSay.textContent = say ? `[ ${say} ]` : "";
         const mean = pick(entry.mean);
         wordMean.textContent = mean === entry.text ? "" : mean;
-        listen.textContent = tx().listen;
+        listenLabel.textContent = tx().listen;
     }
+
+    // Telefonlarda ses listesi sonradan yüklenir: önceden istenir, tıklanınca hazır olur.
+    const synth = window.speechSynthesis;
+    if (synth) synth.getVoices();
+    let speech = null; // Safari konuşma bitmeden nesneyi silmesin diye dışarıda tutulur
 
     listen.addEventListener("click", () => {
         const { code, entry } = todaysWord();
-        const synth = window.speechSynthesis;
         const voices = synth ? synth.getVoices() : [];
         const voice = voices.find((v) => v.lang.toLowerCase().startsWith(code));
         // Ses listesi boşsa henüz yüklenmemiş olabilir; yine de denenir.
-        if (!synth || (voices.length && !voice)) {
+        if (!synth || !window.SpeechSynthesisUtterance || (voices.length && !voice)) {
             toast(tx().noVoice, 3500);
             return;
         }
-        const speech = new SpeechSynthesisUtterance(entry.text);
+        if (synth.speaking || synth.pending) synth.cancel();
+        speech = new SpeechSynthesisUtterance(entry.text);
         speech.lang = code === "tr" ? "tr-TR" : "pl-PL";
         if (voice) speech.voice = voice;
         speech.rate = 0.85;
-        synth.cancel();
-        synth.speak(speech);
+
+        // Kelime duyulsun diye müzik kısa süre durur, sonra kaldığı yerden devam eder.
+        const song = document.getElementById("song");
+        const resume = !song.paused;
+        if (resume) song.pause();
+        let ended = false;
+        const finish = () => {
+            if (ended) return;
+            ended = true;
+            clearTimeout(limit);
+            listen.classList.remove("speaking");
+            if (resume) song.play().catch(() => {});
+        };
+        const limit = setTimeout(finish, 7000);
+        const current = speech;
+        current.onend = finish;
+        current.onerror = (e) => {
+            finish();
+            if (e.error !== "canceled" && e.error !== "interrupted") toast(tx().noVoice, 3500);
+        };
+        listen.classList.add("speaking");
+        synth.speak(current);
     });
 
     // --- Birlikte büyüyen çiçek ---
@@ -177,7 +204,7 @@
         petals.forEach((petal, i) => petal.classList.toggle("open", i < open));
         flowerHeading.textContent = tx().flowerTitle;
         flowerNote.textContent = open === PETALS ? tx().bloomed : tx().petals(open);
-        flowerGarden.textContent = finished ? `${"🌸".repeat(Math.min(finished, 12))} ${tx().garden(finished)}` : "";
+        flowerGarden.textContent = finished ? `${tx().garden(finished)}` : "";
     }
 
     function renderAll() {

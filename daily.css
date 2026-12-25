@@ -1,34 +1,31 @@
-/* daily.js için stiller */
+/* daily.js için stiller. Renkler style.css'in başındaki değişkenlerden gelir. */
 .d-card {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--letter);
-    border: 1px solid var(--letter-line);
-    box-shadow: var(--letter-shadow);
+    gap: 10px;
+    padding: 28px 18px;
 }
-.d-heading { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--red); }
-.d-word { font: 700 28px var(--serif); color: var(--dark-red); }
-.d-say { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.d-word { font: 500 clamp(40px, 10vw, 54px)/1.05 var(--serif); color: var(--heading); text-wrap: balance; }
+.d-say { font-size: 14px; color: var(--text-muted); }
 .d-say:empty, .d-mean:empty { display: none; }
-.d-mean { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
+.d-mean { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); text-wrap: balance; }
+.d-card .btn-soft { margin-top: 10px; }
+.btn-soft.speaking { border-color: var(--gold); color: var(--gold-light); }
 
-.d-flower { width: 170px; height: 187px; flex-shrink: 0; }
-.d-stem { fill: none; stroke: #3f8f55; stroke-width: 6; stroke-linecap: round; }
-.d-leaf { fill: #56a86b; }
+.d-flower { width: 190px; height: 209px; flex-shrink: 0; }
+.d-stem { fill: none; stroke: #4c7a5c; stroke-width: 3; stroke-linecap: round; }
+.d-leaf { fill: #2f5a43; }
 .d-petal {
-    fill: var(--pink);
-    fill-opacity: 0.85;
-    stroke: #fff;
-    stroke-width: 1.5;
+    fill: #a83450;
+    fill-opacity: 0.88;
+    stroke: #e9b8a8;
+    stroke-width: 0.8;
     transform-origin: 100px 90px;
     transform: scale(0.3);
     opacity: 0;
     transition: transform 0.9s ease, opacity 0.9s ease;
 }
 .d-petal.open { transform: scale(1); opacity: 1; }
-.d-heart { fill: #ffd36b; stroke: #d99c25; stroke-width: 3; }
+.d-heart { fill: #d6b06a; stroke: #f0dcae; stroke-width: 1.5; }

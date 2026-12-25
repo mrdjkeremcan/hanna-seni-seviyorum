@@ -696,6 +696,10 @@ button.btn-ghost {
     text-align: left;
 }
 
+.voice-card[hidden] {
+    display: none;
+}
+
 .voice-play-btn {
     width: 46px;
     height: 46px;

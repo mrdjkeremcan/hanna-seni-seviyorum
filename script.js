@@ -7,7 +7,7 @@ const CONFIG = {
     cityA: { en: "🇹🇷 Antalya, Turkey", tr: "🇹🇷 Antalya, Türkiye" },
     cityB: { en: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow, Scotland", tr: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow, İskoçya" },
     distanceKm: 3353,                              // Antalya ↔ Glasgow gerçek mesafe (km)
-    voiceFile: "voice.mp3",                        // Klasöre voice.mp3 koyduğunda otomatik çalar
+    voiceFile: "voice.mp3",                        // Klasöre voice.mp3 koyduğunda sesli mesaj kartı görünür
 
     // Polaroid Fotoğrafları (10 Anı — Her biri EN & TR başlık ve arka yüz notu ile)
     memories: [
@@ -275,7 +275,7 @@ const I18N = {
         replayToast: "Replaying from the start 💌",
         nightOn: "Starry Night Mode on 🌙✨",
         nightOff: "Romantic Day Mode on 🌸☀️",
-        voiceMissing: "Add a voice.mp3 file in the folder to play Kerem's voice note 🎙️",
+        voiceFailed: "The voice note couldn't play right now, please try again 🎙️",
         flipHint: "Tap to flip back ↺",
         photoHint: "Add photo in /photos",
         typing: [
@@ -371,7 +371,7 @@ const I18N = {
         replayToast: "Baştan oynatılıyor 💌",
         nightOn: "Yıldızlı Gece Modu açıldı 🌙✨",
         nightOff: "Romantik Gündüz Modu açıldı 🌸☀️",
-        voiceMissing: "Sesli mesaj için klasöre voice.mp3 dosyanı ekle 🎙️",
+        voiceFailed: "Sesli mesaj şu an çalınamadı, lütfen tekrar dene 🎙️",
         flipHint: "Geri çevirmek için dokun ↺",
         photoHint: "/photos klasörüne ekle",
         typing: [
@@ -920,7 +920,26 @@ el.signature.addEventListener("keydown", (e) => {
 // =========================================================================
 // VOICE NOTE PLAYER (voice.mp3)
 // =========================================================================
+// The card is hidden in index.html and only revealed once the recording is found.
+function showVoiceCard() {
+    if (!el.voiceAudio.error) el.voiceCard.hidden = false;
+}
+
+el.voiceAudio.addEventListener("loadedmetadata", showVoiceCard);
+
+el.voiceAudio.addEventListener("error", () => {
+    el.voiceCard.hidden = true;
+    stopVoiceUI();
+});
+
 el.voiceAudio.src = CONFIG.voiceFile;
+
+// iPhones may not preload audio (e.g. Low Power Mode), so also ask the server directly.
+fetch(CONFIG.voiceFile, { method: "HEAD", cache: "no-cache" })
+    .then((res) => {
+        if (res.ok) showVoiceCard();
+    })
+    .catch(() => {});
 
 function formatAudioTime(sec) {
     if (!Number.isFinite(sec)) return "0:00";
@@ -953,9 +972,10 @@ el.voicePlayBtn.addEventListener("click", async () => {
             await el.voiceAudio.play();
             el.voiceCard.classList.add("playing");
             el.voicePlayBtn.textContent = "⏸";
-        } catch {
-            wasMusicPlayingBeforeVoice = false;
-            toast(t().voiceMissing, 3500);
+        } catch (err) {
+            stopVoiceUI();
+            // AbortError only means pause was tapped before playback began.
+            if (err.name !== "AbortError") toast(t().voiceFailed, 3500);
         }
     } else {
         el.voiceAudio.pause();

@@ -239,12 +239,9 @@ const I18N = {
         heroTitle: "HANNA, I LOVE YOU",
         envLetter: "For Hanna 💌",
         tapEnvelope: "Tap the envelope to open",
-        questionTitle: "Do you love me?",
-        yesBtn: "YES, I DO! ❤️",
-        noBtn: "NO",
         waitTitle: "I’ll wait for you.",
         waitHint: "Tap anywhere on the card to continue",
-        finalTitle: "I love you too. Forever & Always. ❤️",
+        finalTitle: "I love you. Forever & Always. ❤️",
         lovingYouFor: "Loving you for",
         loveNote: "The distance between us doesn't diminish my love for you. On the contrary, it grows stronger every day. I believe that one day, when we are together, all these difficult days will be replaced by happiness.",
         tabOverview: "💌 Love & Distance",
@@ -285,13 +282,6 @@ const I18N = {
             "No matter the distance…",
             "No matter the time…",
             "I’m still here. I’m still yours."
-        ],
-        noMessages: [
-            "Are you sure? 🥺",
-            "Nice try 😏",
-            "Wrong button, Hanna! ❤️",
-            "You can't escape my love 💘",
-            "Just tap YES already 😘"
         ],
         secrets: [
             "Secret unlocked: Kerem loves Hanna more than anything 💍",
@@ -345,12 +335,9 @@ const I18N = {
         heroTitle: "HANNA, SENİ SEVİYORUM",
         envLetter: "Hanna İçin 💌",
         tapEnvelope: "Açmak için zarfa dokun",
-        questionTitle: "Beni seviyor musun?",
-        yesBtn: "EVET, SEVİYORUM! ❤️",
-        noBtn: "HAYIR",
         waitTitle: "Seni bekleyeceğim.",
         waitHint: "Devam etmek için karta dokun",
-        finalTitle: "Ben de seni seviyorum. Sonsuza dek. ❤️",
+        finalTitle: "Seni seviyorum. Sonsuza dek. ❤️",
         lovingYouFor: "Seni sevdiğim süre",
         loveNote: "Aramızdaki mesafe sana olan sevgimi azaltmıyor; aksine her gün daha da büyütüyor. Bir gün yan yana geldiğimizde, tüm bu zor günlerin yerini mutluluğun alacağına inanıyorum.",
         tabOverview: "💌 Aşk & Mesafe",
@@ -391,13 +378,6 @@ const I18N = {
             "Mesafe ne olursa olsun…",
             "Zaman ne kadar geçerse geçsin…",
             "Ben hâlâ buradayım. Hâlâ seninim."
-        ],
-        noMessages: [
-            "Emin misin? 🥺",
-            "Güzel deneme 😏",
-            "Yanlış buton Hanna! ❤️",
-            "Sevgimden kaçamazsın 💘",
-            "Hadi EVET'e bas artık 😘"
         ],
         secrets: [
             "Gizli mesaj: Kerem, Hanna'yı her şeyden çok seviyor 💍",
@@ -454,13 +434,9 @@ const I18N = {
 // =========================================================================
 const el = {
     s1: document.getElementById("s1"),
-    s2: document.getElementById("s2"),
     s3: document.getElementById("s3"),
     s4: document.getElementById("s4"),
     env: document.getElementById("env"),
-    yesBtn: document.getElementById("yesBtn"),
-    noBtn: document.getElementById("noBtn"),
-    noHint: document.getElementById("noHint"),
     waitCard: document.getElementById("waitCard"),
     reasonBtn: document.getElementById("reasonBtn"),
     hugBtn: document.getElementById("hugBtn"),
@@ -515,7 +491,6 @@ let intervalCounter = null;
 let fireworksRunning = false;
 let finalReached = false;
 let typingAborted = false;
-let noAttempts = 0;
 let kissCount = 0;
 let secretIndex = 0;
 let envelopeOpened = false;
@@ -532,7 +507,7 @@ function pad(n) {
 }
 
 function showStage(targetEl) {
-    [el.s1, el.s2, el.s3, el.s4].forEach((stage) => {
+    [el.s1, el.s3, el.s4].forEach((stage) => {
         stage.classList.toggle("active", stage === targetEl);
     });
 }
@@ -603,10 +578,6 @@ function applyLanguage() {
             node.textContent = dict[key];
         }
     });
-
-    if (noAttempts > 0) {
-        el.noHint.textContent = dict.noMessages[(noAttempts - 1) % dict.noMessages.length];
-    }
 
     el.signature.textContent = dict.signature;
     el.cityA.textContent = CONFIG.cityA[lang];
@@ -720,7 +691,7 @@ window.addEventListener("pointerdown", firstGesture);
 window.addEventListener("keydown", firstGesture);
 
 // =========================================================================
-// STAGE 1: ENVELOPE (No Password — Direct to Question)
+// STAGE 1: ENVELOPE (No Password — Direct to Typing)
 // =========================================================================
 function openEnvelope() {
     if (envelopeOpened) return;
@@ -732,7 +703,7 @@ function openEnvelope() {
     startMusic();
 
     setTimeout(() => {
-        showStage(el.s2);
+        startTypingStage();
     }, 1050);
 }
 
@@ -741,41 +712,6 @@ el.env.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         openEnvelope();
-    }
-});
-
-// =========================================================================
-// STAGE 2: YES / NO QUESTION
-// =========================================================================
-function dodgeNo() {
-    noAttempts++;
-    const maxX = Math.min(130, window.innerWidth * 0.28);
-    const maxY = Math.min(90, window.innerHeight * 0.16);
-    const dx = (Math.random() * 2 - 1) * maxX;
-    const dy = (Math.random() * 2 - 1) * maxY;
-
-    el.noBtn.style.transform = `translate(${dx}px, ${dy}px) scale(${Math.max(0.72, 1 - noAttempts * 0.05)})`;
-    el.yesBtn.style.transform = `scale(${Math.min(1.28, 1 + noAttempts * 0.06)})`;
-    const msgs = t().noMessages;
-    el.noHint.textContent = msgs[(noAttempts - 1) % msgs.length];
-}
-
-el.noBtn.addEventListener("pointerenter", dodgeNo);
-el.noBtn.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    dodgeNo();
-});
-
-el.yesBtn.addEventListener("click", async () => {
-    startMusic();
-    finalReached = false;
-    typingAborted = false;
-    showStage(el.s3);
-    await runTyping();
-    if (!typingAborted && !finalReached) {
-        setTimeout(() => {
-            if (!finalReached) goFinal();
-        }, 900);
     }
 });
 
@@ -819,6 +755,18 @@ async function runTyping() {
     await typeText(typeLines[0], lines[0]);
     await typeText(typeLines[1], lines[1]);
     await typeText(typeLines[2], lines[2]);
+}
+
+async function startTypingStage() {
+    finalReached = false;
+    typingAborted = false;
+    showStage(el.s3);
+    await runTyping();
+    if (!typingAborted && !finalReached) {
+        setTimeout(() => {
+            if (!finalReached) goFinal();
+        }, 900);
+    }
 }
 
 function goFinal() {
@@ -949,11 +897,7 @@ el.replayBtn.addEventListener("click", () => {
     envelopeOpened = false;
     finalReached = false;
     typingAborted = true;
-    noAttempts = 0;
     el.env.classList.remove("open");
-    el.noBtn.style.transform = "";
-    el.yesBtn.style.transform = "";
-    el.noHint.textContent = "";
     showStage(el.s1);
     toast(t().replayToast, 1800);
 });

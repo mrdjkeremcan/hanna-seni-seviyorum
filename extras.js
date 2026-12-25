@@ -27,13 +27,35 @@ const EXTRAS = {
             }
         }
     ],
+    // Her açılışta bu listeden üç plan çıkar; hepsi bitmeden aynısı tekrar gelmez.
     plans: [
         { icon: "heart-handshake", en: "The longest hug at the airport. No rushing.", tr: "Havalimanında en uzun sarılma. Acele yok.", pl: "Najdłuższy uścisk na lotnisku. Bez pośpiechu." },
-        { icon: "coffee", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puanlıyorsun.", pl: "Robię Ci śniadanie, a Ty oceniasz je szczerze." },
+        { icon: "coffee", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puan veriyorsun.", pl: "Robię Ci śniadanie, a Ty oceniasz je szczerze." },
         { icon: "sunset", en: "We watch a sunset together, on the same side of the sky.", tr: "Gün batımını birlikte izliyoruz, gökyüzünün aynı tarafında.", pl: "Oglądamy razem zachód słońca, po tej samej stronie nieba." },
         { icon: "clapperboard", en: "Movie night. You pick, I pretend I don't fall asleep.", tr: "Film gecesi. Filmi sen seçiyorsun, ben uyumuyormuş gibi yapıyorum.", pl: "Wieczór filmowy. Ty wybierasz, ja udaję, że nie zasypiam." },
-        { icon: "camera", en: "A new photo for this page.", tr: "Bu sayfaya koyacağımız yeni bir fotoğraf.", pl: "Nowe zdjęcie na tę stronę." },
-        { icon: "music", en: "A slow dance in the room, to our song.", tr: "Odanın ortasında şarkımızla yavaş bir dans.", pl: "Wolny taniec w pokoju, do naszej piosenki." }
+        { icon: "camera", en: "A new photo for our stars.", tr: "Yıldızlarımıza yeni bir fotoğraf ekliyoruz.", pl: "Robimy nowe zdjęcie do naszych gwiazd." },
+        { icon: "music", en: "A slow dance in the room, to our song.", tr: "Odanın ortasında, şarkımızla yavaş bir dans.", pl: "Wolny taniec w pokoju, do naszej piosenki." },
+        { icon: "waves", en: "Barefoot by the sea in Antalya, shoes in our hands.", tr: "Antalya'da deniz kenarında yalın ayak yürüyoruz, ayakkabılar elimizde.", pl: "Spacer boso brzegiem morza w Antalyi, z butami w rękach." },
+        { icon: "umbrella", en: "You show me Glasgow in the rain, under one umbrella.", tr: "Bana yağmurda Glasgow'u gezdiriyorsun, tek şemsiyenin altında.", pl: "Pokazujesz mi Glasgow w deszczu, pod jednym parasolem." },
+        { icon: "chef-hat", en: "We make pierogi. Mine come out crooked, we eat them anyway.", tr: "Birlikte pierogi yapıyoruz. Benimkiler yamuk oluyor, yine de yiyoruz.", pl: "Lepimy pierogi. Moje wychodzą krzywe, ale i tak je zjadamy." },
+        { icon: "soup", en: "I cook you a Turkish dinner, and you learn to say “afiyet olsun”.", tr: "Sana Türk yemekleri pişiriyorum, sen de “afiyet olsun” demeyi öğreniyorsun.", pl: "Gotuję Ci turecką kolację, a Ty uczysz się mówić „afiyet olsun”." },
+        { icon: "telescope", en: "We lie on our backs and find our own constellation.", tr: "Sırtüstü uzanıp kendi takımyıldızımızı arıyoruz.", pl: "Leżymy na plecach i szukamy naszego własnego gwiazdozbioru." },
+        { icon: "gamepad-2", en: "Game night. The loser gives the winner a massage.", tr: "Oyun gecesi. Kaybeden, kazanana masaj yapıyor.", pl: "Wieczór gier. Przegrany robi masaż zwycięzcy." },
+        { icon: "ice-cream-cone", en: "Two ice creams, and you still steal half of mine.", tr: "İki dondurma alıyoruz, sen yine de benimkinin yarısını yiyorsun.", pl: "Dwa lody, a Ty i tak podkradasz połowę mojego." },
+        { icon: "map", en: "A day with no plan. We get lost and call it an adventure.", tr: "Plansız bir gün. Kayboluyoruz ve adına macera diyoruz.", pl: "Dzień bez planu. Gubimy się i nazywamy to przygodą." },
+        { icon: "flower-2", en: "I bring you flowers for no reason at all.", tr: "Hiçbir sebep yokken sana çiçek getiriyorum.", pl: "Przynoszę Ci kwiaty zupełnie bez okazji." },
+        { icon: "mic", en: "Karaoke in the car, all the wrong words, full volume.", tr: "Arabada karaoke. Sözler yanlış, ses sonuna kadar açık.", pl: "Karaoke w samochodzie. Słowa pomylone, głośność na maksa." },
+        { icon: "snowflake", en: "A walk in the snow, your hand warm in my pocket.", tr: "Karda yürüyoruz, elin cebimde ısınıyor.", pl: "Spacer po śniegu, a Twoja dłoń grzeje się w mojej kieszeni." },
+        { icon: "ferris-wheel", en: "A Ferris wheel, and a kiss right at the top.", tr: "Dönme dolaba biniyoruz ve tam tepede bir öpücük.", pl: "Diabelski młyn i pocałunek na samym szczycie." },
+        { icon: "puzzle", en: "A thousand-piece puzzle and a whole lazy Sunday.", tr: "Bin parçalık bir yapboz ve koca bir tembel pazar günü.", pl: "Puzzle z tysiąca elementów i cała leniwa niedziela." },
+        { icon: "popcorn", en: "A blanket, popcorn and a series we promise not to finish alone.", tr: "Battaniye, patlamış mısır ve ayrı ayrı bitirmeyeceğimize söz verdiğimiz bir dizi.", pl: "Koc, popcorn i serial, którego obiecujemy nie kończyć osobno." },
+        { icon: "tent", en: "One night in a tent, far from every screen.", tr: "Bir gece çadırda, bütün ekranlardan uzakta.", pl: "Jedna noc pod namiotem, z dala od wszystkich ekranów." },
+        { icon: "palette", en: "We paint each other's portrait. Laughing is allowed.", tr: "Birbirimizin portresini çiziyoruz. Gülmek serbest.", pl: "Malujemy nawzajem swoje portrety. Śmiać się wolno." },
+        { icon: "bike", en: "A bike ride with a picnic waiting at the end.", tr: "Bisiklete biniyoruz, yolun sonunda piknik var.", pl: "Przejażdżka rowerowa, a na końcu piknik." },
+        { icon: "cake", en: "We bake a cake and celebrate every birthday we missed.", tr: "Bir pasta yapıp ayrı geçen bütün doğum günlerini kutluyoruz.", pl: "Pieczemy tort i świętujemy wszystkie urodziny, które spędziliśmy osobno." },
+        { icon: "tree-palm", en: "We pick our next trip with a finger on the map.", tr: "Parmağımızı haritaya koyup bir sonraki tatilimizi seçiyoruz.", pl: "Wybieramy następną podróż palcem na mapie." },
+        { icon: "shopping-bag", en: "You choose my outfit for a day, and I wear it proudly.", tr: "Bir günlüğüne kıyafetimi sen seçiyorsun, ben de gururla giyiyorum.", pl: "Wybierasz mi strój na cały dzień, a ja noszę go z dumą." },
+        { icon: "footprints", en: "A long night walk with nowhere to be.", tr: "Uzun bir gece yürüyüşü, yetişmemiz gereken hiçbir yer yok.", pl: "Długi nocny spacer, donikąd się nie spiesząc." }
     ]
 };
 
@@ -42,29 +64,29 @@ const EXTRAS = {
         en: {
             nyTitle: "New Year, twice", nyOpen: "Tap to open", nyLocked: "Opens in",
             you: "Your time", me: "My time", day: "Daytime", night: "Night", dusk: "Twilight",
-            tabStars: "Stars", starsIntro: "Tap the stars to light them up. Something is hiding up there.",
+            tabStars: "Stars", starsIntro: "Tap the stars to light them up. Our memories are hiding behind them.",
             starsDone: "H ♥ K. Written in our own sky.", starsReset: "Dim the stars",
             tabNewYear: "New Year", newYearIntro: "Letters and surprises just for the holidays. Each one opens when its time comes.",
             tabPlans: "Plans", plansIntro: "Scratch each card to see what we'll do when we meet.",
-            scratch: "Scratch me"
+            scratch: "Scratch me", newCards: "Three new cards"
         },
         tr: {
-            nyTitle: "İki kez yeni yıl", nyOpen: "Açmak için dokun", nyLocked: "Açılmasına",
+            nyTitle: "İki kez yeni yıl", nyOpen: "Açmak için dokun", nyLocked: "Açılmasına kalan:",
             you: "Sende saat", me: "Bende saat", day: "Gündüz", night: "Gece", dusk: "Alacakaranlık",
-            tabStars: "Yıldızlar", starsIntro: "Yıldızlara dokunup yak. Yukarıda bir şey saklı.",
+            tabStars: "Yıldızlar", starsIntro: "Yıldızlara dokunup yak. Anılarımız onların arkasında saklı.",
             starsDone: "H ♥ K. Kendi gökyüzümüze yazıldı.", starsReset: "Yıldızları söndür",
             tabNewYear: "Yılbaşı", newYearIntro: "Yılbaşına özel mektuplar ve sürprizler. Zamanı gelen açılır.",
             tabPlans: "Planlar", plansIntro: "Kavuşunca ne yapacağımızı görmek için kartları kazı.",
-            scratch: "Beni kazı"
+            scratch: "Beni kazı", newCards: "Üç yeni kart"
         },
         pl: {
             nyTitle: "Dwa razy Nowy Rok", nyOpen: "Dotknij, aby otworzyć", nyLocked: "Otworzy się za",
             you: "Twój czas", me: "Mój czas", day: "Dzień", night: "Noc", dusk: "Zmierzch",
-            tabStars: "Gwiazdy", starsIntro: "Dotykaj gwiazd, żeby je zapalić. Coś się tam ukrywa.",
+            tabStars: "Gwiazdy", starsIntro: "Dotykaj gwiazd, żeby je zapalić. Kryją się za nimi nasze wspomnienia.",
             starsDone: "H ♥ K. Zapisane na naszym niebie.", starsReset: "Zgaś gwiazdy",
             tabNewYear: "Nowy Rok", newYearIntro: "Listy i niespodzianki na święta i Nowy Rok. Otworzą się w swoim czasie.",
             tabPlans: "Plany", plansIntro: "Zdrap każdą kartę i zobacz, co zrobimy, gdy się spotkamy.",
-            scratch: "Zdrap mnie"
+            scratch: "Zdrap mnie", newCards: "Trzy nowe karty"
         }
     };
     const tx = () => TEXT[lang] || TEXT.en;
@@ -181,7 +203,6 @@ const EXTRAS = {
     // ---------------------------------------------------------------------
     // Yeni sekmeler
     // ---------------------------------------------------------------------
-    const tabBar = document.querySelector(".tabs");
     const footer = document.querySelector(".final-footer");
 
     function addTab(name, iconName) {
@@ -196,13 +217,6 @@ const EXTRAS = {
         panel.id = `tab-${name}`;
         panel.setAttribute("role", "tabpanel");
         footer.before(panel);
-        button.addEventListener("click", () => {
-            document.querySelectorAll(".tab-btn").forEach((b) => {
-                b.classList.toggle("active", b === button);
-                b.setAttribute("aria-selected", String(b === button));
-            });
-            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p === panel));
-        });
         return { label, panel };
     }
 
@@ -258,6 +272,8 @@ const EXTRAS = {
     const starMemory = make("div", "x-card x-memory", stars.panel);
     starMemory.setAttribute("aria-live", "polite");
     const starPhoto = make("img", "", starMemory);
+    starPhoto.decoding = "async";
+    const starCaption = make("strong", "x-heading", starMemory);
     const starNote = make("p", "", starMemory);
     const starReset = make("button", "btn-ghost", stars.panel);
     starReset.type = "button";
@@ -282,9 +298,11 @@ const EXTRAS = {
         const n = ORDER[openStar];
         const memory = CONFIG.memories[n];
         starPhoto.hidden = !memory;
+        starCaption.hidden = !memory;
         if (memory) {
             starPhoto.src = memory.photo;
             starPhoto.alt = pick(memory.caption);
+            starCaption.textContent = pick(memory.caption);
             starNote.textContent = pick(memory.note);
         } else {
             starNote.textContent = t().reasons[(n - CONFIG.memories.length) % t().reasons.length];
@@ -297,21 +315,56 @@ const EXTRAS = {
     const plans = addTab("plans", "ticket");
     const plansIntro = make("p", "panel-intro", plans.panel);
     const grid = make("div", "x-scratch-grid", plans.panel);
-    const revealed = new Set(load("hanna_scratched"));
+    const newCards = make("button", "btn-soft", plans.panel);
+    newCards.type = "button";
+    make("span", "", newCards).innerHTML = icon("refresh-cw");
+    const newCardsLabel = make("span", "", newCards);
 
-    const cards = EXTRAS.plans.map((plan, index) => {
-        const card = make("div", "x-scratch", grid);
-        const content = make("div", "x-scratch-content", card);
-        make("span", "x-scratch-icon", content).innerHTML = icon(plan.icon);
-        const label = make("p", "", content);
-        const card_ = { plan, card, content, label, canvas: null };
-        if (!revealed.has(index)) addCover(card_, index);
-        return card_;
+    // Karışık deste: sıradaki planlar tarayıcıda saklanır, böylece sayfa yeniden
+    // açılınca da yeni planlar gelir. Deste bitince yeniden karılır.
+    function drawPlans(count) {
+        const valid = (i) => Number.isInteger(i) && i >= 0 && i < EXTRAS.plans.length;
+        let deck = load("hanna_plan_deck").filter(valid);
+        if (deck.length < count) {
+            const fresh = EXTRAS.plans.map((_, i) => i).filter((i) => !deck.includes(i) && !lastPlans.includes(i));
+            for (let i = fresh.length - 1; i > 0; i--) {
+                const k = Math.floor(Math.random() * (i + 1));
+                [fresh[i], fresh[k]] = [fresh[k], fresh[i]];
+            }
+            deck = deck.concat(fresh);
+        }
+        lastPlans = deck.splice(0, count);
+        save("hanna_plan_deck", deck);
+        return lastPlans.map((i) => EXTRAS.plans[i]);
+    }
+
+    let lastPlans = [];
+    let touched = false; // bu üç karttan biri kazındı mı
+    let cards = [];
+
+    function dealCards() {
+        touched = false;
+        grid.textContent = "";
+        cards = drawPlans(3).map((plan) => {
+            const card = make("div", "x-scratch", grid);
+            const content = make("div", "x-scratch-content", card);
+            make("span", "x-scratch-icon", content).innerHTML = icon(plan.icon);
+            const label = make("p", "", content);
+            const item = { plan, card, content, label, canvas: null };
+            addCover(item);
+            return item;
+        });
+        renderPlans();
+    }
+    newCards.addEventListener("click", dealCards);
+    // Kazınmış kartlar kalmaz: bölüme her dönüşte üç yeni kart gelir.
+    document.addEventListener("tabchange", (e) => {
+        if (e.detail === "plans" && touched) dealCards();
     });
 
-    function reveal(item, index) {
-        revealed.add(index);
-        save("hanna_scratched", revealed);
+    function reveal(item) {
+        if (!item.canvas) return;
+        touched = true;
         item.canvas.remove();
         item.canvas = null;
         item.content.removeAttribute("aria-hidden");
@@ -350,7 +403,7 @@ const EXTRAS = {
         g.fillText(tx().scratch, w / 2, h / 2);
     }
 
-    function addCover(item, index) {
+    function addCover(item) {
         const canvas = make("canvas", "x-cover", item.card);
         canvas.setAttribute("role", "button");
         canvas.setAttribute("tabindex", "0");
@@ -375,6 +428,7 @@ const EXTRAS = {
             g.lineTo(point[0] + 0.1, point[1]);
             g.stroke();
             last = point;
+            touched = true;
         }
         function finish() {
             if (last === null || item.canvas !== canvas) return;
@@ -386,7 +440,7 @@ const EXTRAS = {
                 total++;
                 if (data[i] === 0) clear++;
             }
-            if (clear / total > 0.45) reveal(item, index);
+            if (clear / total > 0.45) reveal(item);
         }
         canvas.addEventListener("pointerdown", (e) => {
             canvas.setPointerCapture(e.pointerId);
@@ -401,7 +455,7 @@ const EXTRAS = {
         canvas.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                reveal(item, index);
+                reveal(item);
             }
         });
         // Sekme gizliyken boyut 0 olur; görünür olunca boyanır.
@@ -411,6 +465,7 @@ const EXTRAS = {
     function renderPlans() {
         plans.label.textContent = tx().tabPlans;
         plansIntro.textContent = tx().plansIntro;
+        newCardsLabel.textContent = tx().newCards;
         cards.forEach((item) => {
             item.label.textContent = item.plan[lang];
             if (item.canvas && item.canvas.getAttribute("aria-label") !== tx().scratch) {
@@ -437,9 +492,13 @@ const EXTRAS = {
         updateClocks();
         renderStars();
         renderPlans();
+        updatePager();
     }
+    dealCards();
     renderAll();
-    // Folyodaki yazı, yazı tipi yüklendikten sonra doğru görünsün
+    // Eski sürümün kaydı artık kullanılmıyor
+    localStorage.removeItem("hanna_scratched");
+    // Folyodaki yazı için yazı tipi önceden yüklenir
     if (document.fonts) document.fonts.load("italic 600 22px 'Cormorant Garamond'").catch(() => {});
     // script.js'teki dil değiştirme dinleyicisi önce çalışır, sonra bu.
     document.getElementById("langBtn").addEventListener("click", renderAll);

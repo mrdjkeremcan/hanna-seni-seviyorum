@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="christmas.css?v=5">
-<link rel="stylesheet" href="extras.css?v=6">
-<link rel="stylesheet" href="daily.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="christmas.css?v=7">
+<link rel="stylesheet" href="extras.css?v=7">
+<link rel="stylesheet" href="daily.css?v=7">
+<link rel="stylesheet" href="capybara.css?v=7">
 </head>
 
 <body>
@@ -47,16 +48,6 @@
 
     <div class="tree" id="tree" role="button" tabindex="0" aria-label="Light up the tree" data-i18n-label="labelTree">
       <canvas id="treeCanvas" aria-hidden="true"></canvas>
-      <svg class="gifts" viewBox="0 0 300 384" aria-hidden="true">
-        <defs>
-          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6bd"/><stop offset="0.5" stop-color="#d3a95c"/><stop offset="1" stop-color="#96692a"/></linearGradient>
-          <linearGradient id="wine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c1f3b"/><stop offset="1" stop-color="#420a1b"/></linearGradient>
-          <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#cdb78f"/></linearGradient>
-        </defs>
-        <g><rect x="62" y="334" width="50" height="40" rx="2" fill="url(#wine)"/><rect x="83" y="334" width="7" height="40" fill="url(#gold)"/><path class="bow" d="M86.500 334c-6-13-21-13-18-5 2 5 12 5 18 5 6-13 21-13 18-5-2 5-12 5-18 5"/></g>
-        <g><rect x="192" y="328" width="44" height="46" rx="2" fill="url(#ivory)"/><rect x="211" y="328" width="6" height="46" fill="url(#wine)"/><path class="bow wine" d="M214 328c-6-13-21-13-18-5 2 5 12 5 18 5 6-13 21-13 18-5-2 5-12 5-18 5"/></g>
-        <g><rect x="120" y="345" width="62" height="29" rx="2" fill="url(#gold)"/><text x="151" y="365" text-anchor="middle">H ♥ K</text></g>
-      </svg>
     </div>
 
     <p class="hint-text" data-i18n="tapTree">Tap the tree to light it up</p>
@@ -73,7 +64,7 @@
       <p id="type2"></p>
       <p id="type3"></p>
     </div>
-    <div class="mini" data-i18n="waitHint">Tap anywhere on the card to continue</div>
+    <div class="mini" data-i18n="waitHint">Tap the card to continue</div>
   </div>
 </section>
 
@@ -99,8 +90,7 @@
     <!-- NAVIGATION TABS -->
     <nav class="tabs" role="tablist" aria-label="Love sections" data-i18n-label="labelTabs">
       <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" type="button"><span data-icon="heart"></span><span data-i18n="tabOverview">Love &amp; Distance</span></button>
-      <button class="tab-btn" data-tab="openwhen" role="tab" aria-selected="false" type="button"><span data-icon="mail"></span><span data-i18n="tabOpenWhen">Open When</span></button>
-      <button class="tab-btn" data-tab="memories" role="tab" aria-selected="false" type="button"><span data-icon="image"></span><span data-i18n="tabMemories">Memories</span></button>
+      <button class="tab-btn" data-tab="openwhen" role="tab" aria-selected="false" type="button"><span data-icon="mail"></span><span data-i18n="tabOpenWhen">Letters</span></button>
       <button class="tab-btn" data-tab="timeline" role="tab" aria-selected="false" type="button"><span data-icon="calendar-heart"></span><span data-i18n="tabTimeline">Our Story</span></button>
     </nav>
 
@@ -108,13 +98,13 @@
     <div class="tab-panel active" id="tab-overview" role="tabpanel">
       <!-- WHY I LOVE YOU -->
       <div class="reason-box" id="reasonBox" aria-live="polite">
-        <span class="reason-badge" id="reasonBadge" data-i18n="reasonPrompt">Tap below for a reason</span>
+        <span class="reason-badge" id="reasonBadge" data-i18n="reasonPrompt">Tap the button below for a reason</span>
         <p class="reason-text" id="reasonText" data-i18n="reasonDefault">Every little thing about you makes me fall in love all over again.</p>
       </div>
 
       <div class="final-actions">
-        <button id="reasonBtn" type="button" class="btn-soft" data-i18n="reasonBtn">Why I Love You?</button>
-        <button id="hugBtn" type="button" class="btn-primary-sm" data-i18n="kissBtn">Send a Kiss</button>
+        <button id="reasonBtn" type="button" class="btn-soft" data-i18n="reasonBtn">Why do I love you?</button>
+        <button id="hugBtn" type="button" class="btn-primary-sm" data-i18n="kissBtn">Send a kiss</button>
       </div>
 
       <!-- VOICE NOTE PLAYER -->
@@ -122,7 +112,7 @@
         <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Play voice message" data-i18n-label="labelVoice"><span data-icon="play"></span></button>
         <div class="voice-meta">
           <div class="voice-top">
-            <span class="voice-title" data-i18n="voiceTitle">Voice Note from Kerem</span>
+            <span class="voice-title" data-i18n="voiceTitle">A voice note from Kerem</span>
             <span class="voice-time" id="voiceTime">0:00</span>
           </div>
           <div class="voice-wave" id="voiceWave" aria-hidden="true">
@@ -153,7 +143,7 @@
           </div>
         </div>
         <div class="reunion-bar">
-          <small data-i18n="reunionLabel">Next Reunion Countdown</small>
+          <small data-i18n="reunionLabel">Until we are together again</small>
           <div class="reunion-countdown" id="reunionCountdown">…</div>
         </div>
       </div>
@@ -161,17 +151,11 @@
 
     <!-- TAB 2: OPEN WHEN ENVELOPES -->
     <div class="tab-panel" id="tab-openwhen" role="tabpanel">
-      <p class="panel-intro" data-i18n="openWhenIntro">Tap any envelope whenever you need me close to you.</p>
+      <p class="panel-intro" data-i18n="openWhenIntro">Open an envelope whenever you need me close.</p>
       <div class="openwhen-grid" id="openWhenGrid"></div>
     </div>
 
-    <!-- TAB 3: POLAROID MEMORIES -->
-    <div class="tab-panel" id="tab-memories" role="tabpanel">
-      <p class="panel-intro" data-i18n="memoriesIntro">Tap any Polaroid to flip it and read the hidden note behind it.</p>
-      <div class="polaroid-grid" id="polaroidGrid"></div>
-    </div>
-
-    <!-- TAB 4: RELATIONSHIP TIMELINE -->
+    <!-- TAB 3: RELATIONSHIP TIMELINE -->
     <div class="tab-panel" id="tab-timeline" role="tabpanel">
       <p class="panel-intro" data-i18n="timelineIntro">Every milestone that brought us closer.</p>
       <div class="timeline" id="timelineList"></div>
@@ -180,11 +164,17 @@
     <!-- FOOTER -->
     <div class="final-footer">
       <div class="signature" id="signature" role="button" tabindex="0" title="Tap for a secret" data-i18n-label="labelSecret">
-        KEREM &amp; HANNA · Since 07 Oct 2025
+        KEREM &amp; HANNA · Since 7 October 2025
       </div>
       <button id="replayBtn" type="button" class="btn-ghost" data-i18n="replayBtn">Replay</button>
     </div>
   </div>
+
+  <!-- BACK / FORWARD between the sections -->
+  <nav class="pager" id="pager" aria-label="Sections" data-i18n-label="labelTabs">
+    <button type="button" id="prevBtn"><span data-icon="chevron-left"></span><span class="pager-name"></span></button>
+    <button type="button" id="nextBtn"><span class="pager-name"></span><span data-icon="chevron-right"></span></button>
+  </nav>
 </section>
 
 <!-- OPEN WHEN LETTER MODAL -->
@@ -201,11 +191,12 @@
 <canvas id="fx"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="icons.js?v=5"></script>
-<script src="script.js?v=5"></script>
-<script src="tree.js?v=5"></script>
-<script src="extras.js?v=5"></script>
-<script src="daily.js?v=5"></script>
-<script src="christmas.js?v=6"></script>
+<script src="icons.js?v=7"></script>
+<script src="script.js?v=7"></script>
+<script src="tree.js?v=7"></script>
+<script src="extras.js?v=7"></script>
+<script src="daily.js?v=7"></script>
+<script src="christmas.js?v=7"></script>
+<script src="capybara.js?v=7"></script>
 </body>
 </html>

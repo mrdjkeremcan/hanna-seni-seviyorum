@@ -29,8 +29,6 @@
 .wait,
 .letter-modal,
 .mini-env,
-.polaroid-front,
-.polaroid-back,
 .x-ny-letter,
 .x-scratch,
 .noel-card {
@@ -289,6 +287,7 @@ body {
     letter-spacing: 0.02em;
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
+    text-wrap: balance;
 }
 
 .hint-text {
@@ -320,17 +319,6 @@ body {
     pointer-events: none;
     z-index: 0;
 }
-
-.gifts {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.bow { fill: none; stroke: #d3a95c; stroke-width: 2.5; }
-.bow.wine { stroke: #7d1a34; }
-.gifts text { font: 600 16px var(--serif); fill: #420a1b; }
 
 /* --- BUTTONS --- */
 button {
@@ -512,16 +500,17 @@ button.btn-ghost {
     overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    padding: 128px max(20px, calc(50% - 360px)) 44px;
+    padding: 128px max(20px, calc(50% - 360px)) 150px;
     display: flex;
     flex-direction: column;
     gap: 36px;
     align-items: center;
     scrollbar-width: thin;
     scrollbar-color: rgba(214, 176, 106, 0.35) transparent;
-    /* The page fades out under the language and music buttons */
-    -webkit-mask-image: linear-gradient(180deg, transparent 78px, #000 124px);
-    mask-image: linear-gradient(180deg, transparent 78px, #000 124px);
+    /* The page fades out under the buttons at the top, and above the capybara's path at the bottom */
+    --fade: linear-gradient(180deg, transparent 78px, #000 124px, #000 calc(100% - 136px), transparent calc(100% - 92px));
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
 }
 
 .final-card > * {
@@ -612,7 +601,7 @@ button.btn-ghost {
 
 .tab-btn {
     position: relative;
-    flex: 0 0 25%;
+    flex: 0 0 33.33%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1026,121 +1015,7 @@ button.btn-ghost {
     color: var(--accent);
 }
 
-/* --- TAB 3: PHOTO PRINTS (3D FLIP) --- */
-.polaroid-grid {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-    gap: 26px;
-}
-
-.polaroid-card {
-    perspective: 1400px;
-    aspect-ratio: 4 / 5.6;
-    cursor: pointer;
-    border-radius: 4px;
-}
-
-.polaroid-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.9s var(--ease);
-}
-
-.polaroid-card.flipped .polaroid-inner {
-    transform: rotateY(180deg);
-}
-
-.polaroid-front,
-.polaroid-back {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 4px;
-    background: #fbf5ea;
-    color: var(--text);
-    padding: 12px 12px 18px;
-    box-shadow: var(--card-shadow);
-    display: flex;
-    flex-direction: column;
-}
-
-.polaroid-photo {
-    flex: 1;
-    min-height: 0;
-    border-radius: 2px;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-}
-
-.polaroid-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 22%;
-    display: block;
-}
-
-.polaroid-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 12px;
-    color: #fff;
-}
-
-.polaroid-placeholder span {
-    font-size: 38px;
-}
-
-.polaroid-caption {
-    margin-top: 16px;
-    font-family: var(--serif);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.1;
-    color: var(--heading);
-}
-
-.polaroid-date {
-    margin-top: 5px;
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
-.polaroid-back {
-    transform: rotateY(180deg);
-    justify-content: center;
-    align-items: center;
-    padding: 28px;
-    gap: 18px;
-    background: var(--paper);
-}
-
-.polaroid-back-icon {
-    font-size: 26px;
-}
-
-.polaroid-back-note {
-    margin: 0;
-    font-family: var(--hand);
-    font-size: 28px;
-    line-height: 1.3;
-    text-wrap: balance;
-}
-
-.polaroid-flip-hint {
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
-/* --- TAB 4: TIMELINE --- */
+/* --- TAB 3: TIMELINE --- */
 .timeline {
     width: 100%;
     position: relative;
@@ -1225,11 +1100,74 @@ button.btn-ghost {
     cursor: pointer;
 }
 
+/* --- BACK / FORWARD --- */
+.pager {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: min(440px, calc(100% - 36px));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #1b0911;
+}
+
+.pager button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gold-light);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.pager button + button {
+    justify-content: flex-end;
+    border-radius: 0 999px 999px 0;
+    border-left: 1px solid var(--line);
+}
+
+.pager button:first-child {
+    border-radius: 999px 0 0 999px;
+}
+
+.pager button:active {
+    transform: none;
+    background: rgba(214, 176, 106, 0.14);
+}
+
+.pager button:first-child .pager-name {
+    text-align: left;
+}
+
+.pager button + button .pager-name {
+    text-align: right;
+}
+
+.pager .icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.pager-name {
+    min-width: 0;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
 /* --- TOAST --- */
 .toast {
     position: fixed;
     left: 50%;
-    bottom: 32px;
+    bottom: 128px;
     transform: translateX(-50%) translateY(8px);
     background: #1c0a12;
     color: var(--text);
@@ -1314,6 +1252,12 @@ button.btn-ghost {
     .unit b {
         font-size: 30px;
     }
+    .mini-env {
+        padding-inline: 8px;
+    }
+    .mini-env-title {
+        font-size: 17.5px;
+    }
     .city {
         width: 74px;
     }
@@ -1341,8 +1285,33 @@ button.btn-ghost {
     }
 }
 
+/* Short phones: leave room for the capybara under the hint */
+@media (orientation: portrait) and (max-height: 640px) {
+    .stage-inner {
+        padding-bottom: 34px;
+    }
+    .tree {
+        width: 35dvh;
+    }
+    .hint-text {
+        font-size: 18px;
+    }
+}
+
 /* Phone on its side: the words on the left, the tree on the right */
 @media (orientation: landscape) and (max-height: 500px) {
+    .top-controls,
+    .music-btn {
+        top: 22px;
+    }
+    .final-card {
+        --fade: linear-gradient(180deg, transparent 52px, #000 78px, #000 calc(100% - 78px), transparent calc(100% - 58px));
+        padding-top: 88px;
+        padding-bottom: 96px;
+    }
+    .pager {
+        bottom: 6px;
+    }
     .stage-inner {
         display: grid;
         grid-template-columns: 1fr auto;

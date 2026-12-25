@@ -120,14 +120,21 @@ button.x-star.lit {
 @keyframes xTwinkle { 50% { opacity: 0.35; } }
 
 .x-memory { display: flex; flex-direction: column; align-items: center; gap: 16px; flex-shrink: 0; }
-.x-memory img { max-width: 100%; max-height: 420px; border-radius: 4px; }
+/* Fotoğraf baskısı: fildişi çerçeve */
+.x-memory img {
+    max-width: 100%;
+    max-height: min(480px, 62dvh);
+    border: 10px solid #fbf5ea;
+    border-radius: 4px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
 .x-memory p { margin: 0; font: 600 27px/1.3 var(--hand); color: var(--text); text-wrap: balance; }
 
 /* --- Kazı kazan --- */
 .x-scratch-grid {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 14px;
 }
 
@@ -164,7 +171,12 @@ canvas.x-cover {
     cursor: pointer;
 }
 
+/* Dar ekranda kartlar alt alta ve yatay durur */
+@media (max-width: 559px) {
+    .x-scratch-grid { grid-template-columns: 1fr; }
+    .x-scratch, .x-scratch-content { min-height: 132px; }
+}
+
 @media (min-width: 760px) {
-    .x-scratch-grid { grid-template-columns: repeat(3, 1fr); }
     .x-card { padding: 30px; }
 }

@@ -9,12 +9,10 @@ const CONFIG = {
     distanceKm: 3353,                              // Antalya ↔ Glasgow gerçek mesafe (km)
     voiceFile: "voice.mp3",                        // Klasöre voice.mp3 koyduğunda sesli mesaj kartı görünür
 
-    // Polaroid Fotoğrafları (10 Anı — Her biri EN, TR & PL başlık ve arka yüz notu ile)
+    // Fotoğraflı anılar: Yıldızlar bölümünde yıldızlara dokununca açılır (EN, TR ve PL)
     memories: [
         {
             photo: "photos/memory1.jpg",
-            emoji: "🖤",
-            gradient: "linear-gradient(135deg, #2d1b3d, #e11d48)",
             date: { en: "Memory #1", tr: "Anı #1", pl: "Wspomnienie nr 1" },
             caption: { en: "Night Out With You", tr: "Seninle Gece Gezmesi", pl: "Nocne wyjście z Tobą" },
             note: {
@@ -25,10 +23,8 @@ const CONFIG = {
         },
         {
             photo: "photos/memory2.jpg",
-            emoji: "☁️",
-            gradient: "linear-gradient(135deg, #60a5fa, #f472b6)",
             date: { en: "Memory #2", tr: "Anı #2", pl: "Wspomnienie nr 2" },
-            caption: { en: "Blue Skies & Silly Smiles", tr: "Mavi Gökyüzü & Tatlılık", pl: "Błękitne niebo i głupie minki" },
+            caption: { en: "Blue Skies & Silly Smiles", tr: "Mavi Gökyüzü & Şapşal Gülüşler", pl: "Błękitne niebo i śmieszne miny" },
             note: {
                 en: "Even under the bluest sky, my favorite view is still your playful face right next to mine.",
                 tr: "En mavi gökyüzünün altında bile en sevdiğim manzara hâlâ yanımdaki o tatlı yüzün.",
@@ -37,8 +33,6 @@ const CONFIG = {
         },
         {
             photo: "photos/memory3.jpg",
-            emoji: "🌅",
-            gradient: "linear-gradient(135deg, #fb923c, #f43f5e)",
             date: { en: "Memory #3", tr: "Anı #3", pl: "Wspomnienie nr 3" },
             caption: { en: "Golden Hour Hugs", tr: "Gün Batımı Sarılması", pl: "Uściski o zachodzie słońca" },
             note: {
@@ -49,8 +43,6 @@ const CONFIG = {
         },
         {
             photo: "photos/memory4.jpg",
-            emoji: "🥂",
-            gradient: "linear-gradient(135deg, #f59e0b, #be123c)",
             date: { en: "Memory #4", tr: "Anı #4", pl: "Wspomnienie nr 4" },
             caption: { en: "Our Favorite Date Night", tr: "En Güzel Akşamımız", pl: "Nasza ulubiona randka" },
             note: {
@@ -61,8 +53,6 @@ const CONFIG = {
         },
         {
             photo: "photos/memory5.jpg",
-            emoji: "💋",
-            gradient: "linear-gradient(135deg, #fb7185, #f43f5e)",
             date: { en: "Memory #5", tr: "Anı #5", pl: "Wspomnienie nr 5" },
             caption: { en: "My Cutest Kiss", tr: "En Tatlı Öpücüğüm", pl: "Mój najsłodszy buziak" },
             note: {
@@ -73,8 +63,6 @@ const CONFIG = {
         },
         {
             photo: "photos/memory6.jpg",
-            emoji: "☀️",
-            gradient: "linear-gradient(135deg, #38bdf8, #fb7185)",
             date: { en: "Memory #6", tr: "Anı #6", pl: "Wspomnienie nr 6" },
             caption: { en: "Sunny & Playful", tr: "Güneşli & Şımarık", pl: "Słonecznie i wesoło" },
             note: {
@@ -85,32 +73,26 @@ const CONFIG = {
         },
         {
             photo: "photos/memory7.jpg",
-            emoji: "😘",
-            gradient: "linear-gradient(135deg, #4c1d95, #ec4899)",
             date: { en: "Memory #7", tr: "Anı #7", pl: "Wspomnienie nr 7" },
             caption: { en: "A Kiss on Your Cheek", tr: "Yanağına Bir Öpücük", pl: "Buziak w policzek" },
             note: {
                 en: "If I could freeze one moment forever, it would be kissing your cheek and never letting go.",
-                tr: "Tek bir anı sonsuza kadar dondurabilseydim, yanağından öptüğüm o anı seçerdim.",
+                tr: "Tek bir anı sonsuza kadar dondurabilseydim, seni yanağından öptüğüm ve hiç bırakmadığım an olurdu.",
                 pl: "Gdyby dało się zatrzymać na zawsze jedną chwilę, byłaby to ta, w której całuję Cię w policzek i już nigdy nie puszczam."
             }
         },
         {
             photo: "photos/memory8.jpg",
-            emoji: "✨",
-            gradient: "linear-gradient(135deg, #f472b6, #f59e0b)",
             date: { en: "Memory #8", tr: "Anı #8", pl: "Wspomnienie nr 8" },
             caption: { en: "Sun-Kissed Us", tr: "Güneşin Altında Biz", pl: "My, skąpani w słońcu" },
             note: {
                 en: "Sunlight on your face, your head resting next to mine — pure perfection.",
-                tr: "Yüzüne vuran güneş, başının omzuma yaslanışı — saf mükemmellik.",
+                tr: "Yüzüne vuran güneş, başımın yanında başın — kusursuz bir an.",
                 pl: "Słońce na Twojej twarzy, Twoja głowa oparta tuż przy mojej — czysta doskonałość."
             }
         },
         {
             photo: "photos/memory9.jpg",
-            emoji: "🙈",
-            gradient: "linear-gradient(135deg, #3b82f6, #ec4899)",
             date: { en: "Memory #9", tr: "Anı #9", pl: "Wspomnienie nr 9" },
             caption: { en: "Shy & Silly", tr: "Utangaç & Eğlenceli", pl: "Nieśmiało i wesoło" },
             note: {
@@ -121,8 +103,6 @@ const CONFIG = {
         },
         {
             photo: "photos/memory10.jpg",
-            emoji: "💛",
-            gradient: "linear-gradient(135deg, #facc15, #f43f5e)",
             date: { en: "Memory #10", tr: "Anı #10", pl: "Wspomnienie nr 10" },
             caption: { en: "Cozy & Close", tr: "Sıcacık & Yan Yana", pl: "Przytulnie i blisko" },
             note: {
@@ -138,7 +118,7 @@ const CONFIG = {
         {
             icon: "message-circle-heart",
             date: { en: "The First Spark", tr: "İlk Kıvılcım", pl: "Pierwsza iskra" },
-            title: { en: "When Antalya met Glasgow", tr: "Antalya ile Glasgow'un kesişimi", pl: "Gdy Antalya spotkała Glasgow" },
+            title: { en: "When Antalya met Glasgow", tr: "Antalya, Glasgow ile tanışınca", pl: "Gdy Antalya spotkała Glasgow" },
             desc: {
                 en: "From the very first message across 3,353 km, something felt different — warm, effortless, and real.",
                 tr: "3.353 km öteden gelen daha ilk mesajda bile farklı bir şey vardı — sıcak, doğal ve gerçek.",
@@ -147,7 +127,7 @@ const CONFIG = {
         },
         {
             icon: "heart",
-            date: { en: "07 October 2025", tr: "07 Ekim 2025", pl: "7 października 2025" },
+            date: { en: "7 October 2025", tr: "7 Ekim 2025", pl: "7 października 2025" },
             title: { en: "Our Day — Kerem & Hanna", tr: "Bizim Günümüz — Kerem & Hanna", pl: "Nasz dzień — Kerem i Hanna" },
             desc: {
                 en: "The official start of loving you every single second, from Antalya to Glasgow.",
@@ -167,11 +147,11 @@ const CONFIG = {
         },
         {
             icon: "wine",
-            date: { en: "07 October 2026", tr: "07 Ekim 2026", pl: "7 października 2026" },
+            date: { en: "7 October 2026", tr: "7 Ekim 2026", pl: "7 października 2026" },
             title: { en: "Our 1st Anniversary", tr: "1. Yıldönümümüz", pl: "Nasza pierwsza rocznica" },
             desc: {
                 en: "A whole year of love, late-night calls, laughter, and proving that 3,353 km is nothing against us.",
-                tr: "Sevgi, gece sohbetleri, kahkahalar ve 3.353 km'nin bize hiçbir şey olmadığını kanıtlayan koca bir yıl.",
+                tr: "Sevgi, gece sohbetleri, kahkahalar ve 3.353 km'nin bizim için hiçbir şey olmadığını kanıtlayan koca bir yıl.",
                 pl: "Cały rok miłości, nocnych rozmów, śmiechu i dowodów na to, że 3353 km to dla nas nic."
             }
         },
@@ -224,8 +204,8 @@ const CONFIG = {
             title: { en: "Open when you need a smile", tr: "Gülümsemeye ihtiyacın olduğunda aç", pl: "Otwórz, gdy potrzebujesz uśmiechu" },
             sub: { en: "Tap to read", tr: "Okumak için dokun", pl: "Dotknij, aby przeczytać" },
             body: {
-                en: "Reminder: You have the prettiest smile in the entire universe, and yes, I'm still completely obsessed with you (and your cute 🍑).\n\nNow go tap 'Send a Kiss' 10 times — doctor's orders!",
-                tr: "Hatırlatma: Evrendeki en güzel gülümsemeye sahipsin ve evet, sana hâlâ deli gibi âşığım (ve o tatlı 🍑'na da).\n\nŞimdi gidip 10 kez 'Öpücük Gönder' butonuna bas — doktor tavsiyesi!",
+                en: "Reminder: You have the prettiest smile in the entire universe, and yes, I'm still completely obsessed with you (and your cute 🍑).\n\nNow go tap 'Send a kiss' 10 times — doctor's orders!",
+                tr: "Hatırlatma: Evrendeki en güzel gülümsemeye sahipsin ve evet, sana hâlâ deli gibi âşığım (ve o tatlı 🍑'na da).\n\nŞimdi gidip 10 kez 'Öpücük gönder' düğmesine bas — doktor tavsiyesi!",
                 pl: "Przypomnienie: masz najpiękniejszy uśmiech w całym wszechświecie i tak, wciąż mam na Twoim punkcie absolutną obsesję (i na punkcie Twojej słodkiej 🍑 też).\n\nA teraz kliknij „Wyślij buziaka” 10 razy — zalecenie lekarza!"
             }
         },
@@ -262,43 +242,39 @@ const I18N = {
         heroTitle: "HANNA, I LOVE YOU",
         tapTree: "Tap the tree to light it up",
         waitTitle: "I’ll wait for you.",
-        waitHint: "Tap anywhere on the card to continue",
+        waitHint: "Tap the card to continue",
         finalTitle: "I love you. Forever & Always.",
         lovingYouFor: "Loving you for",
         loveNote: "The distance between us doesn't diminish my love for you. On the contrary, it grows stronger every day. I believe that one day, when we are together, all these difficult days will be replaced by happiness.",
         tabOverview: "Love & Distance",
-        tabOpenWhen: "Open When",
-        tabMemories: "Memories",
+        tabOpenWhen: "Letters",
         tabTimeline: "Our Story",
-        reasonPrompt: "Tap below for a reason",
+        reasonPrompt: "Tap the button below for a reason",
         reasonDefault: "Every little thing about you makes me fall in love all over again.",
-        reasonBtn: "Why I Love You?",
-        kissBtn: "Send a Kiss",
-        voiceTitle: "Voice Note from Kerem",
-        reunionLabel: "Next Reunion Countdown",
+        reasonBtn: "Why do I love you?",
+        kissBtn: "Send a kiss",
+        voiceTitle: "A voice note from Kerem",
+        reunionLabel: "Until we are together again",
         reunionSoon: "Counting down to 0 km together ✈️❤️",
-        reunionToday: "Today is the day we're together! 🎉❤️",
-        openWhenIntro: "Tap any envelope whenever you need me close to you.",
-        memoriesIntro: "Tap any Polaroid to flip it and read the hidden note behind it.",
+        reunionToday: "Today we're finally together! 🎉❤️",
+        openWhenIntro: "Open an envelope whenever you need me close.",
         timelineIntro: "Every milestone that brought us closer.",
         replayBtn: "Replay",
         modalSign: "Always yours, Kerem",
-        signature: "KEREM & HANNA · Since 07 Oct 2025",
+        signature: "KEREM & HANNA · Since 7 October 2025",
         valToday: "Happy Valentine’s Day! It’s today. It’s us. ❤️",
-        valCountdown: (d, h, m, s) => `Next Valentine’s Day in ${d}d · ${h}h · ${m}m · ${s}s`,
-        counterFmt: (d, h, m, s) => `${d} days · ${h}h · ${m}m · ${s}s`,
-        reunionFmt: (d, h, m, s) => `${d} days · ${h}h · ${m}m · ${s}s`,
-        reasonBadge: (n, total) => `Reason #${n} of ${total}`,
-        kissToast: (n) => `Kiss #${n} sent to Hanna!`,
+        valCountdown: (d, h, m, s) => `Valentine’s Day in ${d} ${d === 1 ? "day" : "days"} · ${h} h · ${m} min · ${s} s`,
+        counterFmt: (d, h, m, s) => `${d} ${d === 1 ? "day" : "days"} · ${h} hours · ${m} min · ${s} sec`,
+        reunionFmt: (d, h, m, s) => `${d} ${d === 1 ? "day" : "days"} · ${h} hours · ${m} min · ${s} sec`,
+        reasonBadge: (n, total) => `Reason ${n} of ${total}`,
+        kissToast: (n) => `Kiss number ${n} is on its way to Hanna!`,
         musicOn: "Music playing",
         musicOff: "Music paused",
-        tapFirst: "Tap anywhere else first!",
+        tapFirst: "Tap the screen once, then try again.",
         foreverToast: "Forever yours, Hanna",
-        replayToast: "Replaying from the start",
+        replayToast: "Back to the beginning",
         voiceFailed: "The voice note couldn't play right now, please try again",
-        flipHint: "Tap to flip back",
-        photoHint: "Add photo in /photos",
-        todayLabel: (date, n) => `Today · ${date} (Day ${n})`,
+        todayLabel: (date, n) => `Today · ${date} (day ${n})`,
         langToast: "Switched to English",
         labelLang: "Language",
         labelMusic: "Music",
@@ -306,6 +282,8 @@ const I18N = {
         labelTabs: "Love sections",
         labelVoice: "Play voice message",
         labelSecret: "Tap for a secret",
+        labelPrev: "Back",
+        labelNext: "Forward",
         labelClose: "Close letter",
         typing: [
             "No matter the distance…",
@@ -344,7 +322,7 @@ const I18N = {
             "Because of the way you say my name.",
             "Because you make ordinary days special.",
             "Because you act cute when you're mad.",
-            "Because of your long late-night talks.",
+            "Because of our long late-night talks.",
             "Because I trust you with my life.",
             "Because you are my safe place.",
             "Because of your style.",
@@ -371,45 +349,43 @@ const I18N = {
         lovingYouFor: "Seni sevdiğim süre",
         loveNote: "Aramızdaki mesafe sana olan sevgimi azaltmıyor; aksine her gün daha da büyütüyor. Bir gün yan yana geldiğimizde, tüm bu zor günlerin yerini mutluluğun alacağına inanıyorum.",
         tabOverview: "Aşk & Mesafe",
-        tabOpenWhen: "Şu Zaman Aç",
-        tabMemories: "Anılarımız",
+        tabOpenWhen: "Mektuplar",
         tabTimeline: "Hikâyemiz",
-        reasonPrompt: "Bir sebep görmek için dokun",
+        reasonPrompt: "Bir sebep görmek için aşağıdaki düğmeye dokun",
         reasonDefault: "Seninle ilgili her küçük detay beni sana yeniden âşık ediyor.",
-        reasonBtn: "Seni Neden Seviyorum?",
-        kissBtn: "Öpücük Gönder",
-        voiceTitle: "Kerem'den Sesli Mesaj",
-        reunionLabel: "Buluşmamıza Kalan Süre",
-        reunionSoon: "0 km olacağımız günü bekliyoruz ✈️❤️",
+        reasonBtn: "Seni neden seviyorum?",
+        kissBtn: "Öpücük gönder",
+        voiceTitle: "Kerem'den sesli mesaj",
+        reunionLabel: "Kavuşmamıza kalan süre",
+        reunionSoon: "Aramızda 0 km kalacak günü bekliyoruz ✈️❤️",
         reunionToday: "Bugün kavuşma günümüz! 🎉❤️",
-        openWhenIntro: "Bana ihtiyaç duyduğun her an bir zarf seçip açabilirsin.",
-        memoriesIntro: "Arkasındaki gizli notu okumak için herhangi bir Polaroid'e dokun.",
-        timelineIntro: "Bizi birbirimize yaklaştıran her özel an.",
-        replayBtn: "Başa Sar",
+        openWhenIntro: "Bana ihtiyaç duyduğun her an bir zarf seç ve aç.",
+        timelineIntro: "Bizi birbirimize yaklaştıran özel anlar.",
+        replayBtn: "Başa dön",
         modalSign: "Her zaman senin, Kerem",
-        signature: "KEREM & HANNA · 07 Ekim 2025'ten Beri",
-        valToday: "Sevgililer Günümüz Kutlu Olsun! Bugün bizim günümüz. ❤️",
-        valCountdown: (d, h, m, s) => `Sonraki Sevgililer Günü'ne ${d}g · ${h}s · ${m}dk · ${s}sn`,
-        counterFmt: (d, h, m, s) => `${d} gün · ${h}s · ${m}dk · ${s}sn`,
-        reunionFmt: (d, h, m, s) => `${d} gün · ${h}s · ${m}dk · ${s}sn`,
-        reasonBadge: (n, total) => `${total} Sebepten #${n}`,
-        kissToast: (n) => `Hanna'ya #${n}. öpücük gönderildi!`,
+        signature: "KEREM & HANNA · 7 Ekim 2025'ten beri",
+        valToday: "Sevgililer Günümüz kutlu olsun! Bugün bizim günümüz. ❤️",
+        valCountdown: (d, h, m, s) => `Sevgililer Günü'ne ${d} gün · ${h} sa · ${m} dk · ${s} sn`,
+        counterFmt: (d, h, m, s) => `${d} gün · ${h} saat · ${m} dakika · ${s} saniye`,
+        reunionFmt: (d, h, m, s) => `${d} gün · ${h} saat · ${m} dakika · ${s} saniye`,
+        reasonBadge: (n, total) => `Sebep ${n} / ${total}`,
+        kissToast: (n) => `Hanna'ya ${n}. öpücük yola çıktı!`,
         musicOn: "Müzik çalıyor",
         musicOff: "Müzik duraklatıldı",
-        tapFirst: "Önce ekranda başka bir yere dokun!",
+        tapFirst: "Önce ekrana bir kez dokun, sonra tekrar dene.",
         foreverToast: "Sonsuza dek senin, Hanna",
-        replayToast: "Baştan oynatılıyor",
+        replayToast: "En başa döndük",
         voiceFailed: "Sesli mesaj şu an çalınamadı, lütfen tekrar dene",
-        flipHint: "Geri çevirmek için dokun",
-        photoHint: "/photos klasörüne ekle",
-        todayLabel: (date, n) => `Bugün · ${date} (${n}. Gün)`,
-        langToast: "Türkçe'ye geçildi",
+        todayLabel: (date, n) => `Bugün · ${date} (${n}. gün)`,
+        langToast: "Türkçeye geçildi",
         labelLang: "Dil",
         labelMusic: "Müzik",
         labelTree: "Ağacın ışıklarını yak",
         labelTabs: "Sayfa bölümleri",
         labelVoice: "Sesli mesajı oynat",
         labelSecret: "Gizli mesaj için dokun",
+        labelPrev: "Geri",
+        labelNext: "İleri",
         labelClose: "Mektubu kapat",
         typing: [
             "Mesafe ne olursa olsun…",
@@ -425,8 +401,8 @@ const I18N = {
             "Çünkü gülümsemen dünyamı aydınlatıyor.",
             "Çünkü gözlerin çok güzel.",
             "Çünkü sesin en sevdiğim melodi.",
-            "Çünkü göğüslerin (🙈).",
-            "Çünkü o tatlı 🍑'n.",
+            "Çünkü göğüslerin çok güzel (🙈).",
+            "Çünkü o tatlı 🍑'na bayılıyorum.",
             "Çünkü en yakın arkadaşımsın.",
             "Çünkü senin yanında kendim olabiliyorum.",
             "Çünkü hayallerimi destekliyorsun.",
@@ -442,8 +418,8 @@ const I18N = {
             "Çünkü daha iyi biri olmam için bana ilham veriyorsun.",
             "Çünkü sarılman beni iyileştiriyor.",
             "Çünkü için de dışın da çok güzel.",
-            "Çünkü tutkunu seviyorum.",
-            "Çünkü çok derin ve içten seviyorsun.",
+            "Çünkü tutkuna hayranım.",
+            "Çünkü herkesi içtenlikle önemsiyorsun.",
             "Çünkü harika bir takımız.",
             "Çünkü adımı söyleyişini seviyorum.",
             "Çünkü sıradan günleri bile özel kılıyorsun.",
@@ -475,10 +451,9 @@ const I18N = {
         lovingYouFor: "Kocham Cię już od",
         loveNote: "Odległość między nami nie osłabia mojej miłości do Ciebie. Wręcz przeciwnie, z każdym dniem ta miłość rośnie. Wierzę, że pewnego dnia, gdy będziemy razem, wszystkie te trudne dni ustąpią miejsca szczęściu.",
         tabOverview: "Miłość i odległość",
-        tabOpenWhen: "Otwórz, gdy…",
-        tabMemories: "Wspomnienia",
+        tabOpenWhen: "Listy",
         tabTimeline: "Nasza historia",
-        reasonPrompt: "Dotknij poniżej, aby poznać powód",
+        reasonPrompt: "Dotknij przycisku poniżej, aby poznać powód",
         reasonDefault: "Każdy najmniejszy szczegół w Tobie sprawia, że zakochuję się na nowo.",
         reasonBtn: "Dlaczego Cię kocham?",
         kissBtn: "Wyślij buziaka",
@@ -486,34 +461,33 @@ const I18N = {
         reunionLabel: "Do naszego spotkania zostało",
         reunionSoon: "Odliczamy do 0 km między nami ✈️❤️",
         reunionToday: "Dziś jesteśmy razem! 🎉❤️",
-        openWhenIntro: "Otwórz dowolną kopertę, kiedy tylko potrzebujesz mojej bliskości.",
-        memoriesIntro: "Dotknij dowolnego zdjęcia, aby je odwrócić i przeczytać ukrytą notatkę.",
+        openWhenIntro: "Otwórz kopertę, kiedy tylko potrzebujesz mojej bliskości.",
         timelineIntro: "Każda chwila, która nas do siebie zbliżyła.",
         replayBtn: "Od początku",
         modalSign: "Zawsze Twój, Kerem",
         signature: "KEREM & HANNA · Od 7 października 2025",
         valToday: "Szczęśliwych walentynek! To dziś. To my. ❤️",
         valCountdown: (d, h, m, s) => `Do walentynek: ${d} ${d === 1 ? "dzień" : "dni"} · ${h} h · ${m} min · ${s} s`,
-        counterFmt: (d, h, m, s) => `${d} ${d === 1 ? "dnia" : "dni"} · ${h} h · ${m} min · ${s} s`,
-        reunionFmt: (d, h, m, s) => `${d} ${d === 1 ? "dzień" : "dni"} · ${h} h · ${m} min · ${s} s`,
+        counterFmt: (d, h, m, s) => `${d} ${d === 1 ? "dnia" : "dni"} · ${h} godz. · ${m} min · ${s} sek.`,
+        reunionFmt: (d, h, m, s) => `${d} ${d === 1 ? "dzień" : "dni"} · ${h} godz. · ${m} min · ${s} sek.`,
         todayLabel: (date, n) => `Dziś · ${date} (dzień ${n})`,
         reasonBadge: (n, total) => `Powód ${n} z ${total}`,
         kissToast: (n) => `Buziak nr ${n} leci do Hani!`,
         musicOn: "Muzyka gra",
         musicOff: "Muzyka wstrzymana",
-        tapFirst: "Najpierw dotknij ekranu w innym miejscu!",
+        tapFirst: "Dotknij raz ekranu i spróbuj ponownie.",
         foreverToast: "Na zawsze Twój, Haniu",
         replayToast: "Zaczynamy od początku",
         voiceFailed: "Nie udało się odtworzyć wiadomości, spróbuj ponownie",
-        flipHint: "Dotknij, aby odwrócić",
-        photoHint: "Dodaj zdjęcie do /photos",
         langToast: "Zmieniono język na polski",
         labelLang: "Język",
         labelMusic: "Muzyka",
         labelTree: "Zapal światełka na choince",
         labelTabs: "Sekcje strony",
         labelVoice: "Odtwórz wiadomość głosową",
-        labelSecret: "Dotknij, aby odkryć sekret",
+        labelSecret: "Dotknij, aby poznać sekret",
+        labelPrev: "Wstecz",
+        labelNext: "Dalej",
         labelClose: "Zamknij list",
         typing: [
             "Bez względu na odległość…",
@@ -541,10 +515,10 @@ const I18N = {
             "Bo jesteś niesamowicie mądra.",
             "Bo jest w Tobie tyle ciepła.",
             "Bo tęsknię za Tobą w każdej sekundzie, gdy nie jesteśmy razem.",
-            "Bo to Ty jesteś moim domem.",
+            "Bo Ty jesteś moim domem.",
             "Bo mamy żarty, które rozumiemy tylko my.",
             "Bo inspirujesz mnie, by stawać się lepszym człowiekiem.",
-            "Bo Twoje uściski mnie leczą.",
+            "Bo w Twoich ramionach wszystko przestaje boleć.",
             "Bo jesteś piękna w środku i na zewnątrz.",
             "Bo masz w sobie tyle pasji.",
             "Bo tak głęboko się troszczysz.",
@@ -582,6 +556,8 @@ const el = {
     reasonBtn: document.getElementById("reasonBtn"),
     hugBtn: document.getElementById("hugBtn"),
     replayBtn: document.getElementById("replayBtn"),
+    prevBtn: document.getElementById("prevBtn"),
+    nextBtn: document.getElementById("nextBtn"),
     reasonBox: document.getElementById("reasonBox"),
     reasonBadge: document.getElementById("reasonBadge"),
     reasonText: document.getElementById("reasonText"),
@@ -601,7 +577,6 @@ const el = {
     distanceKm: document.getElementById("distanceKm"),
     reunionCountdown: document.getElementById("reunionCountdown"),
     openWhenGrid: document.getElementById("openWhenGrid"),
-    polaroidGrid: document.getElementById("polaroidGrid"),
     timelineList: document.getElementById("timelineList"),
     letterModal: document.getElementById("letterModal"),
     modalClose: document.getElementById("modalClose"),
@@ -667,7 +642,7 @@ function toast(msg, duration = 2600) {
 // NEW YEAR NIGHT (sky, snow, lights)
 // =========================================================================
 function initStarrySky() {
-    const starCount = window.innerWidth < 700 ? 40 : 80;
+    const starCount = window.innerWidth < 700 ? 34 : 70;
     for (let i = 0; i < starCount; i++) {
         const s = document.createElement("span");
         s.className = "star";
@@ -719,7 +694,7 @@ function initFestive() {
         bulb.style.top = `${26 * Math.sqrt(1 - ((x * 2) % 1 * 2 - 1) ** 2)}px`;
         el.festive.appendChild(bulb);
     }
-    makeSnow(el.festive, window.innerWidth < 700 ? 26 : 45);
+    makeSnow(el.festive, window.innerWidth < 700 ? 18 : 36);
 }
 initFestive();
 
@@ -758,7 +733,6 @@ function applyLanguage() {
     }
 
     renderOpenWhen();
-    renderMemories();
     renderTimeline();
     updateValCountdown();
     updateReunionCountdown();
@@ -928,6 +902,7 @@ function goFinal() {
     finalReached = true;
     typingAborted = true;
     showStage(el.s4);
+    history.replaceState({ tab: activeTab() }, "");
     startHeartFireworks();
     spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.35, 1.3);
     toast(t().foreverToast);
@@ -945,18 +920,89 @@ el.waitCard.addEventListener("keydown", (e) => {
 // =========================================================================
 // STAGE 4: TABS
 // =========================================================================
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", String(active));
-        });
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-            panel.classList.toggle("active", panel.id === `tab-${target}`);
-        });
+const tabBar = document.querySelector(".tabs");
+const finalCard = document.querySelector(".final-card");
+const tabButtons = () => [...tabBar.querySelectorAll(".tab-btn")];
+const activeTab = () => tabBar.querySelector(".tab-btn.active").dataset.tab;
+
+function showTab(name) {
+    tabButtons().forEach((btn) => {
+        const active = btn.dataset.tab === name;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
     });
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${name}`);
+    });
+    updatePager();
+    document.dispatchEvent(new CustomEvent("tabchange", { detail: name }));
+}
+
+// Each section gets a history entry, so the phone's own back button returns to the last one.
+function openTab(name) {
+    if (name === activeTab()) return;
+    showTab(name);
+    history.pushState({ tab: name }, "");
+}
+
+tabBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab-btn");
+    if (btn) openTab(btn.dataset.tab);
+});
+
+// =========================================================================
+// BACK / FORWARD BUTTONS
+// =========================================================================
+// Runs in a circle: forward from the last section returns to the first.
+function neighbour(step) {
+    const buttons = tabButtons();
+    const index = buttons.findIndex((btn) => btn.classList.contains("active"));
+    return buttons[(index + step + buttons.length) % buttons.length];
+}
+
+// Also called by extras.js after the section names change language
+function updatePager() {
+    [[el.prevBtn, -1, "labelPrev"], [el.nextBtn, 1, "labelNext"]].forEach(([button, step, label]) => {
+        const name = neighbour(step).textContent.trim();
+        button.querySelector(".pager-name").textContent = name;
+        button.setAttribute("aria-label", `${t()[label]}: ${name}`);
+    });
+}
+
+function scrollToTabs() {
+    const top = parseFloat(getComputedStyle(finalCard).paddingTop);
+    finalCard.scrollTop = tabBar.offsetTop - top + 10;
+}
+
+function turnPage(step) {
+    openTab(neighbour(step).dataset.tab);
+    scrollToTabs();
+}
+
+el.prevBtn.addEventListener("click", () => turnPage(-1));
+el.nextBtn.addEventListener("click", () => turnPage(1));
+
+const closeButtonOnTop = () => document.querySelector(".modal-backdrop.show .modal-close, .noel:not(.gone) .modal-close");
+
+window.addEventListener("keydown", (e) => {
+    if (!finalReached || closeButtonOnTop() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowLeft") turnPage(-1);
+    if (e.key === "ArrowRight") turnPage(1);
+});
+
+window.addEventListener("popstate", (e) => {
+    // Back while a letter is open only closes the letter
+    const close = closeButtonOnTop();
+    if (close) {
+        close.click();
+        history.pushState({ tab: activeTab() }, "");
+        return;
+    }
+    const name = e.state && e.state.tab;
+    if (name && tabButtons().some((btn) => btn.dataset.tab === name)) {
+        showTab(name);
+        scrollToTabs();
+    }
 });
 
 // =========================================================================
@@ -1224,51 +1270,6 @@ window.addEventListener("keydown", (e) => {
 });
 
 // =========================================================================
-// POLAROID MEMORIES (3D FLIP)
-// =========================================================================
-function renderMemories() {
-    el.polaroidGrid.innerHTML = "";
-    CONFIG.memories.forEach((mem) => {
-        const card = document.createElement("div");
-        card.className = "polaroid-card";
-        card.setAttribute("role", "button");
-        card.setAttribute("tabindex", "0");
-
-        card.innerHTML = `
-            <div class="polaroid-inner">
-                <div class="polaroid-front">
-                    <div class="polaroid-photo" style="background: ${mem.gradient}">
-                        <img src="${mem.photo}" alt="${mem.caption[lang]}" loading="lazy" decoding="async"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="polaroid-placeholder" style="display:none;">
-                            <span>${mem.emoji}</span>
-                            <small>${t().photoHint}</small>
-                        </div>
-                    </div>
-                    <div class="polaroid-caption">${mem.caption[lang]}</div>
-                    <div class="polaroid-date">${mem.date[lang]}</div>
-                </div>
-                <div class="polaroid-back">
-                    <div class="polaroid-back-icon">${mem.emoji}</div>
-                    <p class="polaroid-back-note">${mem.note[lang]}</p>
-                    <span class="polaroid-flip-hint">${t().flipHint}</span>
-                </div>
-            </div>
-        `;
-
-        const toggleFlip = () => card.classList.toggle("flipped");
-        card.addEventListener("click", toggleFlip);
-        card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                toggleFlip();
-            }
-        });
-        el.polaroidGrid.appendChild(card);
-    });
-}
-
-// =========================================================================
 // RELATIONSHIP TIMELINE
 // =========================================================================
 function renderTimeline() {
@@ -1323,7 +1324,6 @@ function spawnHeartBurst(cx, cy, density = 1) {
     for (let i = 0; i < n; i++) {
         const angle = (Math.PI * 2) * (i / n);
         const speed = 2 + Math.random() * 3.2;
-        const isText = Math.random() < 0.08;
         particles.push({
             x: cx,
             y: cy,
@@ -1331,9 +1331,7 @@ function spawnHeartBurst(cx, cy, density = 1) {
             vy: Math.sin(angle) * speed * (0.5 + Math.random()) - 2,
             life: 1.0,
             decay: 0.015 + Math.random() * 0.018,
-            type: isText ? "text" : "heart",
-            text: Math.random() < 0.5 ? "K&H" : "07.10",
-            size: isText ? 15 + Math.random() * 8 : 8 + Math.random() * 9,
+            size: 8 + Math.random() * 9,
             color: ["#e9cf97", "#c9455f", "#8e1f3b"][Math.floor(Math.random() * 3)],
             behavior: "burst"
         });
@@ -1348,7 +1346,6 @@ function spawnRainHeart() {
         vy: 1 + Math.random() * 1.7,
         life: 1.0,
         decay: 0,
-        type: "heart",
         size: 8 + Math.random() * 10,
         color: ["#e9cf97", "#c9455f", "#8e1f3b"][Math.floor(Math.random() * 3)],
         behavior: "rain",
@@ -1398,19 +1395,14 @@ function startHeartFireworks() {
                 }
             }
 
-            ctx.globalAlpha = p.behavior === "rain" ? 0.32 : Math.max(0, p.life);
+            ctx.globalAlpha = p.behavior === "rain" ? 0.24 : Math.max(0, p.life);
             ctx.fillStyle = p.color;
 
-            if (p.type === "text") {
-                ctx.font = `600 ${p.size}px "Cormorant Garamond", serif`;
-                ctx.fillText(p.text, p.x, p.y);
-            } else {
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.scale(p.size / 24, p.size / 24);
-                ctx.fill(HEART);
-                ctx.restore();
-            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.scale(p.size / 24, p.size / 24);
+            ctx.fill(HEART);
+            ctx.restore();
         }
         requestAnimationFrame(loop);
     }

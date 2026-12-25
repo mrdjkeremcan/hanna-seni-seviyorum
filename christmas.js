@@ -31,6 +31,18 @@
             end: "O zaman orası benim. Henüz orada değilim ama yoldayım.\n\nKocham Cię, Hanna.",
             close: "Sayfanın devamını aç 💌",
             sign: "Kerem'in ❤️"
+        },
+        pl: {
+            hello: "Wesołych Świąt, kochanie. Mam tu dla Ciebie małą, ukrytą Wigilię.",
+            starHint: "Święta zaczynają się od pierwszej gwiazdki. Znajdź ją i dotknij. ⭐",
+            waferHint: "Teraz opłatek. Z drugiej strony trzymam go ja. Dotknij, aby się nim ze mną przełamać.",
+            wishesTitle: "Moje życzenia dla Ciebie",
+            wishes: "Życzę Ci ciepłego domu, pełnego stołu i serca bez żadnych trosk.\n\nŻyczę Ci zdrowia, śmiechu i spełnienia wszystkich marzeń, nawet tych, o których jeszcze mi nie mówisz.\n\nMam też własne życzenie: żebyśmy już niedługo, w któreś święta, przełamali się prawdziwym opłatkiem, bez ekranu między nami.",
+            chairHint: "Na polskim stole zawsze czeka jedno puste miejsce dla niespodziewanego gościa.",
+            chairButton: "Zachowaj je dla mnie 🪑",
+            end: "W takim razie jest moje. Jeszcze mnie tam nie ma, ale jestem już w drodze.\n\nKocham Cię, Haniu.",
+            close: "Otwórz resztę swojej strony 💌",
+            sign: "Twój Kerem ❤️"
         }
     };
 
@@ -63,7 +75,7 @@
     reopen.setAttribute("aria-label", "Wesołych Świąt");
 
     let step = 0;
-    const lang = () => (document.documentElement.lang === "tr" ? "tr" : "en");
+    const lang = () => (TEXT[document.documentElement.lang] ? document.documentElement.lang : "en");
 
     function button(className, text, onClick) {
         const node = make("button", className, card, text);
@@ -79,9 +91,15 @@
     function render() {
         const tx = TEXT[lang()];
         card.textContent = "";
-        button("noel-lang", lang() === "en" ? "🇹🇷 TR" : "🇬🇧 EN", () => {
-            document.getElementById("langBtn").click();
-            render();
+        const switcher = make("div", "lang-switch noel-lang", card);
+        switcher.setAttribute("role", "group");
+        document.querySelectorAll("#langBtn [data-lang]").forEach((original) => {
+            const copy = original.cloneNode(true);
+            copy.addEventListener("click", () => {
+                original.click();
+                render();
+            });
+            switcher.appendChild(copy);
         });
         make("h2", "", card, "Wesołych Świąt, Haniu 🎄");
 

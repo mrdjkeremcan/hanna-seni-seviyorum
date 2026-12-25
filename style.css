@@ -140,7 +140,7 @@ body.night #starrySky {
     z-index: 120;
 }
 
-.pill-btn,
+.lang-switch,
 .icon-btn {
     background: var(--glass-card);
     color: var(--dark-red);
@@ -154,13 +154,35 @@ body.night #starrySky {
     transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.pill-btn {
-    padding: 8px 14px;
+.lang-switch {
+    height: 40px;
+    padding: 3px;
     border-radius: 999px;
-    font-size: 13px;
     display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    box-sizing: border-box;
+}
+
+.lang-switch button {
+    min-width: 40px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.lang-switch button:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.lang-switch button[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--pink), var(--red));
+    color: #fff;
 }
 
 .icon-btn {
@@ -173,7 +195,6 @@ body.night #starrySky {
     place-items: center;
 }
 
-.pill-btn:hover,
 .icon-btn:hover {
     transform: translateY(-2px);
 }

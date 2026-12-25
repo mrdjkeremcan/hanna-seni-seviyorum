@@ -39,7 +39,7 @@
 .noel-sign { font: 700 26px "Caveat", cursive; color: #b3122f; }
 .noel-table { font-size: 34px; margin-bottom: 14px; }
 
-button.noel-lang { position: absolute; top: 12px; right: 12px; padding: 6px 12px; font-size: 12px; }
+.noel-lang { position: absolute; top: 10px; right: 10px; color: #9f0d32; box-shadow: none; }
 
 .noel-sky {
     position: relative;

@@ -356,49 +356,6 @@ body.night .env-top {
     opacity: 0;
 }
 
-/* --- STAGE 2: QUESTION --- */
-.question-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    box-shadow: var(--glass-shadow);
-    border-radius: 28px;
-    padding: clamp(26px, 5vw, 44px) clamp(20px, 5vw, 40px);
-    width: min(520px, 92vw);
-}
-
-.mini-heart {
-    font-size: 46px;
-    margin-bottom: 10px;
-    animation: beat 1.5s infinite;
-}
-
-.question-title {
-    margin: 0;
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(32px, 6.5vw, 52px);
-    color: var(--dark-red);
-    line-height: 1.1;
-}
-
-.no-hint {
-    min-height: 24px;
-    margin: 12px 0 0;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--red);
-}
-
-.btn-row {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
 /* --- BUTTONS --- */
 button {
     padding: 13px 24px;
@@ -422,13 +379,6 @@ button:hover {
 
 button:active {
     transform: scale(0.95);
-}
-
-button.secondary {
-    background: var(--glass-card);
-    color: var(--dark-red);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
 button.btn-soft {

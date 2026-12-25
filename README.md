@@ -5,4 +5,4 @@ A romantic interactive web page made for Hanna — bilingual (EN / TR), with Day
 ## GitHub Pages Deployment
 1. Upload all files in this folder to your GitHub repository root.
 2. Go to **Settings → Pages** and set the source branch to `main` (root `/`).
-3. Your site will be live automatically (`.nojekyll` is included).
+3. Your site will be live automatically.

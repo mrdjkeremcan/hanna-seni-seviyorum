@@ -26,7 +26,7 @@
             starHint: "Polonya'da Noel ilk yıldızla başlar. Onu bul ve dokun. ⭐",
             waferHint: "Şimdi sıra opłatek'te. Öbür ucunu ben tutuyorum. Benimle bölmek için dokun.",
             wishesTitle: "Senin için dileklerim",
-            wishes: "Sana sıcacık bir ev, dolu bir sofra ve içinde hiç dert olmayan bir kalp diliyorum.\n\nSağlık, kahkaha ve bana henüz söylemediklerin dahil her hayalin gerçek olsun.\n\nKendi dileğim de şu: yakında bir Noel'de gerçek bir opłatek'i birlikte bölelim, aramızda ekran olmadan.",
+            wishes: "Sana sıcacık bir ev, dolu bir sofra ve içinde hiç dert olmayan bir kalp diliyorum.\n\nSana sağlık ve kahkaha diliyorum; bana henüz söylemediklerin dahil her hayalin gerçek olsun.\n\nKendi dileğim de şu: yakında bir Noel'de gerçek bir opłatek'i birlikte bölelim, aramızda ekran olmadan.",
             chairHint: "Polonya sofralarında beklenmedik bir misafir için bir yer boş bırakılır.",
             chairButton: "O yeri bana ayır 🪑",
             end: "O zaman orası benim. Henüz orada değilim ama yoldayım.\n\nKocham Cię, Hanna.",

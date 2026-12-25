@@ -13,7 +13,7 @@ const EXTRAS = {
             title: { en: "Midnight in Antalya", tr: "Antalya'da gece yarısı", pl: "Północ w Antalyi" },
             body: {
                 en: "It's already 2027 where I am, and my first thought of the new year is you.\n\nYou're still in last year for three more hours, so wait for me there. I have one more thing to tell you at your midnight.",
-                tr: "Benim olduğum yerde 2027 başladı ve yeni yılın ilk düşüncesi sensin.\n\nSen üç saat daha eski yıldasın, orada beni bekle. Senin gece yarında sana söyleyeceğim bir şey daha var.", pl: "U mnie jest już 2027 rok i moja pierwsza myśl w nowym roku to Ty.\n\nTy jesteś jeszcze trzy godziny w starym roku, więc poczekaj tam na mnie. O Twojej północy powiem Ci jeszcze jedną rzecz."
+                tr: "Burada 2027 başladı bile ve yeni yılda aklıma gelen ilk şey sensin.\n\nSen üç saat daha eski yıldasın, orada beni bekle. Senin gece yarında sana söyleyeceğim bir şey daha var.", pl: "U mnie jest już 2027 rok i moja pierwsza myśl w nowym roku to Ty.\n\nTy jesteś jeszcze trzy godziny w starym roku, więc poczekaj tam na mnie. O Twojej północy powiem Ci jeszcze jedną rzecz."
             }
         },
         {
@@ -135,7 +135,8 @@ const EXTRAS = {
         const sec = Math.ceil(ms / 1000);
         const d = Math.floor(sec / 86400);
         const rest = [Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60].map(pad).join(":");
-        return d > 0 ? `${d}${lang === "tr" ? "g" : "d"} ${rest}` : rest;
+        const dayWord = { en: d === 1 ? "day" : "days", tr: "gün", pl: d === 1 ? "dzień" : "dni" }[lang];
+        return d > 0 ? `${d} ${dayWord} ${rest}` : rest;
     }
 
     function updateNewYear() {

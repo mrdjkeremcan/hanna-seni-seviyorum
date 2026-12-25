@@ -48,7 +48,7 @@ const CONFIG = {
             note: {
                 en: "Warm lights, good drinks, and the prettiest girl in the room leaning right into me.",
                 tr: "Sıcak ışıklar, güzel içecekler ve ortamdaki en güzel kız tam yanı başımda.",
-                pl: "Ciepłe światła, dobre drinki i najpiękniejsza dziewczyna na sali, wtulona prosto we mnie."
+                pl: "Ciepłe światła, dobre drinki i najpiękniejsza dziewczyna na sali, wtulona we mnie."
             }
         },
         {
@@ -521,7 +521,7 @@ const I18N = {
             "Bo w Twoich ramionach wszystko przestaje boleć.",
             "Bo jesteś piękna w środku i na zewnątrz.",
             "Bo masz w sobie tyle pasji.",
-            "Bo tak głęboko się troszczysz.",
+            "Bo tak bardzo troszczysz się o innych.",
             "Bo tworzymy zgrany duet.",
             "Bo uwielbiam, jak wymawiasz moje imię.",
             "Bo zwykłe dni zamieniasz w wyjątkowe.",
@@ -1001,6 +1001,8 @@ window.addEventListener("popstate", (e) => {
     const name = e.state && e.state.tab;
     if (name && tabButtons().some((btn) => btn.dataset.tab === name)) {
         showTab(name);
+        // Back on the opening (after a replay) returns to the page
+        if (!finalReached && el.s1.classList.contains("active")) goFinal();
         scrollToTabs();
     }
 });
@@ -1112,6 +1114,7 @@ el.replayBtn.addEventListener("click", () => {
     typingAborted = true;
     el.tree.classList.remove("lit");
     showStage(el.s1);
+    history.pushState({ tab: activeTab() }, "");
     toast(t().replayToast, 1800);
 });
 

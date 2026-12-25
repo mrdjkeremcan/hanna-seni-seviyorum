@@ -1,5 +1,5 @@
-// Hanna için Noel sürprizi (Wigilia). 24-26 Aralık 2026 arasında kendiliğinden açılır.
-// Önizleme için adresin sonuna ?noel ekle.
+// Hanna için Noel sürprizi (Wigilia). 24-26 Aralık 2026 arasında Yılbaşı sekmesinde
+// bir zarf olarak durur (sekmeyi extras.js kurar). Önizleme için adresin sonuna ?noel ekle.
 (() => {
     const FROM = Date.parse("2026-12-24T00:00:00Z");
     const UNTIL = Date.parse("2026-12-27T00:00:00Z"); // Glasgow'da 26 Aralık bitene kadar
@@ -17,7 +17,8 @@
             chairHint: "Polish tables keep one empty place for an unexpected guest.",
             chairButton: "Save it for me 🪑",
             end: "Then it's mine. I'm not there yet, but I'm on my way.\n\nKocham Cię, Hanna.",
-            close: "Open the rest of your page 💌",
+            close: "Back to your page 💌",
+            cardTitle: "Your Wigilia surprise", cardSub: "Tap to open",
             sign: "Your Kerem ❤️"
         },
         tr: {
@@ -29,7 +30,8 @@
             chairHint: "Polonya sofralarında beklenmedik bir misafir için bir yer boş bırakılır.",
             chairButton: "O yeri bana ayır 🪑",
             end: "O zaman orası benim. Henüz orada değilim ama yoldayım.\n\nKocham Cię, Hanna.",
-            close: "Sayfanın devamını aç 💌",
+            close: "Sayfana dön 💌",
+            cardTitle: "Wigilia sürprizin", cardSub: "Açmak için dokun",
             sign: "Kerem'in ❤️"
         },
         pl: {
@@ -41,7 +43,8 @@
             chairHint: "Na polskim stole zawsze czeka jedno puste miejsce dla niespodziewanego gościa.",
             chairButton: "Zachowaj je dla mnie 🪑",
             end: "W takim razie jest moje. Jeszcze mnie tam nie ma, ale jestem już w drodze.\n\nKocham Cię, Haniu.",
-            close: "Otwórz resztę swojej strony 💌",
+            close: "Wróć do swojej strony 💌",
+            cardTitle: "Twoja wigilijna niespodzianka", cardSub: "Dotknij, aby otworzyć",
             sign: "Twój Kerem ❤️"
         }
     };
@@ -54,25 +57,26 @@
         return node;
     }
 
-    const overlay = make("div", "noel", document.body);
+    const overlay = make("div", "noel gone", document.body);
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", "Wesołych Świąt");
 
     const snow = make("div", "noel-snow", overlay);
     snow.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 45; i++) {
-        const flake = make("span", "", snow, "❄");
-        flake.style.left = `${Math.random() * 100}%`;
-        flake.style.fontSize = `${8 + Math.random() * 14}px`;
-        flake.style.animationDuration = `${7 + Math.random() * 9}s`;
-        flake.style.animationDelay = `${-Math.random() * 16}s`;
-    }
+    makeSnow(snow, 45);
 
     const card = make("div", "noel-card", overlay);
-    const reopen = make("button", "noel-reopen", document.body, "🎄");
-    reopen.type = "button";
-    reopen.setAttribute("aria-label", "Wesołych Świąt");
+
+    // Yılbaşı sekmesindeki zarf
+    const tab = document.querySelector('[data-tab="newyear"]');
+    const envelope = make("button", "mini-env noel-open");
+    envelope.type = "button";
+    make("span", "mini-env-icon", envelope, "🎄");
+    const envelopeTitle = make("span", "mini-env-title", envelope);
+    const envelopeSub = make("span", "mini-env-sub", envelope);
+    document.querySelector("#tab-newyear .panel-intro").after(envelope);
+    tab.classList.toggle("has-new", !localStorage.getItem("hanna_noel_opened"));
 
     let step = 0;
     const lang = () => (TEXT[document.documentElement.lang] ? document.documentElement.lang : "en");
@@ -101,7 +105,7 @@
             });
             switcher.appendChild(copy);
         });
-        make("h2", "", card, "Wesołych Świąt, Haniu 🎄");
+        make("h2", "", card, "Wesołych Świąt, Haniu");
 
         if (step === 0) {
             make("p", "", card, tx.hello);
@@ -134,10 +138,17 @@
         }
     }
 
-    reopen.addEventListener("click", () => {
+    function renderEnvelope() {
+        envelopeTitle.textContent = TEXT[lang()].cardTitle;
+        envelopeSub.textContent = TEXT[lang()].cardSub;
+    }
+    envelope.addEventListener("click", () => {
+        localStorage.setItem("hanna_noel_opened", "1");
+        tab.classList.remove("has-new");
         step = 0;
         render();
         overlay.classList.remove("gone");
     });
-    render();
+    document.getElementById("langBtn").addEventListener("click", renderEnvelope);
+    renderEnvelope();
 })();

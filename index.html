@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
-<meta name="theme-color" content="#ff4d7d"/>
+<meta name="theme-color" content="#35091f"/>
 <title>For You, Hanna ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="christmas.css?v=3">
-<link rel="stylesheet" href="extras.css?v=3">
-<link rel="stylesheet" href="daily.css?v=1">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="christmas.css?v=4">
+<link rel="stylesheet" href="extras.css?v=4">
+<link rel="stylesheet" href="daily.css?v=4">
 </head>
 
 <body>
-<!-- STARRY NIGHT LAYER & AMBIENT HEARTS -->
+<!-- NEW YEAR NIGHT: LIGHTS, SNOW, STARS -->
+<div id="festive" aria-hidden="true"></div>
 <div id="starrySky" aria-hidden="true"></div>
-<div id="ambientBg" aria-hidden="true"></div>
 <div id="touchLayer" aria-hidden="true"></div>
 
 <!-- ASSETS -->
@@ -25,22 +25,19 @@
 <audio id="whoosh" src="whoosh.mp3" preload="auto"></audio>
 <audio id="voiceAudio" preload="metadata"></audio>
 
-<!-- TOP FLOATING CONTROLS (LANGUAGE & NIGHT MODE) -->
+<!-- TOP FLOATING CONTROLS (LANGUAGE) -->
 <div class="top-controls">
   <div class="lang-switch" id="langBtn" role="group" aria-label="Language" data-i18n-label="labelLang">
     <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
     <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
     <button type="button" data-lang="pl" lang="pl" aria-label="Polski" aria-pressed="false">PL</button>
   </div>
-  <button class="icon-btn" id="themeBtn" type="button" aria-label="Night mode" title="Night mode" data-i18n-label="labelTheme">
-    🌙
-  </button>
 </div>
 
 <!-- MUSIC BUTTON -->
 <button class="music-btn" id="musicBtn" type="button" aria-label="Music" title="Music" data-i18n-label="labelMusic">🔇</button>
 
-<!-- STAGE 1: INTRO & ENVELOPE -->
+<!-- STAGE 1: INTRO & NEW YEAR TREE -->
 <section class="stage active" id="s1">
   <div class="stage-inner">
     <div class="top-message breathe">
@@ -48,18 +45,69 @@
       <div class="top-countdown" id="valCountdown">…</div>
     </div>
 
-    <div class="envelope-wrap">
-      <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope" data-i18n-label="labelEnvelope">
-        <div class="env-letter">
-          <span data-i18n="envLetter">For Hanna 💌</span>
-        </div>
-        <div class="env-body"></div>
-        <div class="env-top"></div>
-        <div class="seal">❤️</div>
-      </div>
+    <div class="tree" id="tree" role="button" tabindex="0" aria-label="Light up the tree" data-i18n-label="labelTree">
+        <svg viewBox="0 0 300 384" aria-hidden="true">
+          <defs>
+            <linearGradient id="pine" x1="0" x2="1"><stop offset="0" stop-color="#3a9163"/><stop offset="0.55" stop-color="#1f6b45"/><stop offset="1" stop-color="#12472f"/></linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#e0a22b"/></linearGradient>
+            <radialGradient id="ball-red" cx="0.35" cy="0.3"><stop offset="0" stop-color="#ff9aa6"/><stop offset="0.45" stop-color="#d3233f"/><stop offset="1" stop-color="#7a0c22"/></radialGradient>
+            <radialGradient id="ball-gold" cx="0.35" cy="0.3"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.45" stop-color="#f0bd4a"/><stop offset="1" stop-color="#a86c10"/></radialGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse class="tree-glow" cx="150" cy="200" rx="150" ry="184" fill="url(#glow)"/>
+          <ellipse cx="150" cy="373" rx="122" ry="9" fill="#000" opacity="0.3"/>
+          <rect x="137" y="318" width="26" height="50" rx="4" fill="#6b3d1f"/>
+          <path fill="url(#pine)" d="M150 150 C130 220 80 280 30 312 Q60 332 90 316 Q120 336 150 320 Q180 336 210 316 Q240 332 270 312 C220 280 170 220 150 150Z"/>
+          <path class="tree-snow" d="M30 312 Q60 332 90 316 Q120 336 150 320 Q180 336 210 316 Q240 332 270 312"/>
+          <path class="tree-wire" d="M62 288 Q150 322 232 270"/>
+          <circle class="tree-light" cx="73" cy="295" r="4"/>
+          <circle class="tree-light" cx="95" cy="301" r="4"/>
+          <circle class="tree-light" cx="116" cy="304" r="4"/>
+          <circle class="tree-light" cx="138" cy="304" r="4"/>
+          <circle class="tree-light" cx="159" cy="302" r="4"/>
+          <circle class="tree-light" cx="180" cy="297" r="4"/>
+          <circle class="tree-light" cx="201" cy="289" r="4"/>
+          <circle class="tree-light" cx="222" cy="279" r="4"/>
+          <path class="tree-shade" d="M150 95 C135 150 100 205 58 232 Q88 252 112 236 Q132 253 150 240 Q168 253 188 236 Q212 252 242 232 C200 205 165 150 150 95Z" transform="translate(0 7)"/>
+          <path fill="url(#pine)" d="M150 95 C135 150 100 205 58 232 Q88 252 112 236 Q132 253 150 240 Q168 253 188 236 Q212 252 242 232 C200 205 165 150 150 95Z"/>
+          <path class="tree-snow" d="M58 232 Q88 252 112 236 Q132 253 150 240 Q168 253 188 236 Q212 252 242 232"/>
+          <path class="tree-wire" d="M86 208 Q150 240 208 192"/>
+          <circle class="tree-light" cx="97" cy="216" r="4"/>
+          <circle class="tree-light" cx="118" cy="222" r="4"/>
+          <circle class="tree-light" cx="138" cy="224" r="4"/>
+          <circle class="tree-light" cx="159" cy="221" r="4"/>
+          <circle class="tree-light" cx="179" cy="214" r="4"/>
+          <circle class="tree-light" cx="198" cy="202" r="4"/>
+          <path class="tree-shade" d="M150 42 C140 85 115 135 88 156 Q110 174 130 160 Q150 175 170 160 Q190 174 212 156 C185 135 160 85 150 42Z" transform="translate(0 7)"/>
+          <path fill="url(#pine)" d="M150 42 C140 85 115 135 88 156 Q110 174 130 160 Q150 175 170 160 Q190 174 212 156 C185 135 160 85 150 42Z"/>
+          <path class="tree-snow" d="M88 156 Q110 174 130 160 Q150 175 170 160 Q190 174 212 156"/>
+          <path class="tree-wire" d="M112 133 Q150 154 182 118"/>
+          <circle class="tree-light" cx="121" cy="140" r="4"/>
+          <circle class="tree-light" cx="140" cy="144" r="4"/>
+          <circle class="tree-light" cx="157" cy="140" r="4"/>
+          <circle class="tree-light" cx="174" cy="129" r="4"/>
+          <circle cx="78" cy="304" r="9" fill="url(#ball-red)"/>
+          <circle cx="128" cy="290" r="10" fill="url(#ball-gold)"/>
+          <circle cx="186" cy="300" r="10" fill="url(#ball-red)"/>
+          <circle cx="226" cy="302" r="8" fill="url(#ball-gold)"/>
+          <circle cx="150" cy="262" r="9" fill="url(#ball-red)"/>
+          <circle cx="104" cy="224" r="9" fill="url(#ball-gold)"/>
+          <circle cx="172" cy="214" r="9" fill="url(#ball-red)"/>
+          <circle cx="208" cy="222" r="8" fill="url(#ball-red)"/>
+          <circle cx="138" cy="196" r="8" fill="url(#ball-gold)"/>
+          <circle cx="150" cy="124" r="8" fill="url(#ball-red)"/>
+          <circle cx="118" cy="152" r="7" fill="url(#ball-gold)"/>
+          <circle cx="184" cy="150" r="7" fill="url(#ball-gold)"/>
+          <circle class="tree-halo" cx="150" cy="36" r="46" fill="url(#glow)"/>
+          <polygon class="tree-star" points="150.0,11.0 156.2,27.5 173.8,28.3 160.0,39.2 164.7,56.2 150.0,46.5 135.3,56.2 140.0,39.2 126.2,28.3 143.8,27.5" fill="url(#gold)"/>
+          <!-- Gifts -->
+          <rect x="66" y="338" width="50" height="35" rx="4" fill="#b3122f"/><rect x="87" y="338" width="8" height="35" fill="url(#gold)"/><path class="tree-bow" d="M91 338 q-16 -14 -13 -2 q3 5 13 2 q16 -14 13 -2 q-3 5 -13 2"/>
+          <rect x="190" y="332" width="44" height="41" rx="4" fill="#fff4df"/><rect x="208" y="332" width="8" height="41" fill="#b3122f"/><path class="tree-bow red" d="M212 332 q-16 -14 -13 -2 q3 5 13 2 q16 -14 13 -2 q-3 5 -13 2"/>
+          <rect x="122" y="347" width="58" height="27" rx="4" fill="url(#gold)"/><text x="151" y="366" text-anchor="middle">H ♥ K</text>
+        </svg>
     </div>
 
-    <p class="hint-text" data-i18n="tapEnvelope">Tap the envelope to open</p>
+    <p class="hint-text" data-i18n="tapTree">Tap the tree to light it up</p>
   </div>
 </section>
 
@@ -201,9 +249,9 @@
 <canvas id="fx"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=3"></script>
-<script src="christmas.js?v=3"></script>
-<script src="extras.js?v=3"></script>
-<script src="daily.js?v=1"></script>
+<script src="script.js?v=4"></script>
+<script src="extras.js?v=4"></script>
+<script src="daily.js?v=4"></script>
+<script src="christmas.js?v=4"></script>
 </body>
 </html>

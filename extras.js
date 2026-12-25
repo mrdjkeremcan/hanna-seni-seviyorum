@@ -44,6 +44,7 @@ const EXTRAS = {
             you: "Your time", me: "My time", day: "Daytime", night: "Night", dusk: "Twilight",
             tabStars: "⭐ Stars", starsIntro: "Tap the stars to light them up. Something is hiding up there. ✨",
             starsDone: "H ♥ K. Written in our own sky.", starsReset: "↺ Dim the stars",
+            tabNewYear: "🎄 New Year", newYearIntro: "Letters and surprises just for the holidays. Each one opens when its time comes. ✨",
             tabPlans: "🎟️ Plans", plansIntro: "Scratch each card to see what we'll do when we meet. 💕",
             scratch: "Scratch me ✨"
         },
@@ -52,6 +53,7 @@ const EXTRAS = {
             you: "Sende saat", me: "Bende saat", day: "Gündüz", night: "Gece", dusk: "Alacakaranlık",
             tabStars: "⭐ Yıldızlar", starsIntro: "Yıldızlara dokunup yak. Yukarıda bir şey saklı. ✨",
             starsDone: "H ♥ K. Kendi gökyüzümüze yazıldı.", starsReset: "↺ Yıldızları söndür",
+            tabNewYear: "🎄 Yılbaşı", newYearIntro: "Yılbaşına özel mektuplar ve sürprizler. Zamanı gelen açılır. ✨",
             tabPlans: "🎟️ Planlar", plansIntro: "Kavuşunca ne yapacağımızı görmek için kartları kazı. 💕",
             scratch: "Beni kazı ✨"
         },
@@ -60,6 +62,7 @@ const EXTRAS = {
             you: "Twój czas", me: "Mój czas", day: "Dzień", night: "Noc", dusk: "Zmierzch",
             tabStars: "⭐ Gwiazdy", starsIntro: "Dotykaj gwiazd, żeby je zapalić. Coś się tam ukrywa. ✨",
             starsDone: "H ♥ K. Zapisane na naszym niebie.", starsReset: "↺ Zgaś gwiazdy",
+            tabNewYear: "🎄 Nowy Rok", newYearIntro: "Listy i niespodzianki na święta i Nowy Rok. Otworzą się w swoim czasie. ✨",
             tabPlans: "🎟️ Plany", plansIntro: "Zdrap każdą kartę i zobacz, co zrobimy, gdy się spotkamy. 💕",
             scratch: "Zdrap mnie ✨"
         }
@@ -92,7 +95,6 @@ const EXTRAS = {
     // 1) İKİ KEZ YENİ YIL
     // ---------------------------------------------------------------------
     const nyCard = make("div", "x-card x-newyear");
-    overview.prepend(nyCard);
     const nyHeading = make("strong", "x-heading", nyCard);
     const nyRow = make("div", "x-ny-row", nyCard);
     const nyButtons = EXTRAS.newYear.map((letter) => {
@@ -314,17 +316,36 @@ const EXTRAS = {
         canvas.width = w;
         canvas.height = h;
         const g = canvas.getContext("2d", { willReadFrequently: true });
-        const gradient = g.createLinearGradient(0, 0, w, h);
-        gradient.addColorStop(0, "#ff7aa2");
-        gradient.addColorStop(0.5, "#ffc2d4");
-        gradient.addColorStop(1, "#e11d48");
-        g.fillStyle = gradient;
+        // Kapalı bir zarf: kâğıt, üçgen kapak, mühür
+        const paper = g.createLinearGradient(0, 0, 0, h);
+        paper.addColorStop(0, "#fffdf8");
+        paper.addColorStop(1, "#fff0d2");
+        g.fillStyle = paper;
         g.fillRect(0, 0, w, h);
-        g.fillStyle = "#fff";
-        g.font = "800 16px Outfit, sans-serif";
+        const flap = g.createLinearGradient(0, 0, 0, h * 0.5);
+        flap.addColorStop(0, "#9f0d2c");
+        flap.addColorStop(1, "#d3233f");
+        g.fillStyle = flap;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(w, 0);
+        g.lineTo(w / 2, h * 0.5);
+        g.fill();
+        g.fillStyle = "#e8b548";
+        g.strokeStyle = "#fff6dc";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(w / 2, h * 0.5, 22, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.fillText(tx().scratch, w / 2, h / 2);
+        g.fillStyle = "#fff";
+        g.font = "20px Outfit, sans-serif";
+        g.fillText("❤️", w / 2, h * 0.5 + 1);
+        g.fillStyle = "#7a0c22";
+        g.font = "italic 600 16px 'Playfair Display', Georgia, serif";
+        g.fillText(tx().scratch, w / 2, h - 24);
     }
 
     function addCover(item, index) {
@@ -393,7 +414,16 @@ const EXTRAS = {
     }
 
     // ---------------------------------------------------------------------
+    // 5) YILBAŞI SEKMESİ (Noel sürprizi varsa christmas.js buraya ekler)
+    // ---------------------------------------------------------------------
+    const newYear = addTab("newyear");
+    const newYearIntro = make("p", "panel-intro", newYear.panel);
+    newYear.panel.appendChild(nyCard);
+
+    // ---------------------------------------------------------------------
     function renderAll() {
+        newYear.button.textContent = tx().tabNewYear;
+        newYearIntro.textContent = tx().newYearIntro;
         updateNewYear();
         updateClocks();
         renderStars();

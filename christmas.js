@@ -72,7 +72,7 @@
     const tab = document.querySelector('[data-tab="newyear"]');
     const envelope = make("button", "mini-env noel-open");
     envelope.type = "button";
-    make("span", "mini-env-icon", envelope, "🎄");
+    make("span", "mini-env-icon", envelope).innerHTML = icon("tree-pine");
     const envelopeTitle = make("span", "mini-env-title", envelope);
     const envelopeSub = make("span", "mini-env-sub", envelope);
     document.querySelector("#tab-newyear .panel-intro").after(envelope);

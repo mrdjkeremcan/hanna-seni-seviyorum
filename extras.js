@@ -9,7 +9,7 @@ const EXTRAS = {
         {
             // 1 Ocak 2027 00:00 Antalya (UTC+3)
             unlockAt: Date.parse("2027-01-01T00:00:00+03:00"),
-            icon: "🎆",
+            icon: "sparkles",
             title: { en: "Midnight in Antalya", tr: "Antalya'da gece yarısı", pl: "Północ w Antalyi" },
             body: {
                 en: "It's already 2027 where I am, and my first thought of the new year is you.\n\nYou're still in last year for three more hours, so wait for me there. I have one more thing to tell you at your midnight.",
@@ -19,7 +19,7 @@ const EXTRAS = {
         {
             // 1 Ocak 2027 00:00 Glasgow (UTC+0)
             unlockAt: Date.parse("2027-01-01T00:00:00+00:00"),
-            icon: "🥂",
+            icon: "wine",
             title: { en: "Midnight in Glasgow", tr: "Glasgow'da gece yarısı", pl: "Północ w Glasgow" },
             body: {
                 en: "Happy New Year, Hanna. Now we're in the same year again.\n\nThis is the year I get to hold you. Until then, this is my midnight kiss. 💋",
@@ -28,43 +28,43 @@ const EXTRAS = {
         }
     ],
     plans: [
-        { icon: "🫂", en: "The longest hug at the airport. No rushing.", tr: "Havalimanında en uzun sarılma. Acele yok.", pl: "Najdłuższy uścisk na lotnisku. Bez pośpiechu." },
-        { icon: "🍳", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puanlıyorsun.", pl: "Robię Ci śniadanie, a Ty oceniasz je szczerze." },
-        { icon: "🌅", en: "We watch a sunset together, on the same side of the sky.", tr: "Gün batımını birlikte izliyoruz, gökyüzünün aynı tarafında.", pl: "Oglądamy razem zachód słońca, po tej samej stronie nieba." },
-        { icon: "🎬", en: "Movie night. You pick, I pretend I don't fall asleep.", tr: "Film gecesi. Filmi sen seçiyorsun, ben uyumuyormuş gibi yapıyorum.", pl: "Wieczór filmowy. Ty wybierasz, ja udaję, że nie zasypiam." },
-        { icon: "📸", en: "A new photo for this page.", tr: "Bu sayfaya koyacağımız yeni bir fotoğraf.", pl: "Nowe zdjęcie na tę stronę." },
-        { icon: "💃", en: "A slow dance in the room, to our song.", tr: "Odanın ortasında şarkımızla yavaş bir dans.", pl: "Wolny taniec w pokoju, do naszej piosenki." }
+        { icon: "heart-handshake", en: "The longest hug at the airport. No rushing.", tr: "Havalimanında en uzun sarılma. Acele yok.", pl: "Najdłuższy uścisk na lotnisku. Bez pośpiechu." },
+        { icon: "coffee", en: "I make you breakfast and you judge it honestly.", tr: "Sana kahvaltı hazırlıyorum, sen de dürüstçe puanlıyorsun.", pl: "Robię Ci śniadanie, a Ty oceniasz je szczerze." },
+        { icon: "sunset", en: "We watch a sunset together, on the same side of the sky.", tr: "Gün batımını birlikte izliyoruz, gökyüzünün aynı tarafında.", pl: "Oglądamy razem zachód słońca, po tej samej stronie nieba." },
+        { icon: "clapperboard", en: "Movie night. You pick, I pretend I don't fall asleep.", tr: "Film gecesi. Filmi sen seçiyorsun, ben uyumuyormuş gibi yapıyorum.", pl: "Wieczór filmowy. Ty wybierasz, ja udaję, że nie zasypiam." },
+        { icon: "camera", en: "A new photo for this page.", tr: "Bu sayfaya koyacağımız yeni bir fotoğraf.", pl: "Nowe zdjęcie na tę stronę." },
+        { icon: "music", en: "A slow dance in the room, to our song.", tr: "Odanın ortasında şarkımızla yavaş bir dans.", pl: "Wolny taniec w pokoju, do naszej piosenki." }
     ]
 };
 
 (() => {
     const TEXT = {
         en: {
-            nyTitle: "New Year, twice 🎆", nyOpen: "Tap to open", nyLocked: "Opens in",
+            nyTitle: "New Year, twice", nyOpen: "Tap to open", nyLocked: "Opens in",
             you: "Your time", me: "My time", day: "Daytime", night: "Night", dusk: "Twilight",
-            tabStars: "⭐ Stars", starsIntro: "Tap the stars to light them up. Something is hiding up there. ✨",
-            starsDone: "H ♥ K. Written in our own sky.", starsReset: "↺ Dim the stars",
-            tabNewYear: "🎄 New Year", newYearIntro: "Letters and surprises just for the holidays. Each one opens when its time comes. ✨",
-            tabPlans: "🎟️ Plans", plansIntro: "Scratch each card to see what we'll do when we meet. 💕",
-            scratch: "Scratch me ✨"
+            tabStars: "Stars", starsIntro: "Tap the stars to light them up. Something is hiding up there.",
+            starsDone: "H ♥ K. Written in our own sky.", starsReset: "Dim the stars",
+            tabNewYear: "New Year", newYearIntro: "Letters and surprises just for the holidays. Each one opens when its time comes.",
+            tabPlans: "Plans", plansIntro: "Scratch each card to see what we'll do when we meet.",
+            scratch: "Scratch me"
         },
         tr: {
-            nyTitle: "İki kez yeni yıl 🎆", nyOpen: "Açmak için dokun", nyLocked: "Açılmasına",
+            nyTitle: "İki kez yeni yıl", nyOpen: "Açmak için dokun", nyLocked: "Açılmasına",
             you: "Sende saat", me: "Bende saat", day: "Gündüz", night: "Gece", dusk: "Alacakaranlık",
-            tabStars: "⭐ Yıldızlar", starsIntro: "Yıldızlara dokunup yak. Yukarıda bir şey saklı. ✨",
-            starsDone: "H ♥ K. Kendi gökyüzümüze yazıldı.", starsReset: "↺ Yıldızları söndür",
-            tabNewYear: "🎄 Yılbaşı", newYearIntro: "Yılbaşına özel mektuplar ve sürprizler. Zamanı gelen açılır. ✨",
-            tabPlans: "🎟️ Planlar", plansIntro: "Kavuşunca ne yapacağımızı görmek için kartları kazı. 💕",
-            scratch: "Beni kazı ✨"
+            tabStars: "Yıldızlar", starsIntro: "Yıldızlara dokunup yak. Yukarıda bir şey saklı.",
+            starsDone: "H ♥ K. Kendi gökyüzümüze yazıldı.", starsReset: "Yıldızları söndür",
+            tabNewYear: "Yılbaşı", newYearIntro: "Yılbaşına özel mektuplar ve sürprizler. Zamanı gelen açılır.",
+            tabPlans: "Planlar", plansIntro: "Kavuşunca ne yapacağımızı görmek için kartları kazı.",
+            scratch: "Beni kazı"
         },
         pl: {
-            nyTitle: "Dwa razy Nowy Rok 🎆", nyOpen: "Dotknij, aby otworzyć", nyLocked: "Otworzy się za",
+            nyTitle: "Dwa razy Nowy Rok", nyOpen: "Dotknij, aby otworzyć", nyLocked: "Otworzy się za",
             you: "Twój czas", me: "Mój czas", day: "Dzień", night: "Noc", dusk: "Zmierzch",
-            tabStars: "⭐ Gwiazdy", starsIntro: "Dotykaj gwiazd, żeby je zapalić. Coś się tam ukrywa. ✨",
-            starsDone: "H ♥ K. Zapisane na naszym niebie.", starsReset: "↺ Zgaś gwiazdy",
-            tabNewYear: "🎄 Nowy Rok", newYearIntro: "Listy i niespodzianki na święta i Nowy Rok. Otworzą się w swoim czasie. ✨",
-            tabPlans: "🎟️ Plany", plansIntro: "Zdrap każdą kartę i zobacz, co zrobimy, gdy się spotkamy. 💕",
-            scratch: "Zdrap mnie ✨"
+            tabStars: "Gwiazdy", starsIntro: "Dotykaj gwiazd, żeby je zapalić. Coś się tam ukrywa.",
+            starsDone: "H ♥ K. Zapisane na naszym niebie.", starsReset: "Zgaś gwiazdy",
+            tabNewYear: "Nowy Rok", newYearIntro: "Listy i niespodzianki na święta i Nowy Rok. Otworzą się w swoim czasie.",
+            tabPlans: "Plany", plansIntro: "Zdrap każdą kartę i zobacz, co zrobimy, gdy się spotkamy.",
+            scratch: "Zdrap mnie"
         }
     };
     const tx = () => TEXT[lang] || TEXT.en;
@@ -122,7 +122,11 @@ const EXTRAS = {
             const button = nyButtons[i];
             const left = letter.unlockAt - Date.now();
             button.disabled = left > 0;
-            button.children[0].textContent = left > 0 ? "🔒" : letter.icon;
+            const iconName = left > 0 ? "lock" : letter.icon;
+            if (button.dataset.state !== iconName) {
+                button.dataset.state = iconName;
+                button.children[0].innerHTML = icon(iconName);
+            }
             button.children[1].textContent = letter.title[lang];
             button.children[2].textContent = left > 0 ? `${tx().nyLocked} ${countdown(left)}` : tx().nyOpen;
         });
@@ -139,7 +143,7 @@ const EXTRAS = {
     overview.insertBefore(clockRow, distanceCard);
     const clocks = PLACES.map((place) => {
         const box = make("div", "x-clock", clockRow);
-        return { place, box, label: make("small", "", box), time: make("strong", "", box), sky: make("span", "", box) };
+        return { place, box, label: make("small", "", box), time: make("strong", "", box), sky: make("span", "x-clock-sky", box) };
     });
 
     // Güneşin ufka göre yaklaşık yüksekliği (derece)
@@ -161,12 +165,16 @@ const EXTRAS = {
         clocks.forEach(({ place, box, label, time, sky }) => {
             const height = sunElevation(now, place.lat, place.lon);
             const phase = height > -0.83 ? "day" : height > -6 ? "dusk" : "night";
-            box.dataset.phase = phase;
+            if (box.dataset.phase !== phase) box.dataset.phase = phase;
             label.textContent = `${tx()[place.who]} · ${pick(place.city)}`;
             time.textContent = new Intl.DateTimeFormat("en-GB", {
                 timeZone: place.zone, hour: "2-digit", minute: "2-digit", second: "2-digit"
             }).format(now);
-            sky.textContent = `${{ day: "☀️", dusk: "🌇", night: "🌙" }[phase]} ${tx()[phase]}`;
+            const skyText = tx()[phase];
+            if (sky.textContent !== skyText) {
+                sky.innerHTML = icon({ day: "sun", dusk: "sunset", night: "moon" }[phase]);
+                sky.append(skyText);
+            }
         });
     }
 
@@ -176,12 +184,14 @@ const EXTRAS = {
     const tabBar = document.querySelector(".tabs");
     const footer = document.querySelector(".final-footer");
 
-    function addTab(name) {
+    function addTab(name, iconName) {
         const button = make("button", "tab-btn", tabBar);
         button.type = "button";
         button.dataset.tab = name;
         button.setAttribute("role", "tab");
         button.setAttribute("aria-selected", "false");
+        make("span", "", button).innerHTML = icon(iconName);
+        const label = make("span", "", button);
         const panel = make("div", "tab-panel");
         panel.id = `tab-${name}`;
         panel.setAttribute("role", "tabpanel");
@@ -193,7 +203,7 @@ const EXTRAS = {
             });
             document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p === panel));
         });
-        return { button, panel };
+        return { label, panel };
     }
 
     // ---------------------------------------------------------------------
@@ -209,7 +219,7 @@ const EXTRAS = {
     // Hangi yıldızda hangi anı/sebep var (fotoğraflar üç şekle de dağılsın diye karışık)
     const ORDER = [0, 10, 1, 11, 2, 3, 4, 12, 5, 13, 6, 7, 14, 8, 15, 9, 16];
 
-    const stars = addTab("stars");
+    const stars = addTab("stars", "star");
     const starsIntro = make("p", "panel-intro", stars.panel);
     const sky = make("div", "x-sky", stars.panel);
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -260,11 +270,11 @@ const EXTRAS = {
 
     function renderStars() {
         const done = lit.size === STARS.length;
-        stars.button.textContent = tx().tabStars;
+        stars.label.textContent = tx().tabStars;
         starsIntro.textContent = tx().starsIntro;
         starButtons.forEach((button, i) => button.classList.toggle("lit", lit.has(i)));
         sky.classList.toggle("done", done);
-        starStatus.textContent = done ? tx().starsDone : `${lit.size} / ${STARS.length} ⭐`;
+        starStatus.textContent = done ? tx().starsDone : `${lit.size} / ${STARS.length}`;
         starReset.textContent = tx().starsReset;
         starReset.hidden = lit.size === 0;
         starMemory.hidden = openStar === null;
@@ -284,7 +294,7 @@ const EXTRAS = {
     // ---------------------------------------------------------------------
     // 4) KAVUŞUNCA YAPACAKLARIMIZ (kazı kazan)
     // ---------------------------------------------------------------------
-    const plans = addTab("plans");
+    const plans = addTab("plans", "ticket");
     const plansIntro = make("p", "panel-intro", plans.panel);
     const grid = make("div", "x-scratch-grid", plans.panel);
     const revealed = new Set(load("hanna_scratched"));
@@ -292,7 +302,7 @@ const EXTRAS = {
     const cards = EXTRAS.plans.map((plan, index) => {
         const card = make("div", "x-scratch", grid);
         const content = make("div", "x-scratch-content", card);
-        make("span", "", content, plan.icon);
+        make("span", "x-scratch-icon", content).innerHTML = icon(plan.icon);
         const label = make("p", "", content);
         const card_ = { plan, card, content, label, canvas: null };
         if (!revealed.has(index)) addCover(card_, index);
@@ -312,40 +322,32 @@ const EXTRAS = {
         const canvas = item.canvas;
         const w = item.card.clientWidth;
         const h = item.card.clientHeight;
-        if (!canvas || !w || (canvas.width === w && canvas.height === h)) return;
-        canvas.width = w;
-        canvas.height = h;
+        const scale = Math.min(2, window.devicePixelRatio || 1);
+        const width = Math.round(w * scale);
+        const height = Math.round(h * scale);
+        if (!canvas || !w || (canvas.width === width && canvas.height === height)) return;
+        canvas.width = width;
+        canvas.height = height;
         const g = canvas.getContext("2d", { willReadFrequently: true });
-        // Kapalı bir zarf: kâğıt, üçgen kapak, mühür
-        const paper = g.createLinearGradient(0, 0, 0, h);
-        paper.addColorStop(0, "#fffdf8");
-        paper.addColorStop(1, "#fff0d2");
-        g.fillStyle = paper;
+        g.scale(scale, scale);
+        // Fırçalanmış altın folyo
+        const foil = g.createLinearGradient(0, 0, w, h);
+        [[0, "#8f6529"], [0.28, "#e6cb91"], [0.45, "#c0934a"], [0.62, "#f3e0b3"], [1, "#9c7031"]]
+            .forEach(([stop, color]) => foil.addColorStop(stop, color));
+        g.fillStyle = foil;
         g.fillRect(0, 0, w, h);
-        const flap = g.createLinearGradient(0, 0, 0, h * 0.5);
-        flap.addColorStop(0, "#9f0d2c");
-        flap.addColorStop(1, "#d3233f");
-        g.fillStyle = flap;
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(w, 0);
-        g.lineTo(w / 2, h * 0.5);
-        g.fill();
-        g.fillStyle = "#e8b548";
-        g.strokeStyle = "#fff6dc";
-        g.lineWidth = 3;
-        g.beginPath();
-        g.arc(w / 2, h * 0.5, 22, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
+        for (let y = 0; y < h; y += 1) {
+            g.fillStyle = `rgba(${Math.random() < 0.5 ? "255,246,220" : "74,44,10"},${Math.random() * 0.07})`;
+            g.fillRect(0, y, w, 1);
+        }
+        g.strokeStyle = "rgba(66, 10, 27, 0.45)";
+        g.lineWidth = 1;
+        g.strokeRect(8.5, 8.5, w - 17, h - 17);
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.fillStyle = "#fff";
-        g.font = "20px Outfit, sans-serif";
-        g.fillText("❤️", w / 2, h * 0.5 + 1);
-        g.fillStyle = "#7a0c22";
-        g.font = "italic 600 16px 'Playfair Display', Georgia, serif";
-        g.fillText(tx().scratch, w / 2, h - 24);
+        g.fillStyle = "#420a1b";
+        g.font = "italic 600 22px 'Cormorant Garamond', Georgia, serif";
+        g.fillText(tx().scratch, w / 2, h / 2);
     }
 
     function addCover(item, index) {
@@ -364,7 +366,9 @@ const EXTRAS = {
             ];
             const g = canvas.getContext("2d");
             g.globalCompositeOperation = "destination-out";
-            g.lineWidth = 36;
+            g.strokeStyle = "#000"; // tam opak olmalı, yoksa folyo yarım silinir
+            g.lineWidth = 40 * (canvas.width / box.width);
+            g.setTransform(1, 0, 0, 1, 0, 0);
             g.lineCap = "round";
             g.beginPath();
             g.moveTo(...(last || point));
@@ -405,24 +409,29 @@ const EXTRAS = {
     }
 
     function renderPlans() {
-        plans.button.textContent = tx().tabPlans;
+        plans.label.textContent = tx().tabPlans;
         plansIntro.textContent = tx().plansIntro;
         cards.forEach((item) => {
             item.label.textContent = item.plan[lang];
-            if (item.canvas) item.canvas.setAttribute("aria-label", tx().scratch);
+            if (item.canvas && item.canvas.getAttribute("aria-label") !== tx().scratch) {
+                item.canvas.setAttribute("aria-label", tx().scratch);
+                // Yazı dili değişti: folyoyu yeniden boya
+                item.canvas.width = 0;
+                paintCover(item);
+            }
         });
     }
 
     // ---------------------------------------------------------------------
     // 5) YILBAŞI SEKMESİ (Noel sürprizi varsa christmas.js buraya ekler)
     // ---------------------------------------------------------------------
-    const newYear = addTab("newyear");
+    const newYear = addTab("newyear", "tree-pine");
     const newYearIntro = make("p", "panel-intro", newYear.panel);
     newYear.panel.appendChild(nyCard);
 
     // ---------------------------------------------------------------------
     function renderAll() {
-        newYear.button.textContent = tx().tabNewYear;
+        newYear.label.textContent = tx().tabNewYear;
         newYearIntro.textContent = tx().newYearIntro;
         updateNewYear();
         updateClocks();
@@ -430,6 +439,8 @@ const EXTRAS = {
         renderPlans();
     }
     renderAll();
+    // Folyodaki yazı, yazı tipi yüklendikten sonra doğru görünsün
+    if (document.fonts) document.fonts.load("italic 600 22px 'Cormorant Garamond'").catch(() => {});
     // script.js'teki dil değiştirme dinleyicisi önce çalışır, sonra bu.
     document.getElementById("langBtn").addEventListener("click", renderAll);
     setInterval(() => {

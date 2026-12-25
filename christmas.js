@@ -78,6 +78,15 @@
     document.querySelector("#tab-newyear .panel-intro").after(envelope);
     tab.classList.toggle("has-new", !localStorage.getItem("hanna_noel_opened"));
 
+    const close = () => {
+        if (overlay.classList.contains("gone")) return;
+        overlay.classList.add("gone");
+        envelope.focus({ preventScroll: true });
+    };
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+    });
+
     let step = 0;
     const lang = () => (TEXT[document.documentElement.lang] ? document.documentElement.lang : "en");
 
@@ -105,6 +114,9 @@
             });
             switcher.appendChild(copy);
         });
+        const exit = button("modal-close", "", close);
+        exit.innerHTML = icon("x");
+        exit.setAttribute("aria-label", t().labelClose);
         make("h2", "", card, "Wesołych Świąt, Haniu");
 
         if (step === 0) {
@@ -134,7 +146,7 @@
             make("div", "noel-table", card, "🕯️ 🍽️ 🪑❤️");
             make("p", "", card, tx.end);
             make("p", "noel-sign", card, tx.sign);
-            button("noel-main", tx.close, () => overlay.classList.add("gone"));
+            button("noel-main", tx.close, close);
         }
     }
 

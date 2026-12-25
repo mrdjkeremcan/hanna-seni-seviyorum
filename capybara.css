@@ -1,0 +1,48 @@
+/* The capybara (capybara.js). It walks behind the page and never catches a tap. */
+.capy {
+    --size: 84px;
+    position: fixed;
+    left: 0;
+    bottom: 60px;
+    z-index: 4;
+    width: var(--size);
+    pointer-events: none;
+    transition: transform linear, bottom 0.8s ease;
+}
+/* On the opening and the letter there are no back/forward buttons to stand on */
+.capy.low { bottom: 6px; }
+
+.capy svg { display: block; width: 100%; overflow: visible; }
+.capy .turn { transition: transform 0.16s ease; transform-origin: 80px 50px; }
+.capy.left .turn { transform: scaleX(-1); }
+
+.capy .leg { transform-box: fill-box; transform-origin: 50% 8%; }
+.capy .body, .capy .head { transform-box: fill-box; }
+.capy .head { transform-origin: 15% 70%; transition: transform 0.6s ease; }
+.capy .eye { transform-box: fill-box; transform-origin: center; animation: capyBlink 4.6s infinite; }
+.capy .ear { transform-box: fill-box; transform-origin: 60% 100%; animation: capyEar 5.3s infinite; }
+
+.capy.walking .leg { animation: capyStep 0.9s ease-in-out infinite alternate; }
+.capy.walking .leg.b { animation-delay: -0.9s; }
+.capy.walking .bob { animation: capyBob 0.45s ease-in-out infinite alternate; }
+.capy.eating .head { transform: rotate(16deg) translateY(4px); }
+.capy.eating .jaw { animation: capyChew 0.32s ease-in-out infinite alternate; }
+.capy.happy .bob { animation: capyHop 0.5s ease-out 2; }
+
+@keyframes capyStep { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+@keyframes capyBob { to { transform: translateY(-1.6px); } }
+@keyframes capyChew { to { transform: translateY(1.4px); } }
+@keyframes capyHop { 45% { transform: translateY(-15px); } }
+@keyframes capyBlink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.1); } }
+@keyframes capyEar { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-16deg); } 96% { transform: rotate(8deg); } }
+
+@media (min-width: 760px) {
+    .capy { --size: 108px; }
+}
+@media (max-height: 640px) {
+    .capy { --size: 62px; }
+}
+/* Phone on its side: the page needs the height, so it only visits the opening */
+@media (orientation: landscape) and (max-height: 500px) {
+    .capy:not(.low) { display: none; }
+}

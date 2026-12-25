@@ -9,9 +9,9 @@
         ({ text, say: { en: sayEn, tr: sayTr, pl: sayPl }, mean: { en, tr, pl } });
     const WORDS = {
         tr: [
-            word("Seni seviyorum", "seh-NEE seh-vee-YOR-oom", "", "se-NI se-wi-JO-rum", "I love you", "Seni seviyorum", "Kocham cię"),
-            word("Seni özledim", "seh-NEE urz-leh-DEEM", "", "se-NI yz-le-DIM", "I miss you", "Seni özledim", "Tęsknię za tobą"),
-            word("Canım", "jah-NUHM", "", "dża-NYM", "My dear, literally “my soul”", "Canım", "Mój drogi, dosłownie „moja duszo”"),
+            word("Seni seviyorum", "seh-NEE seh-vee-YOR-oom", "", "se-NI se-wi-JO-rum", "I love you", "Seni seviyorum", "Kocham Cię"),
+            word("Seni özledim", "seh-NEE urz-leh-DEEM", "", "se-NI yz-le-DIM", "I miss you", "Seni özledim", "Tęsknię za Tobą"),
+            word("Canım", "jah-NUHM", "", "dża-NYM", "My dear, literally “my soul”", "Canım", "Kochana, dosłownie „moja duszo”"),
             word("Aşkım", "ahsh-KUHM", "", "asz-KYM", "My love", "Aşkım", "Kochanie"),
             word("İyi geceler", "ee-YEE geh-jeh-LEHR", "", "i-JI ge-dże-LER", "Good night", "İyi geceler", "Dobranoc"),
             word("Günaydın", "gur-nigh-DUHN", "", "gün-aj-DYN", "Good morning", "Günaydın", "Dzień dobry"),
@@ -21,8 +21,8 @@
             word("Sarıl bana", "sah-RUHL bah-NAH", "", "sa-RYL ba-NA", "Hug me", "Sarıl bana", "Przytul mnie")
         ],
         pl: [
-            word("Kocham cię", "KOH-hahm cheh", "KO-ham çye", "", "I love you", "Seni seviyorum", "Kocham cię"),
-            word("Tęsknię za tobą", "TENSK-nyeh zah TOH-bohm", "TENSK-nye za TO-bom", "", "I miss you", "Seni özledim", "Tęsknię za tobą"),
+            word("Kocham Cię", "KOH-hahm cheh", "KO-ham çye", "", "I love you", "Seni seviyorum", "Kocham Cię"),
+            word("Tęsknię za Tobą", "TENSK-nyeh zah TOH-bohm", "TENSK-nye za TO-bom", "", "I miss you", "Seni özledim", "Tęsknię za Tobą"),
             word("Kochanie", "koh-HAH-nyeh", "ko-HA-nye", "", "Darling", "Sevgilim", "Kochanie"),
             word("Skarbie", "SKAR-byeh", "SKAR-bye", "", "Sweetheart, literally “treasure”", "Tatlım, kelime anlamı “hazinem”", "Skarbie"),
             word("Dobranoc", "doh-BRAH-nots", "dob-RA-nots", "", "Good night", "İyi geceler", "Dobranoc"),
@@ -49,9 +49,9 @@
             wordTitle: "Günün kelimesi", tr: "Türkçe", pl: "Lehçe", listen: "Dinle",
             noVoice: "Bu telefonda o dilin sesi yok. Kelimenin altındaki okunuşa bakabilirsin.",
             flowerTitle: "Bizim çiçeğimiz",
-            petals: (n) => `${PETALS} yaprağın ${n} tanesi açtı. Geldiğin her gün bir yenisi açar.`,
+            petals: (n) => `${PETALS} yaprağın ${n} tanesi açtı. Uğradığın her gün bir yenisi açılır.`,
             bloomed: "Çiçek tam açtı. Yarın gel, yenisine başlayalım.",
-            garden: (n) => `Birlikte büyüttüğümüz çiçek: ${n}`
+            garden: (n) => `Birlikte büyüttüğümüz çiçekler: ${n}`
         },
         pl: {
             wordTitle: "Słowo dnia", tr: "po turecku", pl: "po polsku", listen: "Posłuchaj",

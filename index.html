@@ -20,7 +20,7 @@
 <!-- ASSETS -->
 <audio id="song" src="music.mp3" loop preload="auto"></audio>
 <audio id="whoosh" src="whoosh.mp3" preload="auto"></audio>
-<audio id="voiceAudio" src="voice.mp3" preload="metadata"></audio>
+<audio id="voiceAudio" preload="metadata"></audio>
 
 <!-- TOP FLOATING CONTROLS (LANGUAGE & NIGHT MODE) -->
 <div class="top-controls">
@@ -113,7 +113,7 @@
       </div>
 
       <!-- VOICE NOTE PLAYER -->
-      <div class="voice-card" id="voiceCard">
+      <div class="voice-card" id="voiceCard" hidden>
         <button class="voice-play-btn" id="voicePlayBtn" type="button" aria-label="Play voice message">▶</button>
         <div class="voice-meta">
           <div class="voice-top">
